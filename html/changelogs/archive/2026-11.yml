@@ -508,3 +508,24 @@
 2026-11-13:
   Dunn:
   - qol: ' map vote panel pops for everyone in a round at round end'
+2026-11-15:
+  SatinIsle:
+  - balance: PQ limits (temporarily set to 50) for hard antags at roundstart.
+2026-11-16:
+  NickBelmont:
+  - rscadd: Two new dropdown options for VV on atoms, allowing their icon to be changed
+      to one uploaded from outside the game, and another to reset the icon to its
+      initial value
+  - rscdel: Squall is dead, long live squall
+  - rscadd: Alternate single-target mode for razorwind volley
+  - balance: Downburst now knocks back targets, making up for it being slightly lower
+      damage than other similar aoe spells.
+  SomeDeviant:
+  - bugfix: fixed beam runtime when targeting self
+2026-11-21:
+  Dunn:
+  - qol: Mercs that FT now automatically remove themselves from the statue listings.
+  - qol: Broadcasting to all mercenaries also now checks for mercenaries that have
+      left the game and removes them accordingly
+  - bugfix: Silver Blessed players can't be chosen for vampire and werewolf antags
+      at roundstart
