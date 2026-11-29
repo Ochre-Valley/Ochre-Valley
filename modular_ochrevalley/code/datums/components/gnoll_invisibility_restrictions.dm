@@ -6,7 +6,7 @@
 	/// Are we in an area where our invisibility is not allowed to be used?
 	var/in_forbidden_area = FALSE
 	///
-	var/exit_grace_period = 5 SECONDS
+	var/exit_grace_period = 7.5 SECONDS
 	var/invis_break_timer
 
 /datum/component/gnoll_invisibility_restrictions/Initialize(mapload)
