@@ -1,0 +1,6 @@
+author: "Ryumi"
+delete-after: True
+changes:
+  - balance: "Gnoll invisibility is no longer indefinite, and lasts one minute."
+  - balance: "Gnolls are restricted from being invisible on the ground floor of town, (other floors of the town are fine, indoors or outdoors). However, they cannot be invisible on ANY floor of the inn/bathhouse. Gnolls will receive clear ingame indicators of when they enter an area that restricts their invisibility, and will be punished harshly if they do not abide by the ingame warnings."
+  - balance: "Gnolls now have the tempo trait."
