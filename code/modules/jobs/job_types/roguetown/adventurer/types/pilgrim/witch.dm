@@ -21,7 +21,8 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
+		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
+		/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
 
@@ -82,7 +83,7 @@
 	switch (classchoice)
 		if("Old Magick")
 			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV EDIT - now handled in the parent class
-			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE) OV edit - now handled in the parent class
 			H.adjust_skillrank_up_to(/datum/skill/combat/arcyne, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
@@ -126,7 +127,7 @@
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1)
 			D.max_devotion *= 0.5
 			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV EDIT - now handled in the parent class
-			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE) OV edit - now handled in the parent class
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5))
 			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
