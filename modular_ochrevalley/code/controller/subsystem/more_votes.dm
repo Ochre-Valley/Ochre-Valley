@@ -9,7 +9,7 @@
 #define MAP_VOTE_MULTIPLIER_FILE "data/last_round/map_vote_multipliers.json"
 /// Multipliers are whole percentages because BYOND's 32-bit floats would turn e.g. 10 * 1.3 into 12.9
 
-#define MIN_REQUIRED_VOTEPOP 40 //if we're below this, we're just ignoring the whole thing in general and going straight to dunworld bb
+#define MIN_REQUIRED_VOTEPOP 30 //if we're below this, we're just ignoring the whole thing in general and going straight to dunworld bb
 
 /* json file structure should look something like
 
@@ -54,7 +54,16 @@ luckily we also don't need to delve too much, we just need map_vote and winner t
 	fdel(json_file)
 	WRITE_FILE(json_file, json_encode(file_data))
 
+//the comemnt to save future maintainers:
+//timeofday  always gives us TENTH seconds of time since 00:00:00 GMT
+// so 864000 deciseconds = 24 hours
+// 180000 deciseconds = 5 hours, or midnight on the east coast
+// 432000 = 7 AM on the east coast
+// this should account for possible trolling while letting realistic vote populations affect the pity weights
+// this gets funky with DST being a thing but at worst this it activates at 1 AM EST vs midnight, and 1AM EDT usually isn't too bad for pop still?
 /datum/controller/subsystem/vote/proc/islowpop()
+	if(world.timeofday >= 180000 && world.timeofday < 432000)
+		return TRUE
 	return voted.len < MIN_REQUIRED_VOTEPOP
 
 /datum/controller/subsystem/vote/proc/getlowpop() //do make sure this returns a value!
