@@ -1134,3 +1134,16 @@
   - rscadd: Lockpicking tools can no longer be used on particular doors; the towner
       home doors, and all doors in the inn. These doors have OOC protections from
       break-ins. They can be identified by unique examine messages making it plain.
+2026-11-29:
+  Ryumi:
+  - balance: Gnoll invisibility is no longer indefinite, and lasts one minute.
+  - balance: Gnolls are restricted from being invisible on the ground floor of town,
+      (other floors of the town are fine, indoors or outdoors). However, they cannot
+      be invisible on ANY floor of the inn/bathhouse. Gnolls will receive clear ingame
+      indicators of when they enter an area that restricts their invisibility, and
+      will be punished harshly if they do not abide by the ingame warnings.
+  - balance: Gnolls now have the tempo trait.
+  TankTheBirb:
+  - rscadd: All witches now have apprentice level arcana crafting skills
+  - rscadd: Gave Godsblood witches the ability to do transmutation things like the
+      other witches.
