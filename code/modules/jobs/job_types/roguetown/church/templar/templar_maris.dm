@@ -60,7 +60,7 @@
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Church Funding.", mint_new = TRUE, mint_label = "Church funding", income_acct = LEDGER_CITIZEN_ESTATE)
 	var/weapons = list("Discipline - Unarmed","Knuckledusters","Paintbrush")
-	var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+	var/weapon_choice = tgui_input_list(H,"Choose your weapon.", "TAKE UP ARMS", weapons)
 	switch(weapon_choice)
 		if("Discipline - Unarmed")
 			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/bandages/pugilist(H))

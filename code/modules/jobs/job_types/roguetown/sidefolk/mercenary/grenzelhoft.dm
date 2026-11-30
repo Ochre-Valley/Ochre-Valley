@@ -161,7 +161,7 @@
 	to_chat(H, span_warning("Trained by the Zenitstadt fencing guild, You have abandoned the bulk of heavier armor for the art of feint and parry. "))
 	if(H.mind)
 		var/weapons = list("Zweihander", "Estoc", "Rapier and Buckler")
-		var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H,"Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Zweihander")
 				backl = /obj/item/rogueweapon/scabbard/gwstrap

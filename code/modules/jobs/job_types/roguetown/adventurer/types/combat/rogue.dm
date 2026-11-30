@@ -277,7 +277,7 @@
 	//OV edit start
 	if(H.mind)
 		var/guns = list("Parrying Dagger", "Pistol and Shot", "Blunderbuss and Scattershot")
-		var/gun_choice = input(H, "Choose a sidearm.", "POWDER AND SHOT") as anything in guns
+		var/gun_choice = tgui_input_list(H, "Choose a sidearm.", "POWDER AND SHOT", guns)
 		H.set_blindness(0)
 		switch(gun_choice)
 			if("Parrying Dagger")

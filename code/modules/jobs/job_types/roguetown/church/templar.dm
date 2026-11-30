@@ -145,7 +145,7 @@
 			cloak = /obj/item/clothing/cloak/templar/eoran
 			if(H.mind)
 				var/helmets = list("Sallet", "Heavy")
-				var/helmetchoice = input(H,"Choose your helmet", "TAKE UP YOUR HELM") as anything in helmets
+				var/helmetchoice = tgui_input_list(H,"Choose your helmet", "TAKE UP YOUR HELM", helmets)
 				switch(helmetchoice)
 					if("Heavy")
 						head = /obj/item/clothing/head/roguetown/helmet/heavy/eoran

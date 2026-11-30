@@ -312,7 +312,7 @@
 	if(should_wear_masc_clothes(H))
 		H.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/male/warrior]
 	var/armors = list("Hides","Muscles")
-	var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMOR") as anything in armors
+	var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMOR", armors)
 	switch(armor_choice)
 		if("Hides")
 			head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm

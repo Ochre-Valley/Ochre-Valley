@@ -50,7 +50,7 @@
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
 	if(H.mind)
 		var/gadgets = list("Pistol", "Blunderbuss", "Crossbow", "Grappling Hook", "Clockwork Drill", "Voltic Gauntlets", "Bronze Limbs")
-		var/gadget_choice = input(H, "Choose a gadget.", "YOUR LATEST CREATION") as anything in gadgets
+		var/gadget_choice = tgui_input_list(H, "Choose a gadget.", "YOUR LATEST CREATION", gadgets)
 		H.set_blindness(0)
 		switch(gadget_choice)
 			if("Pistol")
@@ -99,7 +99,7 @@
 					var/obj/item/bodypart/l_leg/prosthetic/bronzeleft/leftbleg = new()
 					leftbleg.attach_limb(H)
 		var/wrenches = list("Compact Wrench", "Massive Wrench")
-		var/wrench_choice = input(H, "Choose your tool!", "TINKERER'S PRIDE") as anything in wrenches
+		var/wrench_choice = tgui_input_list(H, "Choose your tool!", "TINKERER'S PRIDE", wrenches)
 		switch(wrench_choice)
 			if("Compact Wrench")
 				beltr = /obj/item/rogueweapon/contraption/linker/mace/preloaded

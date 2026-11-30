@@ -402,7 +402,7 @@
 	if(H.mind)
 //OV ADD START - Bailiff Skin Armor
 		var/armor_options = list("Bailiff's Skin Armor", "Light Brigandine Armor")
-		var/armor_choice = input(H, "Choose your armor.", "TAKE UP ARMS") as anything in armor_options
+		var/armor_choice = tgui_input_list(H, "Choose your armor.", "TAKE UP ARMS", armor_options)
 		H.set_blindness(0)
 		switch(armor_choice)
 			if("Bailiff's Skin Armor")
