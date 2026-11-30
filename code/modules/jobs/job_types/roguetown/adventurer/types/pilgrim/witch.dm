@@ -22,7 +22,7 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
-		/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
+		/datum/skill/magic/arcane = SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
 
