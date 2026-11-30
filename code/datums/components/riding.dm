@@ -214,7 +214,7 @@
 	else
 		AM.layer = MOB_LAYER
 
-/datum/component/riding/human/get_offsets(pass_index, mob/living/driver) // OV Edit
+/datum/component/riding/human/get_offsets(pass_index)
 	var/mob/living/carbon/human/human = parent
 	var/obj/item/bodypart/taur/taur = human.get_taur_tail()
 	if(human.buckle_lying)
