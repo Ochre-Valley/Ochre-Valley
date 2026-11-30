@@ -3923,8 +3923,6 @@
 #include "modular\Neu_Food\code\cookware\bowl.dm"
 #include "modular\Neu_Food\code\cookware\cup.dm"
 #include "modular\Neu_Food\code\cookware\fork.dm"
-#include "modular_ochrevalley\code\datums\components\breakin_protection.dm"
-#include "modular_ochrevalley\code\datums\elements\breakin_rules_enforcement.dm"
 #include "modular\Neu_Food\code\cookware\innkeep_lootbox.dm"
 #include "modular\Neu_Food\code\cookware\misc_cookware.dm"
 #include "modular\Neu_Food\code\cookware\pan.dm"
@@ -3983,11 +3981,13 @@
 #include "modular\ze_genesis_call\genesis_call.dm"
 
 
+#include "modular_ochrevalley\code\datums\components\breakin_protection.dm"
+#include "modular_ochrevalley\code\datums\elements\breakin_rules_enforcement.dm"
 #include "modular_ochrevalley\code\__HELPERS\calendar.dm"
 #include "modular_ochrevalley\code\modules\admin\admin_items\admin_items.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\edit_operations\area_door_breakin_protections.dm"
-#include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
 #include "modular_deserttown\desertwalls.dm"
+#include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\map_edit_deployments.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\map_edit_operation.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\edit_operations\deploy_keymasters.dm"
