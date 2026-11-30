@@ -1431,7 +1431,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		ourlist = user.mind.special_items.Copy()
 	if(SSinventory_return.sorted_inv[user.real_name])	//OV ADD - Allows players to retrieve items from vore scenes
 		ourlist += "Recover lost items"					//OV ADD
-	var/item = tgui_input_list(user, "What will I take?", "STASH", null|anything in ourlist)
+	var/item = tgui_input_list(user, "What will I take?", "STASH", null|ourlist)
 	if(!item)
 		return
 	if(!user.Adjacent(host_object))
