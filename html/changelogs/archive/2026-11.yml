@@ -1458,6 +1458,21 @@
         unique weapons + heretic stuff + amulets + mad duke's rapier is no longer
         scavenged-marked
 2026-11-26:
+  NickBelmont:
+    - qol:
+        Possessed observers can now emote, and markdown now works as a possessed
+        observer
+    - bugfix: Windblade compaction now should only fire 1 projectile
+  Ryumi:
+    - rscadd:
+        Added YE OLDE TABLETS O' CHEATING; admin-spawn only items to full-heal
+        / full repair players and repair/sharpen their gear! They can be found by spawning
+        /obj/item/cheat_tablet/repair_all_gear and /obj/item/cheat_tablet/full_heal
+        .
+    - rscadd:
+        Lockpicking tools can no longer be used on particular doors; the towner
+        home doors, and all doors in the inn. These doors have OOC protections from
+        break-ins. They can be identified by unique examine messages making it plain.
   BobProductive:
     - bugfix: Fixes runtime when examining the properties of javelins
     - rscadd: Added an alternative duelist cape, available in the loadout
@@ -1811,6 +1826,20 @@
   dopamiin0:
     - bugfix: barter's skill scaling works now
 2026-11-29:
+  Ryumi:
+    - balance: Gnoll invisibility is no longer indefinite, and lasts one minute.
+    - balance:
+        Gnolls are restricted from being invisible on the ground floor of town,
+        (other floors of the town are fine, indoors or outdoors). However, they cannot
+        be invisible on ANY floor of the inn/bathhouse. Gnolls will receive clear ingame
+        indicators of when they enter an area that restricts their invisibility, and
+        will be punished harshly if they do not abide by the ingame warnings.
+    - balance: Gnolls now have the tempo trait.
+  TankTheBirb:
+    - rscadd: All witches now have apprentice level arcana crafting skills
+    - rscadd:
+        Gave Godsblood witches the ability to do transmutation things like the
+        other witches.
   BobProductive:
     - rscadd: You can now "stuff" roaches in zigtrays
   Ryan180602:
