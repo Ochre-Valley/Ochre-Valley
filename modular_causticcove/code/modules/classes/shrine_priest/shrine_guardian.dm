@@ -59,7 +59,7 @@
 		)
 	var/weapons = list("Naginata + Shortbow", "Hwando + Shortbow", "Kanabo + Shortbow", "Nodachi + Shortbow", "Naginata + Recurve Bow") //OV Edit: Added Naginata + Shortbow
 	if(H.mind)
-		var/weapon_choice = input(H, "Choose your weapons.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapons.", "TAKE UP ARMS", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Kanabo + Shortbow")
@@ -81,8 +81,8 @@
 				//OV Add End: Added option for Naginata Maxing on spawn
 			if("Nodachi + Shortbow")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				backr = /obj/item/rogueweapon/scabbard/gwstrap/nodachi
-				r_hand = /obj/item/rogueweapon/greatsword/nodachi
+				backr = /obj/item/rogueweapon/scabbard/gwstrap
+				r_hand = /obj/item/rogueweapon/greatsword/nodachi/iron
 				l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short
 				//OV ADD END: Added Nodachi for Sword Memes
 			if("Naginata + Recurve Bow")

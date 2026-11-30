@@ -30,9 +30,10 @@
 		for(var/datum/advclass/CHECKS in SSrole_class_handler.sorted_class_categories[CTAG_LICKER_WRETCH])
 			possible_classes += CHECKS
 
-		var/datum/advclass/C = input(H.client, "What is my class?", "Adventure") as null|anything in possible_classes
-		H.licker_subclass = C
-		C.equipme(H)
+		var/datum/advclass/C = tgui_input_list(H.client, "What is my class?", "Adventure", null|possible_classes)
+		if(C)
+			H.licker_subclass = C
+			C.equipme(H)
 
 		H.adjust_skillrank_up_to(/datum/skill/magic/blood, 4, TRUE)
 		var/datum/antagonist/vampire/new_antag = new /datum/antagonist/vampire(generation = GENERATION_NEONATE)
@@ -43,21 +44,10 @@
 			REMOVE_TRAIT(H, TRAIT_CRITICAL_RESISTANCE, null)
 		if(HAS_TRAIT(H, TRAIT_RAGE))
 			REMOVE_TRAIT(H, TRAIT_RAGE, null)
-		to_chat(H, span_danger("You are playing a soft-antagonist role: an outcast, an outlaw, or even possibly a heretic of your faith. You are unwanted by society and likely have a bounty others may try to collect. By choosing to spawn as a Wretch, you are expected to provide texture to the round and setting's story through your actions, friction with other narratives, or possibly outright conflict with other players. This role does not give you the go-ahead to attack others without proper escalation, to bypass server etiquette rules such as rushing PvE content or breaking into undefended areas, or cause major disruptions such as summoning skeletons in the town square. Failure to treat this with appropriate gravitas may result in administrative action. Play these roles to enhance the story for everyone, not to win for yourself.")) //OV Edit
-		//leaving the below in if people want to give lickers outlaw/bounty status again, this will keep it off the trader roles but combat roles will have to choose a bounty
-		/*var/list/traderjobs = list("Aristocrat",
-									"Scholar",
-									"Peddler",
-									"Jeweler",
-									"Harlequin",
-									"Doomsayer",
-									"Cuisiner",
-									"Brewer")
-		if(H.advjob in traderjobs)
-			REMOVE_TRAIT(H, TRAIT_OUTLAW, JOB_TRAIT) //removing since these are non-combat roles and they need to be able to use the stocks and miesters to blend in
-			to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards.")) //giving this notice, since its part of the bounty system
+		if(alert(H, "Were you outed with a price on your head?", "Bounty", "Yes", "No") == "Yes")
+			wretch_select_bounty(H)
 		else
-			wretch_select_bounty(H)*/
+			to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))
 
 		if(HAS_TRAIT(H, TRAIT_DNR))
 			ADD_TRAIT(H, TRAIT_DUSTABLE, TRAIT_GENERIC)//give DNR vampires the option to turn to dust

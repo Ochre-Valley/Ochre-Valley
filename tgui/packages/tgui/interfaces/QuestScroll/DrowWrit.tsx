@@ -70,7 +70,7 @@ export const DrowWrit = (props: {
   return (
     <>
       <p style={writParagraph}>
-        <i>By writ of the {rulerTitle} and the Holy See:</i>
+        <i>By writ of the {rulerTitle} and the Church of Azuria:</i>
       </p>
       <p style={writParagraph}>
         That {subject} hath emerged from the deep dark into the lands of {realm}
@@ -92,10 +92,10 @@ export const DrowWrit = (props: {
         </>
       )}
       <p style={writParagraph}>
-        By writ of the {rulerTitle}, and by counsel of the Holy See, let{' '}
-        {subject} be declared <span style={caputLupinum}>ANATHEMA SIT</span>:
-        accursed before the Tens, owed neither truce nor ransom. Let none parley
-        or trade with them.
+        By writ of the {rulerTitle}, and by counsel of the Church, let {subject}{' '}
+        be declared <span style={caputLupinum}>ANATHEMA SIT</span>: accursed
+        before the Tens, owed neither truce nor ransom. Let none parley or trade
+        with them.
       </p>
       <p style={writParagraph}>
         Slay them and burn what they carry. Upon their death this writ shall
