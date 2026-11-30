@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { formatMammon } from './common/format';
 import {
   pageStyle,
   rulerStyle,
@@ -18,7 +19,6 @@ import { PatronageTab } from './MeisterPanel/PatronageTab';
 import { PersonalTab } from './MeisterPanel/PersonalTab';
 import { PollLevyTab } from './MeisterPanel/PollLevyTab';
 import type { Data, TabKey } from './MeisterPanel/types';
-import { formatMammon } from './common/format';
 
 export const MeisterPanel = () => {
   const { data, act } = useBackend<Data>();

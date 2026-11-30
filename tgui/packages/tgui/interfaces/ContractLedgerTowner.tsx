@@ -142,8 +142,8 @@ const ActivePostingCard = (props: {
     : crown
       ? props.purseBalance
       : company
-      ? props.companyBalance
-      : props.balance;
+        ? props.companyBalance
+        : props.balance;
   const canAfford = purse >= cost;
   return (
     <div className="ContractLedger__Card" style={{ width: 300 }}>
@@ -379,11 +379,15 @@ export const TownerPostingPanel = () => {
         <span>
           Postings: {data.towner_active_postings} / {data.towner_max_postings} |
           Balance: {formatMammon(data.balance)}m
-          {anyCrown && <> | Treasury: {formatMammon(data.towner_purse_balance)}m</>}
+          {anyCrown && (
+            <> | Treasury: {formatMammon(data.towner_purse_balance)}m</>
+          )}
           {anyCrown && !!data.towner_can_pledge && (
             <> | Pledge: {formatMammon(data.towner_pledge_balance)}m</>
           )}
-          {anyCompany && <> | ATC: {formatMammon(data.towner_company_balance)}m</>}
+          {anyCompany && (
+            <> | ATC: {formatMammon(data.towner_company_balance)}m</>
+          )}
         </span>
       </div>
       <div style={blurbStyle}>

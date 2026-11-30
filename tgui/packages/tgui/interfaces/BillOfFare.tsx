@@ -369,7 +369,9 @@ const Picker = () => {
         ))}
       </div>
 
-      <SubLabel>Add a pre-existing item, or write your own custom item</SubLabel>
+      <SubLabel>
+        Add a pre-existing item, or write your own custom item
+      </SubLabel>
       <input
         type="text"
         value={query}
@@ -587,7 +589,8 @@ const CopyPanel = (props: { canImport: boolean }) => {
       {mode === 'in' && canImport && (
         <>
           <SubLabel>
-            Paste a copied menu. It will replace everything currently on the menu.
+            Paste a copied menu. It will replace everything currently on the
+            menu.
           </SubLabel>
           <textarea
             rows={8}
@@ -618,7 +621,9 @@ const CopyPanel = (props: { canImport: boolean }) => {
               setConfirming(false);
             }}
           >
-            {confirming ? 'Click again to replace this menu' : 'Replace this menu'}
+            {confirming
+              ? 'Click again to replace this menu'
+              : 'Replace this menu'}
           </button>
         </>
       )}
@@ -691,9 +696,7 @@ const SignaturePanel = () => {
             maxLength={data.pen_name_len}
             placeholder="Name to sign with"
             style={{ width: '180px' }}
-            onCommit={(text) =>
-              act('set_signature', { mode: 'pen', text })
-            }
+            onCommit={(text) => act('set_signature', { mode: 'pen', text })}
           />
         )}
       </div>
@@ -813,14 +816,20 @@ const ReaderView = () => {
     data.columns.every((info) => !rowsFor(data, info.key).length);
   if (blank) {
     return (
-      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>Nothing here.</div>
+      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>
+        Nothing here.
+      </div>
     );
   }
   return (
     <>
       {!!data.foreign_hand && (
         <div
-          style={{ ...emptyNoteStyle, textAlign: 'center', marginBottom: '6px' }}
+          style={{
+            ...emptyNoteStyle,
+            textAlign: 'center',
+            marginBottom: '6px',
+          }}
         >
           This is written by someone else.
         </div>

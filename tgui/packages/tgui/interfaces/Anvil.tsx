@@ -75,56 +75,58 @@ export const LonelyAnvil = () => {
   );
 };
 
-const AnvilRecipe = memo((props: {
-  recipe: Recipe;
-  pin?: string;
-  act: ActFn;
-  cyclePin: (path: string) => void;
-}) => {
-  const { recipe, pin, act, cyclePin } = props;
-  return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        padding: '3px 4px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-      }}
-    >
-      <button
-        type="button"
-        style={inkButtonStyle({ color: pin ? SEAL_AMBER : INK_FAINT })}
-        title={pinTitle(pin)}
-        onClick={() => cyclePin(recipe.path)}
-      >
-        {pinGlyph(pin)}
-      </button>
-      <button
-        type="button"
-        className="toc-link"
+const AnvilRecipe = memo(
+  (props: {
+    recipe: Recipe;
+    pin?: string;
+    act: ActFn;
+    cyclePin: (path: string) => void;
+  }) => {
+    const { recipe, pin, act, cyclePin } = props;
+    return (
+      <div
         style={{
-          flex: 1,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          textAlign: 'left',
-          background: 'transparent',
-          border: 'none',
-          fontFamily: SERIF,
-          fontSize: FONT_BODY,
-          color: INK,
-          cursor: 'pointer',
-          padding: '2px 0',
+          padding: '3px 4px',
+          borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
         }}
-        onClick={() => act('choose_recipe', { ref: recipe.ref })}
       >
-        <Box className={recipe.icon} inline />
-        {recipe.name}
-      </button>
-    </div>
-  );
-});
+        <button
+          type="button"
+          style={inkButtonStyle({ color: pin ? SEAL_AMBER : INK_FAINT })}
+          title={pinTitle(pin)}
+          onClick={() => cyclePin(recipe.path)}
+        >
+          {pinGlyph(pin)}
+        </button>
+        <button
+          type="button"
+          className="toc-link"
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            textAlign: 'left',
+            background: 'transparent',
+            border: 'none',
+            fontFamily: SERIF,
+            fontSize: FONT_BODY,
+            color: INK,
+            cursor: 'pointer',
+            padding: '2px 0',
+          }}
+          onClick={() => act('choose_recipe', { ref: recipe.ref })}
+        >
+          <Box className={recipe.icon} inline />
+          {recipe.name}
+        </button>
+      </div>
+    );
+  },
+);
 
 export const RecipeDisplay = () => {
   const { act, data } = useBackend<Data>();

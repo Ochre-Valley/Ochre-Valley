@@ -128,7 +128,9 @@ export const AccountsView = (props: { data: Data }) => {
           })}
         </div>
       ) : (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>No accounts.</div>
+        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>
+          No accounts.
+        </div>
       )}
     </div>
   );

@@ -16,13 +16,7 @@ import {
   SERIF,
   sectionHeaderStyle,
 } from '../../common/parchment';
-import type {
-  ActFn,
-  CatalogData,
-  FavorData,
-  FavorLedgerEntry,
-  HarborData,
-} from '../types';
+import type { ActFn, FavorData, FavorLedgerEntry, HarborData } from '../types';
 
 const labelStyle = {
   fontFamily: SERIF,

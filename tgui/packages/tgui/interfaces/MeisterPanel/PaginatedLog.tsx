@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
-
+import { formatMammon } from '../common/format';
 import {
   FONT_BODY,
   INK,
@@ -10,7 +10,6 @@ import {
   SEAL_RED,
 } from '../common/parchment';
 import type { LogEntry } from './types';
-import { formatMammon } from '../common/format';
 
 const PAGE_SIZE = 20;
 

@@ -2,6 +2,9 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { DawnForecast, forecastVisible } from './common/DawnForecast';
+import { formatMammon } from './common/format';
+import { MarketBand } from './common/MarketBand';
 import {
   cardStyle,
   FONT_BODY,
@@ -22,9 +25,6 @@ import {
   subtitleStyle,
   titleStyle,
 } from './common/parchment';
-import { DawnForecast, forecastVisible } from './common/DawnForecast';
-import { MarketBand } from './common/MarketBand';
-import { formatMammon } from './common/format';
 
 type StockRow = {
   ref: string;
@@ -271,8 +271,7 @@ const MarketBar = (props: { row: StockRow }) => {
       {segments.map((seg, i) => {
         const current =
           row.amount >= seg.from && (seg.to === null || row.amount <= seg.to);
-        const color =
-          i < 3 ? SEAL_RED : i === 3 ? INK_FAINT : SEAL_GREEN;
+        const color = i < 3 ? SEAL_RED : i === 3 ? INK_FAINT : SEAL_GREEN;
         return (
           <div
             key={seg.label}

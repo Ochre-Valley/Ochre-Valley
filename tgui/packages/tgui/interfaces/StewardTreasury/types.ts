@@ -38,6 +38,9 @@ export const employedFor = (data: Data, job: string) =>
   data.employed?.[job] || 0;
 
 export const payrollTotal = (data: Data) =>
-  data.payroll.reduce((sum, row) => sum + row.wage * employedFor(data, row.job), 0);
+  data.payroll.reduce(
+    (sum, row) => sum + row.wage * employedFor(data, row.job),
+    0,
+  );
 
 export type TabKey = 'accounts' | 'payroll' | 'debts';

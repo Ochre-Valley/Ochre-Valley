@@ -1,3 +1,4 @@
+import { formatMammon } from '../../common/format';
 import {
   fieldLabelStyle,
   fieldRowStyle,
@@ -11,7 +12,6 @@ import { BathhouseOrdinanceSection } from './BathhouseOrdinanceSection';
 import { FundActivity } from './FundActivity';
 import { IssueLoanSection } from './IssueLoanSection';
 import { WithdrawSection } from './WithdrawSection';
-import { formatMammon } from '../../common/format';
 
 export const FundView = ({
   fund,

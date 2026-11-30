@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   ellipsisCellStyle,
   FONT_BODY,
@@ -20,7 +21,6 @@ import {
   SERIF,
   TITLE,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   ActiveOffer,
   CaravanRoute,
@@ -183,14 +183,17 @@ export const CaravansView = (props: { data: Data }) => {
   const selectedRequest = data.active_orders.find((o) => o.ref === requestRef);
   const selectedOffer = data.active_offers.find((o) => o.ref === offerRef);
   const tributeState = tributeId ? data.region_caravan[tributeId] : undefined;
-  const selectedTribute = tributeState && !tributeState.tribute_blocker ? tributeId : null;
+  const selectedTribute =
+    tributeState && !tributeState.tribute_blocker ? tributeId : null;
 
   const pickedRegions = [
     selectedRequest?.region_id,
     selectedOffer?.region_id,
     selectedTribute,
   ].filter(Boolean) as string[];
-  const lockRoute = pickedRegions.length ? routeOfRegion[pickedRegions[0]] : null;
+  const lockRoute = pickedRegions.length
+    ? routeOfRegion[pickedRegions[0]]
+    : null;
   const lockRouteName = routes.find((r) => r.id === lockRoute)?.name ?? '';
 
   const requestQuote =
@@ -211,7 +214,8 @@ export const CaravansView = (props: { data: Data }) => {
       : -selectedOffer.total_price
     : 0;
   const tributeQuote =
-    selectedTribute && data.caravan_quote?.tribute?.region_id === selectedTribute
+    selectedTribute &&
+    data.caravan_quote?.tribute?.region_id === selectedTribute
       ? data.caravan_quote.tribute
       : null;
   const tributeResale =
@@ -296,7 +300,8 @@ export const CaravansView = (props: { data: Data }) => {
             &middot; <span style={{ color: INK }}>{trip.route}:</span>{' '}
             {[
               trip.request,
-              trip.offer && `${trip.offer}${trip.sell_offer ? ' to Market' : ''}`,
+              trip.offer &&
+                `${trip.offer}${trip.sell_offer ? ' to Market' : ''}`,
               trip.tribute &&
                 `${trip.tribute} tribute${trip.sell_tribute ? ' to Market' : ''}`,
             ]
@@ -392,7 +397,8 @@ export const CaravansView = (props: { data: Data }) => {
               })
             }
             onExtend={() =>
-              selectedRequest && act('extend_order', { ref: selectedRequest.ref })
+              selectedRequest &&
+              act('extend_order', { ref: selectedRequest.ref })
             }
           />
           <OfferPanel
@@ -407,7 +413,12 @@ export const CaravansView = (props: { data: Data }) => {
           />
         </div>
         <div
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            minWidth: 0,
+          }}
         >
           <div
             style={{
@@ -419,7 +430,12 @@ export const CaravansView = (props: { data: Data }) => {
             }}
           >
             <div
-              style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                minWidth: 0,
+              }}
             >
               <span style={labelStyle}>Tribute</span>
               <span
@@ -429,7 +445,10 @@ export const CaravansView = (props: { data: Data }) => {
                 }}
                 title={
                   selectedTribute
-                    ? tributeText(data.region_caravan[selectedTribute], goodName)
+                    ? tributeText(
+                        data.region_caravan[selectedTribute],
+                        goodName,
+                      )
                     : undefined
                 }
               >
@@ -443,7 +462,9 @@ export const CaravansView = (props: { data: Data }) => {
                   disabled={sequestered}
                   note={sequesteredNote}
                   label="Sell on arrival"
-                  onToggle={() => act('caravan_sell_toggle', { kind: 'tribute' })}
+                  onToggle={() =>
+                    act('caravan_sell_toggle', { kind: 'tribute' })
+                  }
                 />
               )}
             </div>
@@ -504,7 +525,11 @@ export const CaravansView = (props: { data: Data }) => {
           >
             <span>Send caravan</span>
             <span
-              style={{ fontSize: FONT_SMALL, fontWeight: 'normal', color: INK_SOFT }}
+              style={{
+                fontSize: FONT_SMALL,
+                fontWeight: 'normal',
+                color: INK_SOFT,
+              }}
             >
               {sendNote}
             </span>
@@ -588,7 +613,8 @@ const RouteBlock = (props: {
   );
   const blockadedCount = route.subroutes.reduce(
     (n, sub) =>
-      n + sub.region_ids.filter((id) => data.region_caravan[id]?.blockaded).length,
+      n +
+      sub.region_ids.filter((id) => data.region_caravan[id]?.blockaded).length,
     0,
   );
   const payouts = data.quality_payouts || [];
@@ -670,7 +696,9 @@ const RouteBlock = (props: {
           const orders = data.active_orders.filter(
             (o) => o.region_id === regionId,
           );
-          const offer = data.active_offers.find((o) => o.region_id === regionId);
+          const offer = data.active_offers.find(
+            (o) => o.region_id === regionId,
+          );
           const tributeBlocker = state?.tribute_blocker ?? '';
           const cellDisabled = (blockaded && !state?.escorted) || locked;
           return (
@@ -714,9 +742,9 @@ const RouteBlock = (props: {
                     style={cellStyle(props.requestRef === o.ref, cellDisabled)}
                   >
                     <Phrases parts={requestParts(o, goodName)} />
-                    {o.items.some((it) => props.shortageGoods.has(it.good_id)) && (
-                      <span style={tagStyle(SEAL_RED)}>SHORTAGE</span>
-                    )}
+                    {o.items.some((it) =>
+                      props.shortageGoods.has(it.good_id),
+                    ) && <span style={tagStyle(SEAL_RED)}>SHORTAGE</span>}
                     {!!o.has_warehouse && (
                       <span style={tagStyle(SEAL_BLUE)}>WAREHOUSE</span>
                     )}
@@ -739,7 +767,10 @@ const RouteBlock = (props: {
                     type="button"
                     disabled={cellDisabled}
                     onClick={() => props.onOffer(offer.ref)}
-                    style={cellStyle(props.offerRef === offer.ref, cellDisabled)}
+                    style={cellStyle(
+                      props.offerRef === offer.ref,
+                      cellDisabled,
+                    )}
                   >
                     <Phrases parts={[offerLabel(offer, goodName)]} />
                     {!!offer.halved && (
@@ -777,7 +808,6 @@ const RouteBlock = (props: {
                   </button>
                 )}
               </div>
-
             </div>
           );
         }),
@@ -825,7 +855,9 @@ const PanelHead = (props: {
   terms?: string;
   tag?: ReactNode;
 }) => (
-  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', minWidth: 0 }}>
+  <div
+    style={{ display: 'flex', alignItems: 'baseline', gap: '8px', minWidth: 0 }}
+  >
     <span style={labelStyle}>{props.label}</span>
     {props.title && (
       <b style={ellipsisCellStyle} title={props.title}>
@@ -866,7 +898,9 @@ const Projection = (props: {
       <span key={p.label} style={{ whiteSpace: 'nowrap' }}>
         {i > 0 && <span style={{ color: INK_FAINT }}>&middot; </span>}
         <span style={{ color: INK_SOFT }}>{p.label}</span>{' '}
-        <span style={{ color: p.color, fontWeight: p.bold ? 'bold' : 'normal' }}>
+        <span
+          style={{ color: p.color, fontWeight: p.bold ? 'bold' : 'normal' }}
+        >
           {p.amount}
         </span>
       </span>

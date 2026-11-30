@@ -3,7 +3,12 @@ import { useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatMammon } from './common/format';
-import { pageStyle, SEAL_AMBER, tabBarStyle, tabStyle } from './common/parchment';
+import {
+  pageStyle,
+  SEAL_AMBER,
+  tabBarStyle,
+  tabStyle,
+} from './common/parchment';
 import { StewardHeader } from './common/StewardHeader';
 import { AccountsView } from './StewardTreasury/AccountsView';
 import { DebtsView } from './StewardTreasury/DebtsView';

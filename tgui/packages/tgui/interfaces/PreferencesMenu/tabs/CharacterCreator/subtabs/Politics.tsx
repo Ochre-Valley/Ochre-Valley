@@ -143,9 +143,7 @@ const FactionSection = (props: { constantData: ConstantData }) => {
             &quot;{faction.motto}&quot;
           </Box>
         ) : null}
-        {faction.description ? (
-          <Box mt={0.5}>{faction.description}</Box>
-        ) : null}
+        {faction.description ? <Box mt={0.5}>{faction.description}</Box> : null}
         {faction.members ? (
           <Box mt={0.5}>
             <b>Members:</b> {faction.members}
@@ -303,8 +301,7 @@ const EstateSection = (props: { constantData: ConstantData }) => {
                   </Box>
                   {found.region.occasional.length ? (
                     <Box mt={0.5}>
-                      <b>Occasionally:</b>{' '}
-                      {found.region.occasional.join(', ')}
+                      <b>Occasionally:</b> {found.region.occasional.join(', ')}
                     </Box>
                   ) : null}
                   <Box mt={0.5} color="label">
@@ -316,8 +313,7 @@ const EstateSection = (props: { constantData: ConstantData }) => {
               ) : null}
               {found.region.gifts.length ? (
                 <Box mt={0.5}>
-                  <b>Gifts, every third dae:</b>{' '}
-                  {found.region.gifts.join(', ')}
+                  <b>Gifts, every third dae:</b> {found.region.gifts.join(', ')}
                 </Box>
               ) : null}
               <Box mt={0.5} color="average">

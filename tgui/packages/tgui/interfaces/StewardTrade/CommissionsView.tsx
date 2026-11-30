@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -11,10 +12,9 @@ import {
   inkButtonStyle,
   PARCHMENT_SHADOW,
   SEAL_AMBER,
-  sectionHeaderStyle,
   SERIF,
+  sectionHeaderStyle,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   CommissionCatalogEntry,
   CommissionOrder,
@@ -71,7 +71,9 @@ const CommissionLine = (props: {
             {open ? '▴' : '▾'}
           </span>
         )}
-        <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>{entry?.desc}</div>
+        <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
+          {entry?.desc}
+        </div>
       </button>
       <span style={{ textAlign: 'right', color: INK }}>
         {formatMammon(row.price)}m
@@ -124,7 +126,9 @@ const OrderLine = (props: { order: CommissionOrder }) => {
   return (
     <div style={{ display: 'flex', gap: '8px', padding: '2px 0' }}>
       <span style={{ color: INK }}>{props.order.name}</span>
-      <span style={{ marginLeft: 'auto', fontSize: FONT_SMALL, color: INK_SOFT }}>
+      <span
+        style={{ marginLeft: 'auto', fontSize: FONT_SMALL, color: INK_SOFT }}
+      >
         arrives in <MinutesLeft seconds={props.order.seconds_left} />
       </span>
     </div>

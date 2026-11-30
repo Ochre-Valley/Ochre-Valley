@@ -512,7 +512,11 @@ const RecipeDetailSection = ({
 const CraftProgress = (props: { percent: number }) => (
   <Stack align="center">
     <Stack.Item grow>
-      <ParchmentProgressBar value={props.percent} max={100} color={SEAL_AMBER} />
+      <ParchmentProgressBar
+        value={props.percent}
+        max={100}
+        color={SEAL_AMBER}
+      />
     </Stack.Item>
     <Stack.Item color="label">{props.percent}%</Stack.Item>
   </Stack>

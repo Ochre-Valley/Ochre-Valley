@@ -1,8 +1,8 @@
 import { type CSSProperties, Fragment, type ReactNode, useState } from 'react';
 
 import { DawnForecast, reachLabel } from '../common/DawnForecast';
-import { MarketBand } from '../common/MarketBand';
 import { formatMammon } from '../common/format';
+import { MarketBand } from '../common/MarketBand';
 import {
   badgeStyle,
   FONT_BODY,
@@ -14,8 +14,8 @@ import {
   PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_RED,
-  sectionHeaderStyle,
   SERIF,
+  sectionHeaderStyle,
   subTabStyle,
   TITLE,
   TITLE_FONT,
@@ -94,10 +94,7 @@ const raidBadge = (blockaded: unknown, escorted: unknown) =>
     </span>
   ) : null;
 
-const links = (
-  map: Record<string, Record<string, TradeLink>>,
-  key: string,
-) => {
+const links = (map: Record<string, Record<string, TradeLink>>, key: string) => {
   if (!map[key]) {
     map[key] = {};
   }
@@ -326,7 +323,9 @@ const GroupHead = (props: {
       {props.open ? '▾' : '▸'}
     </span>
     <span style={{ flex: '1 1 auto', minWidth: 0 }}>{props.label}</span>
-    <span style={{ color: INK_FAINT, fontSize: FONT_SMALL, fontWeight: 'normal' }}>
+    <span
+      style={{ color: INK_FAINT, fontSize: FONT_SMALL, fontWeight: 'normal' }}
+    >
       {props.count}
     </span>
   </button>
@@ -424,12 +423,19 @@ const RegionList = (props: {
           />
           {groupOpen(`route:${route.id}`) &&
             subroutes.map(({ sub, ids }) => (
-              <div key={sub.id} style={{ paddingLeft: '8px', marginTop: '2px' }}>
+              <div
+                key={sub.id}
+                style={{ paddingLeft: '8px', marginTop: '2px' }}
+              >
                 <div style={smallSoftStyle}>
                   {sub.name}
                   {raidBadge(
-                    sub.region_ids.some((id) => data.region_caravan[id]?.blockaded),
-                    sub.region_ids.some((id) => data.region_caravan[id]?.escorted),
+                    sub.region_ids.some(
+                      (id) => data.region_caravan[id]?.blockaded,
+                    ),
+                    sub.region_ids.some(
+                      (id) => data.region_caravan[id]?.escorted,
+                    ),
                   )}
                 </div>
                 {ids.map(row)}
@@ -600,7 +606,11 @@ const RegionDetail = (props: {
           {r.tribute.map((gid, i) => (
             <Fragment key={gid}>
               {i > 0 && ', '}
-              <button type="button" style={linkStyle} onClick={() => onGood(gid)}>
+              <button
+                type="button"
+                style={linkStyle}
+                onClick={() => onGood(gid)}
+              >
                 {goodName(gid)}
               </button>
             </Fragment>
@@ -749,8 +759,9 @@ const GoodDetail = (props: {
   };
   const byName = (a: string, b: string) =>
     regionName(a).localeCompare(regionName(b));
-  const byShare = (links: Record<string, TradeLink>) => (a: string, b: string) =>
-    (links[b].share ?? 0) - (links[a].share ?? 0);
+  const byShare =
+    (links: Record<string, TradeLink>) => (a: string, b: string) =>
+      (links[b].share ?? 0) - (links[a].share ?? 0);
   const supplyIds = Object.keys(suppliers).sort(byShare(suppliers));
   const demandIds = Object.keys(demanders).sort(byShare(demanders));
 
@@ -845,7 +856,8 @@ const TradeSection = (props: {
   typeCell: (link: TradeLink) => ReactNode;
   routeCell: (rid: string) => ReactNode;
 }) => {
-  const { title, help, raidedHelp, links, ids, shareTitle, empty, data } = props;
+  const { title, help, raidedHelp, links, ids, shareTitle, empty, data } =
+    props;
   const raided = raidedPct(data, links);
   return (
     <>

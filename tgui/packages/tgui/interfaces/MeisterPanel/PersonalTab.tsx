@@ -1,5 +1,5 @@
 import { useState } from 'react';
-
+import { formatMammon } from '../common/format';
 import {
   BUTTON_BG,
   cardStyle,
@@ -15,7 +15,6 @@ import {
   sectionHeaderStyle,
 } from '../common/parchment';
 import type { TabProps } from './types';
-import { formatMammon } from '../common/format';
 
 const DENOMS = [
   { id: 'GOLD', label: 'Gold', value: 10 },
@@ -125,8 +124,8 @@ export const PersonalTab = ({ data, act }: TabProps) => {
           <div style={fieldRowStyle}>
             <div style={fieldLabelStyle}>Owed</div>
             <div style={fieldValueStyle}>
-              {formatMammon(loan.remaining)}m of {loan.principal}m principal
-              at {loan.interest_pct}%/day
+              {formatMammon(loan.remaining)}m of {loan.principal}m principal at{' '}
+              {loan.interest_pct}%/day
             </div>
           </div>
           <div style={fieldRowStyle}>

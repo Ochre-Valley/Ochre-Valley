@@ -19,7 +19,10 @@ export const headCell = (align: Align = 'left'): CSSProperties => ({
   whiteSpace: 'nowrap',
 });
 
-export const bodyCell = (first: boolean, align: Align = 'left'): CSSProperties => ({
+export const bodyCell = (
+  first: boolean,
+  align: Align = 'left',
+): CSSProperties => ({
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'center',

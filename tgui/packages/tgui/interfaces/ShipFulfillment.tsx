@@ -231,7 +231,10 @@ const Subsection = (props: {
   );
 };
 
-const ManifestSection = (props: { manifest: Manifest; keepPercent: number }) => {
+const ManifestSection = (props: {
+  manifest: Manifest;
+  keepPercent: number;
+}) => {
   const { manifest, keepPercent } = props;
   const grouped: Record<string, DemandLine[]> = {};
   for (const line of manifest.lines) {

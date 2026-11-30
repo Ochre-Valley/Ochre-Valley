@@ -67,9 +67,7 @@ const ItemRow = (props: {
         {contents.length ? (
           <Tooltip
             position="bottom-start"
-            content={contents.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
+            content={contents.map((line) => <div key={line}>{line}</div>)}
           >
             <span>{item.name}</span>
           </Tooltip>

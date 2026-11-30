@@ -1,3 +1,4 @@
+import { formatMammon } from '../../common/format';
 import {
   cardStyle,
   FONT_BODY,
@@ -13,7 +14,6 @@ import {
   sectionHeaderStyle,
 } from '../../common/parchment';
 import type { FundLogEntry, HarborData } from '../types';
-import { formatMammon } from '../../common/format';
 
 const labelStyle = {
   fontFamily: SERIF,

@@ -129,7 +129,12 @@ export type Subsidiary = {
   poll_arrears: { name: string; job: string; owed: number }[];
   payables: { name: string; balance: number }[];
   receivables: { name: string; balance: number }[];
-  inventory: { name: string; units: number; unit_price: number; value: number }[];
+  inventory: {
+    name: string;
+    units: number;
+    unit_price: number;
+    value: number;
+  }[];
   inventory_live: number;
   inventory_booked: number;
   payroll: {

@@ -154,7 +154,9 @@ const EventRow = (props: { event: EconomicEvent }) => {
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
         {scarce.length > 0 && (
-          <span style={{ fontSize: FONT_SMALL, color: SEAL_RED }}>Shortage</span>
+          <span style={{ fontSize: FONT_SMALL, color: SEAL_RED }}>
+            Shortage
+          </span>
         )}
         {cheap.length > 0 && (
           <span style={{ fontSize: FONT_SMALL, color: SEAL_GREEN }}>Glut</span>
@@ -175,7 +177,9 @@ const EventRow = (props: { event: EconomicEvent }) => {
             ...smallSoft,
           }}
         >
-          <span style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere' }}>
+          <span
+            style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere' }}
+          >
             {relief}
           </span>
           <div
@@ -189,7 +193,11 @@ const EventRow = (props: { event: EconomicEvent }) => {
             }}
           >
             <div
-              style={{ height: '100%', width: `${pct}%`, background: SEAL_GREEN }}
+              style={{
+                height: '100%',
+                width: `${pct}%`,
+                background: SEAL_GREEN,
+              }}
             />
           </div>
         </div>

@@ -57,9 +57,7 @@ const EventCard = ({ event }: { event: EconomicEvent }) => {
         {scarce.length > 0 && (
           <span style={badgeStyle(SEAL_RED)}>SHORTAGE</span>
         )}
-        {cheap.length > 0 && (
-          <span style={badgeStyle(SEAL_GREEN)}>GLUT</span>
-        )}
+        {cheap.length > 0 && <span style={badgeStyle(SEAL_GREEN)}>GLUT</span>}
         <span
           style={{
             fontSize: FONT_TITLE,

@@ -40,7 +40,11 @@ const WageInput = (props: { row: PayrollRow }) => {
       {floor > 0 && (
         <span
           title="Charter minimum"
-          style={{ fontSize: FONT_SMALL, color: SEAL_AMBER, whiteSpace: 'nowrap' }}
+          style={{
+            fontSize: FONT_SMALL,
+            color: SEAL_AMBER,
+            whiteSpace: 'nowrap',
+          }}
         >
           min {formatMammon(floor)}m
         </span>
@@ -95,7 +99,9 @@ export const PayrollView = (props: { data: Data }) => {
             return (
               <Fragment key={row.job}>
                 {first && (
-                  <div style={factionHeadingStyle}>{row.faction ?? 'Other'}</div>
+                  <div style={factionHeadingStyle}>
+                    {row.faction ?? 'Other'}
+                  </div>
                 )}
                 <div style={rowStyle}>
                   <span style={{ ...bodyCell(first), color: INK }}>
@@ -104,7 +110,9 @@ export const PayrollView = (props: { data: Data }) => {
                   <div style={bodyCell(first)}>
                     <WageInput row={row} />
                   </div>
-                  <span style={{ ...bodyCell(first, 'right'), color: INK_SOFT }}>
+                  <span
+                    style={{ ...bodyCell(first, 'right'), color: INK_SOFT }}
+                  >
                     {employed}
                   </span>
                   <span style={{ ...bodyCell(first, 'right'), color: INK }}>

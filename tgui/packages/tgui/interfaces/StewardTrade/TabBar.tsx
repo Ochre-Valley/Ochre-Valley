@@ -1,4 +1,10 @@
-import { FONT_BODY, INK, INK_FAINT, INK_SOFT, SERIF } from '../common/parchment';
+import {
+  FONT_BODY,
+  INK,
+  INK_FAINT,
+  INK_SOFT,
+  SERIF,
+} from '../common/parchment';
 import type { TabKey } from './types';
 
 const TABS: { key: TabKey; label: string }[] = [

@@ -92,10 +92,10 @@ export const DrowWrit = (props: {
         </>
       )}
       <p style={writParagraph}>
-        By writ of the {rulerTitle}, and by counsel of the Church, let{' '}
-        {subject} be declared <span style={caputLupinum}>ANATHEMA SIT</span>:
-        accursed before the Tens, owed neither truce nor ransom. Let none parley
-        or trade with them.
+        By writ of the {rulerTitle}, and by counsel of the Church, let {subject}{' '}
+        be declared <span style={caputLupinum}>ANATHEMA SIT</span>: accursed
+        before the Tens, owed neither truce nor ransom. Let none parley or trade
+        with them.
       </p>
       <p style={writParagraph}>
         Slay them and burn what they carry. Upon their death this writ shall
