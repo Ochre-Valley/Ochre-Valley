@@ -2,13 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { focusWindow } from 'tgui/focus';
 import { Window } from 'tgui/layouts';
-import {
-  Autofocus,
-  Button,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Autofocus, Button, Input, Section, Stack } from 'tgui-core/components';
 import { globalEvents } from 'tgui-core/events';
 import { KEY } from 'tgui-core/keys';
 
