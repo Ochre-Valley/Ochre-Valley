@@ -16,7 +16,13 @@ import {
   SERIF,
   sectionHeaderStyle,
 } from '../../common/parchment';
-import type { ActFn, FavorData, FavorLedgerEntry, HarborData } from '../types';
+import type {
+  ActFn,
+  CatalogData,
+  FavorData,
+  FavorLedgerEntry,
+  HarborData,
+} from '../types';
 
 const labelStyle = {
   fontFamily: SERIF,
@@ -583,8 +589,15 @@ const AutoHailerToggle = (props: {
         >
           {on ? 'WORKING' : 'STANDING DOWN'}
         </span>
+        <button
+          type="button"
+          style={inkButtonStyle({})}
+          onClick={() => act('toggle_auto_hailer')}
+        >
+          {on ? 'Stand down' : 'Set the crew to work'}
+        </button>
       </div>
-      <div style={{ ...noteStyle, marginBottom: '6px' }}>
+      <div style={noteStyle}>
         While the crew works, they spend your daily hails and send each ship off
         once she meets her target or has sat in port a full day.{' '}
         <b>
@@ -592,13 +605,97 @@ const AutoHailerToggle = (props: {
           you favor. Your favor can go below zero.
         </b>
       </div>
-      <button
-        type="button"
-        style={inkButtonStyle({})}
-        onClick={() => act('toggle_auto_hailer')}
+    </div>
+  );
+};
+
+const SpendFavorCard = (props: {
+  favor: FavorData;
+  catalogs: CatalogData[];
+  act: ActFn;
+}) => {
+  const { favor, catalogs, act } = props;
+  return (
+    <div style={{ ...cardStyle, marginTop: '10px' }}>
+      <div style={{ ...sectionHeaderStyle, marginTop: '4px' }}>Spend favor</div>
+      <SendForShip favor={favor} act={act} />
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+          gap: '6px',
+          marginTop: '6px',
+        }}
       >
-        {on ? 'Stand down' : 'Set the crew to work'}
-      </button>
+        <SinkTile
+          label="Rent the fishermen's pier"
+          flavor="Use your influence to rent an additional pier at the dock for this week so more ships can dock. It is not like the fishermen are using it, anyway."
+          cost={favor.pier_cost}
+          current={favor.current}
+          done={!!favor.pier_rented}
+          doneLabel="LET THIS WEEK"
+          action="rent_pier"
+          act={act}
+        />
+        <SinkTile
+          label="Petition for increased monopoly rights on export"
+          flavor={`The law against cabotage bars re-exporting town goods. Unless you're part of the Azurian Trading Company, who have a special monopoly on doing so. ${favor.licence_left}m of ${favor.licence_total}m is left today. Expanding it doubles the allowance for the rest of the week.`}
+          cost={favor.licence_cost}
+          current={favor.current}
+          done={!!favor.licence_extended}
+          doneLabel="EXPANDED"
+          action="extend_export_licence"
+          act={act}
+        />
+        <SinkTile
+          label="Call in the Company Gnomes"
+          flavor="Invoke the contract with the Azurian Guild of Porters and Stevedores. They handle Silverface sales and you recover the margins for yourself. For some odd reason, no one has ever spotted these gnomes. Do not let this deter you. You will profit greatly without lifting a finger for the rest of the week."
+          cost={favor.gnome_cost}
+          current={favor.current}
+          done={!!favor.gnome_unlocked}
+          doneLabel="ON THE PAYROLL"
+          action="unlock_gnomes"
+          act={act}
+        />
+        {!favor.auto_hailer_unlocked ? (
+          <SinkTile
+            label="Retain the Harbor Crew"
+            flavor="Put the Captain of Stevedores on a permanent retainer. Once paid, you can set the crew to work at the docks at any time. They hail ships at random and send off those that have stayed too long. That is useful when you are away from the wharf. Ships that leave short of their target still cost you favor. Your favor can drop below zero."
+            cost={favor.auto_hailer_cost}
+            current={favor.current}
+            done={false}
+            doneLabel="ON RETAINER"
+            action="unlock_auto_hailer"
+            act={act}
+          />
+        ) : (
+          <AutoHailerToggle
+            on={!!favor.auto_hailer_on}
+            favor={favor}
+            act={act}
+          />
+        )}
+        {/* TODO: flavor - charter button label + flavor (catalog.desc from DM, origin note inline) */}
+        {catalogs.map((catalog) => (
+          <SinkTile
+            key={catalog.id}
+            label={`Open the ${catalog.name}`}
+            flavor={
+              catalog.desc +
+              (catalog.origin_access
+                ? ` Your ${catalog.home_label} already opens it to you at ${catalog.discount_pct}% off. Pay to open it to everyone who trades at your Goldface.`
+                : '')
+            }
+            cost={catalog.favor_cost}
+            current={favor.current}
+            done={!!catalog.unlocked}
+            doneLabel="CHARTER OPEN"
+            action="unlock_catalog"
+            params={{ catalog: catalog.id }}
+            act={act}
+          />
+        ))}
+      </div>
     </div>
   );
 };
