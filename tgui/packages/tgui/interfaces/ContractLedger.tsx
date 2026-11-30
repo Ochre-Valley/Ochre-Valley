@@ -4,7 +4,6 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { formatMammon, formatRatioPct } from './common/format';
 import { InnkeeperRumorPanel } from './ContractLedgerInnkeeper';
 import {
   type IssuedContract,
@@ -12,6 +11,7 @@ import {
 } from './ContractLedgerIssued';
 import { StewardDefensePanel } from './ContractLedgerSteward';
 import { TownerPostingPanel } from './ContractLedgerTowner';
+import { formatMammon, formatRatioPct } from './common/format';
 
 type SizeRow = {
   size: number;
@@ -309,12 +309,7 @@ export const ContractLedger = () => {
   const regionTabs = [ALL_REGIONS, ...(data.regions || [])];
 
   return (
-    <Window
-      title="Contract Ledger"
-      width={1000}
-      height={760}
-      theme="grimoire"
-    >
+    <Window title="Contract Ledger" width={1000} height={760} theme="grimoire">
       <Window.Content fitted>
         <div className="ContractLedger">
           <div className="ContractLedger__Header">
@@ -465,9 +460,10 @@ const HoardRecoveryCallStrip = () => {
     >
       <div style={{ fontWeight: 'bold', marginBottom: '3px' }}>
         Hoard Recovery: a fellowship of {minFellows} or more can put up a{' '}
-        {pledge}m stake to call for a recovery scroll on any region whose brigand
-        hoard has reached {hoardMin}m. It pays the usual blockade reward. The
-        Crown taxes {taxPct} of the recovered hoard as Recovered Spoils.
+        {pledge}m stake to call for a recovery scroll on any region whose
+        brigand hoard has reached {hoardMin}m. It pays the usual blockade
+        reward. The Crown taxes {taxPct} of the recovered hoard as Recovered
+        Spoils.
       </div>
       {regions.map((r) => (
         <div
@@ -490,7 +486,9 @@ const HoardRecoveryCallStrip = () => {
             <Button
               disabled={!!blockReason}
               tooltip={blockReason}
-              onClick={() => act('request_hoard_recovery', { region: r.region })}
+              onClick={() =>
+                act('request_hoard_recovery', { region: r.region })
+              }
             >
               Call for Recovery
             </Button>
@@ -643,9 +641,7 @@ const ContractCard = (props: { contract: Contract }) => {
   const [foes, setFoes] = useState<string | null>(null);
   const useVeteran = veteran && !!c.can_veteran;
   const foeOptions = c.foe_options || [];
-  const pickedFoes = foeOptions.find(
-    (o) => o.key === (foes ?? c.foes),
-  );
+  const pickedFoes = foeOptions.find((o) => o.key === (foes ?? c.foes));
   const cycleFoes = (step: number) => {
     const count = foeOptions.length;
     const index = pickedFoes ? foeOptions.indexOf(pickedFoes) : 0;
@@ -668,18 +664,18 @@ const ContractCard = (props: { contract: Contract }) => {
           : soloLimited
             ? data.solo_limit_reason
             : takeCooldown > 0
-            ? `You've signed too many contracts recently. Wait ${takeCooldown}s before signing another.`
-            : atCap
-              ? fellowsHeld > 0
-                ? `Your fellowship already holds ${data.active_max} contracts.`
-                : `You already hold ${data.active_max} contracts.`
-              : cantAfford
-                ? `You need ${c.deposit} mammon in your account for the deposit.`
-                : fellowshipShort
-                  ? `You need a fellowship of ${c.required_fellowship_size}. Yours has ${data.user_fellowship_size || 0}.`
-                  : notLeader
-                    ? 'Only the fellowship leader can sign this contract.'
-                    : undefined;
+              ? `You've signed too many contracts recently. Wait ${takeCooldown}s before signing another.`
+              : atCap
+                ? fellowsHeld > 0
+                  ? `Your fellowship already holds ${data.active_max} contracts.`
+                  : `You already hold ${data.active_max} contracts.`
+                : cantAfford
+                  ? `You need ${c.deposit} mammon in your account for the deposit.`
+                  : fellowshipShort
+                    ? `You need a fellowship of ${c.required_fellowship_size}. Yours has ${data.user_fellowship_size || 0}.`
+                    : notLeader
+                      ? 'Only the fellowship leader can sign this contract.'
+                      : undefined;
   const stamps: { label: string; modifier: string }[] = [];
   if (c.is_rumor) stamps.push({ label: 'RUMORED!', modifier: 'rumor' });
   if (c.shows_commission_seal)
@@ -804,8 +800,7 @@ const ContractCard = (props: { contract: Contract }) => {
         const levy = Math.round(payout * levyRate);
         const guild = Math.round(payout * guildRate);
         const purse = payout - levy - guild;
-        const sizeTable =
-          (useVeteran && c.veteran_size_table) || c.size_table;
+        const sizeTable = (useVeteran && c.veteran_size_table) || c.size_table;
         const sizeRows = sizeTable
           ? toSizeRows(sizeTable, c.required_fellowship_size)
           : null;
@@ -977,8 +972,8 @@ const ActiveStrip = (props: {
         : soloLimited
           ? data.solo_limit_reason
           : takeCooldown > 0
-          ? `You've signed too many contracts recently. Wait ${takeCooldown}s before signing another.`
-          : null;
+            ? `You've signed too many contracts recently. Wait ${takeCooldown}s before signing another.`
+            : null;
   const fellowshipBonus = data.active_fellowship_bonus || 0;
   const fellowsHeld = data.fellows_active_count || 0;
   const fellowshipNote =
@@ -1070,9 +1065,7 @@ const ActiveStrip = (props: {
                 {Math.ceil(gateRemaining / 60)}m.
               </div>
             )}
-            <div>
-              These jobs can never sign contracts: {barredList}.
-            </div>
+            <div>These jobs can never sign contracts: {barredList}.</div>
             {!!townerList && (
               <div style={{ marginTop: '6px' }}>
                 These jobs can always sign towner postings: {townerList}.
