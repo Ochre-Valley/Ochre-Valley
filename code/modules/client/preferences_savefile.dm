@@ -1076,7 +1076,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["werewolf_headshot_artist_link"] , werewolf_headshot_artist_link)
 	// OV ADD START
 	WRITE_FILE(S["werewolf_setname"] , werewolf_setname)
-	WRITE_FILE(S["werewolf_setdesc"] , html_decode(werewolf_setdesc))
+	WRITE_FILE(S["werewolf_setdesc"] , UNLINT(html_decode(werewolf_setdesc)))
 	// OV ADD END
 	WRITE_FILE(S["lich_headshot_link"] , lich_headshot_link)
 	WRITE_FILE(S["lich_headshot_artist_credit"] , lich_headshot_artist_credit)
@@ -1097,8 +1097,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["secrets"] , secrets)
 	WRITE_FILE(S["averse_chosen_faction"] , UNLINT(html_decode(averse_chosen_faction)))
 	WRITE_FILE(S["charflaw_choices"], charflaw_choices)
-	WRITE_FILE(S["cursed_animal"] , html_decode(cursed_animal)) //OV ADD
-	WRITE_FILE(S["cursed_animal_colour"] , html_decode(cursed_animal_colour)) //OV ADD
+	WRITE_FILE(S["cursed_animal"] , UNLINT(html_decode(cursed_animal))) //OV ADD
+	WRITE_FILE(S["cursed_animal_colour"] , UNLINT(html_decode(cursed_animal_colour))) //OV ADD
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
