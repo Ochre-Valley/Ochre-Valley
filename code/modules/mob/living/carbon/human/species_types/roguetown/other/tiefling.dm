@@ -23,12 +23,12 @@
 
 	species_traits = list(EYECOLOR,HAIR,FACEHAIR,LIPS,STUBBLE,OLDGREY,MUTCOLORS) //OV Edit: Color expansion on request
 		
-		///OV Edit
+	///OV Edit
 	allowed_taur_types = list(
 		/obj/item/bodypart/taur/goat,
 		/obj/item/bodypart/taur/satyr,
-		)
-		///OV Edit End
+	)
+	///OV Edit End
 
 	inherent_traits = list(TRAIT_NOMOBSWAP)
 	default_features = MANDATORY_FEATURE_LIST
