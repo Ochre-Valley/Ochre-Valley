@@ -210,6 +210,7 @@ export const ExaminePanel = () => {
                     overflowWrap: 'break-word',
                   }}
                   preserveWhitespace
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
                   dangerouslySetInnerHTML={characterAdHTML}
                 />
               </Section>
