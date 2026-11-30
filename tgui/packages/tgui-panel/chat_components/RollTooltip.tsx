@@ -184,7 +184,7 @@ export const RollTooltip = (props: RollTooltipProps) => {
             />
             <div
               className="RollTooltip__footer"
-              // eslint-disable-next-line react/no-danger
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
               dangerouslySetInnerHTML={{
                 __html: sanitizeHTML(roll.footer ?? ''),
               }}
