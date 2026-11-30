@@ -82,7 +82,7 @@
 
 	if(H.mind)
 		var/list/patron_choices = list("The ORDER and MONARCHY of Astrata", "The WEALTH and POWER of Matthios")
-		var/patron_choice = tgui_input_list(H, "What do you worship?", "Choose a Patron", "The WEALTH and POWER of Matthios", patron_choices)
+		var/patron_choice = tgui_input_list(H, "What do you worship?", "Choose a Patron", patron_choices) //OV EDIT
 		switch(patron_choice)
 			if("The ORDER and MONARCHY of Astrata")
 				H.set_patron(/datum/patron/divine/astrata)
