@@ -425,7 +425,7 @@ SUBSYSTEM_DEF(vote)
 		else
 			text += "<b>Vote Result: Inconclusive - No Votes!</b>"
 	if(mode == "map" && islowpop() && didhighpopwin) //low pop voters AND a high pop map could have won
-		text +="\n<b>Map vote result adjusted due to low pop!"
+		text +="\n<b>Map vote result adjusted from initial results!"
 	log_vote(text)
 	remove_action_buttons()
 	to_world("\n<font color='purple'>[text]</font>")
