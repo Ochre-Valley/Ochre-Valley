@@ -61,7 +61,7 @@
 	if(!istype(H))
 		return FALSE
 	var/turf/aimed = get_turf(cast_on)
-	if(!aimed)
+	if(!aimed || aimed.density)
 		return FALSE
 	if(current_mode == 1)
 		INVOKE_ASYNC(src, PROC_REF(shadow_breach), aimed, telegraph_cardinal(owner.dir))

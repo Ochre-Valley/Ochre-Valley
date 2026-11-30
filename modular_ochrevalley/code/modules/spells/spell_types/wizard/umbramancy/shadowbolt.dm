@@ -65,7 +65,7 @@
 	if(!modes[current_mode]["ground"])
 		return ..()
 	var/turf/epicenter = get_turf(target)
-	if(!epicenter)
+	if(!epicenter || epicenter.density)
 		return FALSE
 	new /obj/effect/temp_visual/telegraph/pillar/fadein(epicenter, resonance_delay)
 	playsound(epicenter, 'sound/magic/charging.ogg', 80, TRUE)

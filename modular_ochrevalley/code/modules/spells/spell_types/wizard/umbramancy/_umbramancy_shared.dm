@@ -240,7 +240,7 @@
 		L.mob_timers[SHADOW_GRACE_KEY] = world.time + SHADOW_BURN_COOLDOWN
 	var/hit_zone = aim_zone || BODY_ZONE_CHEST
 	var/mob/living/carbon/human/caster = caster_ref?.resolve()
-	var/damage = round(tick_damage * (1 + get_darkness_stacks(L)/3))
+	var/damage = round(tick_damage * (1 + get_darkness_stacks(L)/6))
 	if(istype(caster) && !QDELETED(caster))
 		if(arcyne_strike(caster, L, null, damage, hit_zone, BCLASS_BURN, spell_name = "lingering shadow", damage_type = BURN, skip_animation = TRUE, skip_message = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			return

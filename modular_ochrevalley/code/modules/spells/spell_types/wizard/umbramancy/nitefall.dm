@@ -37,7 +37,7 @@
 	if(!istype(H))
 		return FALSE
 	var/turf/aimed = get_turf(cast_on)
-	if(!aimed)
+	if(!aimed || aimed.density)
 		return FALSE
 	new /obj/effect/umbralfount(aimed, owner, 3)
 	addtimer(CALLBACK(src, PROC_REF(do_ring), aimed, fount_size), 1.5 SECONDS)
