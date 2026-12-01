@@ -626,7 +626,7 @@
 
 /datum/reagent/consumable/ethanol/nred
 	cuisine = CUISINE_NORTHERN
-	drink_type = DRINKTYPE_WINE
+	drink_type = DRINKTYPE_ALE
 	name = "Norwardine Red"
 	description = "Gronnite spirits fashioned with Hammerholdian techniques. It would be an insult, were they not faithfully applying the learned skills."//OV Edit
 	boozepwr = 30
