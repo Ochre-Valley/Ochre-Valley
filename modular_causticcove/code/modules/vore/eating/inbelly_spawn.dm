@@ -2,12 +2,16 @@
 	if(!potential_prey || !istype(potential_prey))		// Did our prey cease to exist?
 		return
 
-	if(!potential_prey.started_as_observer && potential_prey.body_backup == null) //Lets check this, just to be sure no one spawns over and over this way... You gotta at least go to the main menu and observe to in-belly spawn, OR you died to Digestion Death and have a body properly set up on your ghost.
+	if(!potential_prey.started_as_observer && !potential_prey.vore_death) //Lets check this, just to be sure no one spawns over and over this way... You gotta at least go to the main menu and observe to in-belly spawn, OR you died to Digestion Death and have a body properly set up on your ghost.
 		to_chat(potential_prey, span_warning("In order to In-Belly Spawn, you need to join the round as an observer, or have died to a Vore Scene. Please don't attempt to use this as a free respawn!"))
 		return
 
 	if(src.latejoin_vore != TRUE)
 		to_chat(potential_prey, span_warning("They don't have vore spawning enabled. If you're trying to coordinate a scene, tell them to enable 'Vore Spawn Pred' in their vore preferences!"))
+		return
+
+	if(src.latejoin_vore != TRUE)
+		to_chat(potential_prey, span_warning("You died this round outside of a vore scene; use a different character slot!"))
 		return
 
 	var/prey_name = potential_prey.client.prefs.real_name
@@ -36,20 +40,12 @@
 			to_chat(potential_prey, span_warning("Something went wrong with predator selecting a belly. Try again?"))
 			to_chat(src, span_warning("Inbelly spawn cancelled."))
 
-	var/direct_spawn
-	var/direct_spawn_answer = tgui_alert(src, "[prey_name] has died a vore-related death. Do you want to directly spawn them in your belly immediately - Or would you rather transfer them in as a Ghost and use the Reform Belly?", "Inbelly Spawning", list("Spawn", "Ghost"))
-	if(direct_spawn_answer == "Ghost")
-		direct_spawn = FALSE
-	else
-		direct_spawn = TRUE
-
 	// Are they already fat (and/or appropriate equivalent)?
 	var/absorbed = FALSE
-	if(direct_spawn)
-		var/absorbed_answer = tgui_alert(src, "Do you want them to start absorbed?", "Inbelly Spawning", list("Yes", "No"))
+	var/absorbed_answer = tgui_alert(src, "Do you want them to start absorbed?", "Inbelly Spawning", list("Yes", "No"))
 
-		if(absorbed_answer == "Yes")
-			absorbed = TRUE
+	if(absorbed_answer == "Yes")
+		absorbed = TRUE
 
 	// They disappeared?
 	if(!potential_prey)
@@ -57,7 +53,7 @@
 		return
 
 	// Final confirmation for pred
-	var/confirmation_pred = tgui_alert(src, "Are you certain that you want [potential_prey.client.prefs.real_name][direct_spawn ? " spawned in your " : "'s ghost moved into your "][belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
+	var/confirmation_pred = tgui_alert(src, "Are you certain that you want [potential_prey.client.prefs.real_name] spawned in your [belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
 
 	if(confirmation_pred != "Yes")
 		to_chat(potential_prey, span_warning("Your pred couldn't finish selection. Try again?"))
@@ -67,7 +63,7 @@
 	to_chat(src, span_notice("Waiting for prey's confirmation..."))
 
 	// And final confirmation for prey
-	var/confirmation_prey = tgui_alert(potential_prey, "Are you certain that you want to[direct_spawn ? " spawn in " : " enter into "][src]'s [belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
+	var/confirmation_prey = tgui_alert(potential_prey, "Are you certain that you want to spawn in [src]'s [belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
 
 	if(confirmation_prey == "Yes" && potential_prey && src && belly_choice)
 		//Now we finally spawn them in!
@@ -75,10 +71,10 @@
 			to_chat(potential_prey, span_notice("You are not whitelisted to play as currently selected character."))
 			to_chat(src, span_notice("Prey accepted the confirmation, but something went wrong with spawning their character."))
 			return*/
-		if(direct_spawn)
+		if(!potential_prey.vore_death)
 			inbelly_spawn(potential_prey, src, belly_choice, absorbed)
 		else
-			potential_prey.forceMove(belly_choice)
+			inbelly_respawn(potential_prey, src, belly_choice, absorbed)
 	else
 		to_chat(potential_prey, span_warning("Inbelly spawn cancelled."))
 		to_chat(src, span_warning("Prey cancelled their inbelly spawn request."))
@@ -126,26 +122,32 @@
 
 	return new_character			// incase its ever needed
 
-/proc/ghost_enter_belly(mob/dead/observer/prey, obj/belly/target_belly)
-	var/pred = target_belly.loc
-	if(pred)
-		prey.forceMove(target_belly)
+/proc/inbelly_respawn(mob/dead/observer/prey, mob/living/pred, obj/belly/target_belly, var/absorbed = FALSE)
 
-		log_admin("[prey] (who has died to a vore-related death elsewhere) has entered one of [pred]'s bellies using the Inbelly-Spawn system.")				// Log it. Avoid abuse.
-		//message_admins("[prey] (who has died to a vore-related death elsewhere) has entered one of [pred]'s bellies using the Inbelly-Spawn system.")
+	prey.vore_death = FALSE
+	prey.bring_body(get_turf(pred))
+	prey.rise_body()
+	var/mob/living/carbon/human/preyBody = prey.mind.current
+	preyBody.regenerate_icons()
+	preyBody.update_transform()
+	preyBody.forceMove(target_belly)
+	if(absorbed)
+		target_belly.absorb_living(preyBody)
+
+	log_admin("[prey] (as [preyBody.real_name]) has respawned inside one of [pred]'s bellies.")				// Log it. Avoid abuse.
+	message_admins("[prey] (as [preyBody.real_name]) has respawned inside one of [pred]'s bellies.")
 
 /mob/dead/observer
 	var/enable_inbelly_spawn_attempts = FALSE
-	var/obj/belly/return_belly
-	var/attempted_belly_move = FALSE
 
-/mob/dead/observer/verb/ToggleInBellySpawnAttempts()
+/client/proc/ToggleInBellySpawnAttempts()
 	set name = "Toggle In-Belly Spawn"
 	set desc = "Toggles the ability to attempt to In-Belly spawn on someone on Middle Mouse Click. Defaults to off to not cause any accidents!"
 	set category = "Spirit"
-
-	enable_inbelly_spawn_attempts = !enable_inbelly_spawn_attempts
-	to_chat(src, span_notice("In-Belly spawn attempts [enable_inbelly_spawn_attempts ? "enabled! Middle-Mouse click on your pred to request a spawn (if they have it set up!) This is generally for ease of continuing a scene, you will spawn without any gear or stats and skills." : "disabled! Middle-Mouse clicks will revert to their usual actions."]"))
+	if(istype(mob, /mob/dead/observer))
+		var/mob/dead/observer/togglee = mob
+		togglee.enable_inbelly_spawn_attempts = !togglee.enable_inbelly_spawn_attempts
+		to_chat(src, span_notice("In-Belly spawn attempts [togglee.enable_inbelly_spawn_attempts ? "enabled! Middle-Mouse click on your pred to request a spawn (if they have it set up!) This is generally for ease of continuing a scene, you will spawn without any gear or stats and skills." : "disabled! Middle-Mouse clicks will revert to their usual actions."]"))
 
 /mob/dead/observer/MiddleClickOn(atom/A, params)
 	if(enable_inbelly_spawn_attempts && isliving(A))
