@@ -33,6 +33,9 @@
 	if(QDELETED(src) || !loc)
 		return
 
+	if(HAS_TRAIT(src, TRAIT_POSSESSED)) // if a vessel the hag is possessing dies, she just gets shunted out of it. she can revive people anyways
+		release_vessel(TRUE)
+
 	if(SScity_assembly?.is_alderman(src))
 		var/departing_name = real_name
 		var/departing_job = job
@@ -43,7 +46,6 @@
 	dna?.species?.stop_wagging_tail(src)
 
 	//OV edit
-	/*
 	if(isooze(src) && !(HAS_TRAIT(src, TRAIT_ANCIENT_HAG)) && !istype(src, /mob/living/carbon/human/species/human/northern/doppelganger)) //Exception for hags, as turning to ooze would break their gameplay loop
 		var/obj/shapeshift_holder/ooze_death/H = locate() in src
 		if(!H)
@@ -57,7 +59,6 @@
 			shape.mind.RemoveSpell(/obj/effect/proc_holder/spell/targeted/shapeshift/ooze)
 
 			return
-	*/
 	//OV edit end
 
 	if(client)
@@ -214,7 +215,7 @@
 		if("Bishop")
 			removeomen(OMEN_NOPRIEST)
 
-/mob/living/carbon/human/gib(no_brain, no_organs, no_bodyparts, safe_gib = FALSE)
+/mob/living/carbon/human/gib(no_brain, no_organs, no_bodyparts, safe_gib = FALSE, leave_gibs = TRUE)
 	record_round_statistic(STATS_PEOPLE_GIBBED)
 	for(var/mob/living/carbon/human/CA in viewers(7, src))
 		if(CA != src && !HAS_TRAIT(CA, TRAIT_BLIND))

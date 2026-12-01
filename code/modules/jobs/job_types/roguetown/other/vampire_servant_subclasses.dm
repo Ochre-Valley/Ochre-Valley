@@ -32,7 +32,6 @@
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/medicine = SKILL_LEVEL_JOURNEYMAN, //Vampire maids also have to tend the bloodbags.
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN, //Lets them do spy stuff, since they're just a "harmless" maid to most. Still need the actual lockpick set though.
@@ -57,7 +56,7 @@
 	if(H.mind)
 		H.set_blindness(0)
 		var/choice_list = list("Butler", "Maid")
-		var/choice = input(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?") as anything in choice_list
+		var/choice = tgui_input_list(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?", choice_list)
 
 		switch(choice)
 			if("Maid")
@@ -131,7 +130,7 @@
 	if(H.mind)
 		H.set_blindness(0)
 		var/choice_list = list("Smith", "Artificer") //Doesn't get arcayne, inherently. Sorry but I'm not having servants do enchantments.
-		var/choice = input(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?") as anything in choice_list
+		var/choice = tgui_input_list(H, "What is your occupation?", "WHAT MASQUERADE DO YOU BEAR?", choice_list)
 
 		switch(choice)
 			if("Smith") //Similar to towner blacksmith in appearance

@@ -20,6 +20,7 @@
 	min_pq = null //0
 	max_pq = null
 	round_contrib_points = 2
+	quest_claim_barred = TRUE
 	cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg' // this was originally druid music. i think its ok to have druids share it w/ wardens.
 
 	//You're.. not REALLY a full-on church member, but being a druid implies you became a clergy-man of some sort; even if it's non-organized. So, still shouldn't be noble.
@@ -98,7 +99,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/sandals
 
 	var/helms = list("Briar Mask (Classic)","Saiga Skull","Antler Hood")
-	var/helm_choice = input(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.") as anything in helms
+	var/helm_choice = tgui_input_list(H, "Choose your HEADWEAR.", "DENDOR. FATHER. SPIRIT-GUIDE.", helms)
 	switch(helm_choice)
 		if("Briar Mask (Classic)")
 			head = /obj/item/clothing/head/roguetown/dendormask

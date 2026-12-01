@@ -40,7 +40,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	if(H.mind)
 		var/weapons = list("Zweihander", "Kriegmesser & Buckler")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Zweihander")
 				r_hand = /obj/item/rogueweapon/greatsword/grenz
@@ -107,7 +107,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/blacksteel
 	if(H.mind)
 		var/weapons = list("Halberd", "Partizan")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Halberd")
 				r_hand = /obj/item/rogueweapon/halberd
@@ -161,7 +161,7 @@
 	to_chat(H, span_warning("Trained by the Zenitstadt fencing guild, You have abandoned the bulk of heavier armor for the art of feint and parry. "))
 	if(H.mind)
 		var/weapons = list("Zweihander", "Estoc", "Rapier and Buckler")
-		var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H,"Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Zweihander")
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
@@ -197,7 +197,7 @@
 //crossbow and axe class. Rearguard. Utility skills, no medium armor, no dodge expert. This is NOT a go-face-first-into-war class.
 /datum/advclass/mercenary/grenzelhoft_crossbowman
 	name = "Armbrustschutze"
-	tutorial = "You're a proved marksman with a crossbow, and learned how to set up camp and defenses in the wild. The guild needs you."
+	tutorial = "You're a proved marksman with a crossbow or firearm, and learned how to set up camp and defenses in the wild. The guild needs you."//ov edit, firearms
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman
@@ -218,7 +218,8 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,		// gotta get to a vantage point
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,		// this is not only a tool!
-		/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,		//every combat class with a ranged weapon gets this . eat my jorts. They have no dodge expert.
+		/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN,	//OV EDIT- SKILL APPLIED IN WEAPON CHOICE	//every combat class with a ranged weapon gets this . eat my jorts. They have no dodge expert.
+		/datum/skill/combat/firearms = SKILL_LEVEL_JOURNEYMAN, //ov edit- add firearms skill
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
@@ -239,23 +240,34 @@
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	if(H.mind)
 		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
-		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options
+		var/armor_choice = tgui_input_list(H, "Choose your armor.", "DRESS UP", armor_options)
 		switch(armor_choice)
 			if("Light Brigandine")
 				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light	// find a smithy to fix it
 			if("Studded Leather Vest")
 				armor = /obj/item/clothing/suit/roguetown/armor/leather/studded		// or maintain it yourself!
-		var/weapons = list("Crossbow & 16 Bolts","Heavy Crossbow & 8 Heavy Bolts")
-		var/weapon_choice = input(H, "Choose your weapon.", "RENOCK AND REBOLT") as anything in weapons
+		var/weapons = list("Crossbow & 16 Bolts","Heavy Crossbow & 8 Heavy Bolts", "Arquebus Rifle") //ov edit- add rifle
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "RENOCK AND REBOLT", weapons)
 		switch(weapon_choice)
 			if("Crossbow & 16 Bolts")
+				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE) // OV edit
 				beltr = /obj/item/quiver/bolt/standard
 				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 			if("Heavy Crossbow & 8 Heavy Bolts")
+				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_MASTER, TRUE) // OV edit
 				beltr = /obj/item/quiver/bolt/heavy/standard/ //Eight bolts. More than enough to kill anything that moves.
 				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
 				H.change_stat(STATKEY_STR, 1) //Without any statpack or racial modifier, this meets the bare minimum for using the Siegebow as a melee weapon.
 				H.change_stat(STATKEY_SPD, -1)
+			//ov edit start
+			if("Arquebus Rifle")
+				H.adjust_skillrank_up_to(/datum/skill/combat/firearms, SKILL_LEVEL_MASTER, TRUE)
+				beltr = /obj/item/quiver/bulletpouch/powderkit/hollowpoint
+				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus
+				to_chat(H, span_warning("I have an extra pouch of shot stashed away!"))
+				var/obj/item/I = /obj/item/quiver/bulletpouch/iron
+				H.mind?.special_items[capitalize(I::name)] = I
+			//ov edit end
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	belt = /obj/item/storage/belt/rogue/leather
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -285,7 +297,7 @@
 	cmode_music = 'sound/music/combat_grenzelhoft.ogg'
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	traits_applied = list(TRAIT_INTELLECTUAL, TRAIT_STEELHEARTED, TRAIT_ALCHEMY_EXPERT)
-	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 2, "utilities" = 8, "allowed_majors" = list(/datum/magic_aspect/pyromancy, /datum/magic_aspect/geomancy, /datum/magic_aspect/ferramancy, /datum/magic_aspect/conjuration), "variants" = list(/datum/magic_aspect/pyromancy = "gefechtsgelehrter", /datum/magic_aspect/geomancy = "gefechtsgelehrter", /datum/magic_aspect/ferramancy = "gefechtsgelehrter", /datum/magic_aspect/conjuration = "gefechtsgelehrter"), "post_aspect_spells" = list(/datum/action/cooldown/spell/message, /datum/action/cooldown/spell/aetherknife), "ward" = TRUE)
+	subclass_mage_aspects = list("mastery" = FALSE, "major" = 1, "minor" = 2, "utilities" = 8, "allowed_majors" = list(/datum/magic_aspect/pyromancy, /datum/magic_aspect/geomancy, /datum/magic_aspect/ferramancy, /datum/magic_aspect/conjuration, /datum/magic_aspect/umbramancy), "variants" = list(/datum/magic_aspect/pyromancy = "gefechtsgelehrter", /datum/magic_aspect/geomancy = "gefechtsgelehrter", /datum/magic_aspect/ferramancy = "gefechtsgelehrter", /datum/magic_aspect/conjuration = "gefechtsgelehrter", /datum/magic_aspect/umbramancy = "gefechtsgelehrter"), "post_aspect_spells" = list(/datum/action/cooldown/spell/message, /datum/action/cooldown/spell/aetherknife), "ward" = TRUE) //OV Edit: Add umbramancy to grenzel mage
 	subclass_stats = list(
 		STATKEY_INT = 3,
 		STATKEY_WIL = 3,
@@ -337,70 +349,4 @@
 		/obj/item/chalk = 1
 		)
 	ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-	H.merctype = 7
-
-/datum/advclass/mercenary/grenzelhoft/arquebusier
-	name = "Armbrustschutze Garten"
-	tutorial = "You are a former veteran arbalest, outfitted with the latest technologies known to man. Your weapons remain as deadly to the enemy as to you, but your training should overcome it. Run them down, with fire and sword."
-	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_arquebusier
-	traits_applied = list(TRAIT_STEELHEARTED) //removing dodge expert. these are veteran marksmen
-	subclass_stats = list(
-		STATKEY_SPD = 1, //less speed compared to arbalest
-		STATKEY_WIL = 2,
-		STATKEY_PER = 2,
-		STATKEY_STR = 1,// 1 STR for the axe and crossbow reload. END for chopping trees, a bit of SPD for running, PER for shooting. -1 CON bc you aint a frontliner
-		STATKEY_CON = -1
-	)
-	subclass_skills = list(
-		/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,		// gotta get to a vantage point
-		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/axes = SKILL_LEVEL_JOURNEYMAN,		// this is not only a tool!
-		/datum/skill/combat/firearms = SKILL_LEVEL_EXPERT,		//every combat class with a ranged weapon gets this . eat my jorts. They have no dodge expert.
-		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
-		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/knives = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
-		/datum/skill/misc/athletics = SKILL_LEVEL_JOURNEYMAN,		// Make your energy count, little silly individual
-		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,		// meant to live off the land and set up camp.
-		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,		// Just so you don't suck at cooking
-		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/labor/lumberjacking = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,	// crafting for pallisades, lumberjacking for not fucking up wood
-	)
-
-/datum/outfit/job/roguetown/mercenary/grenzelhoft_arquebusier/pre_equip(mob/living/carbon/human/H) //CC exclusive class
-	..()
-	to_chat(H, span_warning("You are a former veteran arbalest, outfitted with the latest technologies known to man. Your weapons remain as deadly to the enemy as to you, but your training should overcome it. Run them down, with fire and sword."))
-	beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-	beltl = /obj/item/quiver/bulletpouch/iron
-	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus // OV Edit: Arquebus Refactor
-	if(H.mind)
-		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
-		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options
-		switch(armor_choice)
-			if("Light Brigandine")
-				armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light	// find a smithy to fix it
-			if("Studded Leather Vest")
-				armor = /obj/item/clothing/suit/roguetown/armor/leather/studded		// or maintain it yourself!
-	//General gear regardless of class.
-	wrists = /obj/item/clothing/wrists/roguetown/bracers
-	belt = /obj/item/storage/belt/rogue/leather
-	neck = /obj/item/clothing/neck/roguetown/gorget
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/grenzelhoft
-	head = /obj/item/clothing/head/roguetown/grenzelhofthat
-	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants/grenzelpants
-	shoes = /obj/item/clothing/shoes/roguetown/grenzelhoft
-	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves
-	// backl = /obj/item/rogueweapon/scabbard/gwstrap // OV Edit
-	backr = /obj/item/storage/backpack/rogue/satchel/black
-	backpack_contents = list(
-		/obj/item/roguekey/mercenary = 1,
-		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
-		/obj/item/flashlight/flare/torch = 1,
-		/obj/item/rogueweapon/huntingknife = 1,
-		/obj/item/rogueweapon/scabbard/sheath = 1,
-		/obj/item/powderflask = 1
-		)
 	H.merctype = 7

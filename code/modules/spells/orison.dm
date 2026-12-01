@@ -479,6 +479,28 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		/datum/patron/inhumen/baotha = "Lady of Heartbreak, grant mercy to this wounded soul!" // once more, similar to eora's. emphasizes the "mercy" baotha grants to the broken
 		))
 
+/mob/living/carbon/human/proc/poll_conversion(mob/living/carbon/human/new_convert, convert_message, list/result, list/poll_done)
+	var/list/accepted = SSpolling.poll_candidates(
+		question = convert_message,
+		poll_time = 10 SECONDS,
+		flash_window = FALSE,
+		group = list(new_convert),
+		alert_pic = src,
+		role_name_text = "Conversion",
+		custom_response_messages = list(
+			POLL_RESPONSE_SIGNUP = "You accept the conversion.",
+			POLL_RESPONSE_ALREADY_SIGNED = "You have already accepted.",
+			POLL_RESPONSE_NOT_SIGNED = "You have not accepted.",
+			POLL_RESPONSE_TOO_LATE_TO_UNREGISTER = "It is too late to back out.",
+			POLL_RESPONSE_UNREGISTERED = "You withdraw your acceptance.",
+		),
+		announce_chosen = FALSE,
+		signup_verb = "Convert",
+	)
+	if(length(accepted))
+		result += accepted
+	poll_done += TRUE
+
 /mob/living/carbon/human/proc/convert_other(atom/victim)
 
 	var/mob/living/carbon/human/caster = src
@@ -500,7 +522,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		return FALSE
 
 	// no converting NPCs. if they're SSD this may also trigger, but why are you trying to convert ssd players. also, no ping-ponging back and forth in a single round or converting patron-locked roles
-	if(!new_convert.client || HAS_TRAIT(new_convert, TRAIT_RECENT_CONVERT) || HAS_TRAIT(new_convert, TRAIT_UNCONVERTIBLE))
+	if(!new_convert.client || HAS_TRAIT(new_convert, TRAIT_RECENT_CONVERT) || HAS_TRAIT(new_convert, TRAIT_UNCONVERTIBLE) || HAS_TRAIT(new_convert, TRAIT_POSSESSED))
 		to_chat(caster, span_info("They don't seem like they'll be receptive to my proselytizing..."))
 		return FALSE
 
@@ -547,15 +569,16 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			else // this should not happen but if people add more gods and don't update this it's good to have a fallback
 				convert_message = "[caster.real_name] is trying to convert you to [get_god_name(caster.patron)]. Will you accept?"
 	convert_message += " THIS WILL CHANGE YOUR PATRON."
-	// this is going to look slightly jank, and it is. but this is the best way to get a window that doesn't steal focus, can't intercept your clicks, and can't be meta'd; all concerns people had with alert()
-	var/list/result = list(new_convert)
+	var/list/result = list()
+	var/list/poll_done = list()
 	if(!is_tennite && istype(caster.patron, new_convert.patron.type))
-		result -= new_convert
+		poll_done += TRUE
 	else
-		showCandidatePollWindow(new_convert, 10 SECONDS, convert_message, result, null, world.time, flashwindow = FALSE)
+		INVOKE_ASYNC(src, PROC_REF(poll_conversion), new_convert, convert_message, result, poll_done)
 	if(!do_mob(caster, new_convert, 10 SECONDS, can_move = FALSE) || caster.cmode || new_convert.cmode)
 		to_chat(caster, span_info("I lose focus! The rite fails."))
 		return FALSE
+	UNTIL(length(poll_done))
 	if(!length(result))
 		if(is_tennite)
 			to_chat(caster, span_warning("[new_convert] is not responsive to my proselytizing..."))
@@ -575,7 +598,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			if(istype(patron, old_patron.type))
 				continue // no converting astratans to astrata
 			patrons_named[patron.name] = patron.type
-		new_patron = patrons_named[input(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE") as anything in patrons_named]
+		new_patron = patrons_named[tgui_input_list(new_convert, "Which of the Ten calls to you most?", "THE GODS SMILE", patrons_named)]
 
 	if(ispath(new_patron, /datum/patron/divine/xylix))
 		caster.say(pick_assoc(GLOB.convert_incantations)) // just like torturing a xylixian has random lines from all the other gods, converting someone TO xylix will troll you as well
@@ -620,9 +643,9 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 			had_blast = TRUE
 			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast)
 
-		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/unholy_blast))
+		if(new_convert.mind.has_spell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen))
 			had_blast = TRUE
-			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/unholy_blast)
+			new_convert.mind.RemoveSpell(/datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 
 		// cleric traits are removed here
 		new_convert.devotion.Destroy()
@@ -639,7 +662,7 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		if(!istype(new_convert.patron, /datum/patron/old_god)) // psydonites don't get new miracles, since psydonite "miracles" don't work like real miracles
 			new_devotion.grant_miracles(new_convert, saved_level, saved_devotion_gain, saved_max_progression)
 			if(had_blast)
-				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast : /datum/action/cooldown/spell/projectile/unholy_blast)
+				var/blast_to_grant = (istype(new_convert.patron, /datum/patron/inhumen) ? /datum/action/cooldown/spell/projectile/divine_blast : /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
 				new_convert.mind.AddSpell(new blast_to_grant)
 			// why are you like this
 			if(saved_level >= 3 && istype(new_convert.patron, /datum/patron/inhumen/zizo) && !new_convert.mind.has_spell(/datum/action/cooldown/spell/minion_mark))

@@ -395,6 +395,19 @@
 	return ""
 
 /**
+ * Called when a mob examines this atom twice within EXAMINE_MORE_WINDOW.
+ * Extra detail that would clutter the first look.
+ *
+ * Produces a signal COMSIG_ATOM_EXAMINE_MORE
+ */
+/atom/proc/examine_more(mob/user)
+	SHOULD_CALL_PARENT(TRUE)
+	RETURN_TYPE(/list)
+
+	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_MORE, user, .)
+
+/**
  * Called when a mob examines (shift click or verb) this atom
  *
  * Default behaviour is to get the name and icon of the object and it's reagents where
@@ -529,10 +542,10 @@
  *
  * Default behaviour is to call contents_explosion() and send the COMSIG_ATOM_EX_ACT signal
  */
-/atom/proc/ex_act(severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
+/atom/proc/ex_act(severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 	set waitfor = FALSE
-	contents_explosion(severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
-	SEND_SIGNAL(src, COMSIG_ATOM_EX_ACT, severity, target, epicenter, devastation_range, heavy_impact_range, light_impact_range, flame_range)
+	contents_explosion(severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
+	SEND_SIGNAL(src, COMSIG_ATOM_EX_ACT, severity, target, epicenter, extreme_impact_range, heavy_impact_range, light_impact_range, flame_range)
 
 /atom/proc/fire_act(added, maxstacks)
 	SEND_SIGNAL(src, COMSIG_ATOM_FIRE_ACT, added, maxstacks)
@@ -955,6 +968,8 @@
 			log_whisper(log_text)
 		if(LOG_EMOTE)
 			log_emote(log_text)
+		if(LOG_SUBTLE)
+			log_subtle(log_text)
 		if(LOG_DSAY)
 			log_dsay(log_text)
 		if(LOG_PDA)
@@ -978,7 +993,7 @@
 		if(LOG_OWNERSHIP)
 			log_game(log_text)
 		if(LOG_CRAFT)
-			log_game(log_text)
+			log_craft(log_text)
 		if(LOG_GAME)
 			log_game(log_text)
 		if(LOG_MECHA)

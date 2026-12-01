@@ -154,33 +154,6 @@
 	color = "#8a0b0b"
 	quality = DRINK_NICE
 
-/datum/reagent/consumable/ethanol/light
-	cuisine = CUISINE_NORTH_IMPERIAL
-	name = "light beer"
-	description = "Since Pre-SYON, Humenkind has brewed beer. Sadly, this batch is weakened and watery."//OV Edit
-	boozepwr = 5 //Space Europeans hate it
-	taste_description = "dish water"
-	glass_name = "glass of light beer"
-	glass_desc = ""
-
-/datum/reagent/consumable/ethanol/green
-	cuisine = CUISINE_NORTH_IMPERIAL
-	name = "green beer"
-	description = "Since Pre-SYON, Humenkind has brewed beer. Some Dendorite has dyed it green. For reasons."//OV Edit
-	color = "#A8E61D"
-	taste_description = "green piss water"
-	glass_icon_state = "greenbeerglass"
-	glass_name = "glass of green beer"
-	glass_desc = ""
-
-/datum/reagent/consumable/ethanol/green/on_mob_life(mob/living/carbon/M)
-	if(M.color != color)
-		M.add_atom_colour(color, TEMPORARY_COLOUR_PRIORITY)
-	return ..()
-
-/datum/reagent/consumable/ethanol/green/on_mob_end_metabolize(mob/living/M)
-	M.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, color)
-
 /datum/reagent/consumable/ethanol/ale
 	cuisine = CUISINE_NORTH_IMPERIAL
 	drink_type = DRINKTYPE_ALE
@@ -200,6 +173,7 @@
 
 /datum/reagent/consumable/ethanol/zagul
 	cuisine = CUISINE_NORTH_IMPERIAL
+	drink_type = DRINKTYPE_ALE
 	name = "Zagul Brew"
 	description = "Zagul is known for two things. It's cheap price and its potence. There is nothing nice to be said about it otherwise."//OV Edit
 	boozepwr = 15
@@ -215,14 +189,6 @@
 	taste_description = "strong, piney flavor"
 	color = "#809978"
 	quality = DRINK_NICE
-
-/datum/reagent/consumable/ethanol/spottedhen
-	cuisine = CUISINE_NORTH_IMPERIAL
-	name = "Spotted Hen"
-	description = "Spotted Hen beer is reputed in Zenitstadt for disappearing people who say their beer is shit. Keep your mouth shut or Doppelsoldners will pay you a visit."//OV Edit
-	boozepwr = 15
-	taste_description = "cheap pisswater"
-	color = "#DBD77F"
 
 /datum/reagent/consumable/ethanol/hagwoodbitter
 	cuisine = CUISINE_NORTH_IMPERIAL
@@ -258,7 +224,7 @@
 
 /datum/reagent/consumable/ethanol/aurorian
 	cuisine = CUISINE_SOUTH_IMPERIAL
-	drink_type = DRINKTYPE_WINE
+	drink_type = DRINKTYPE_ALE
 	name = "Aurorian"
 	description = "A light beer brewed by Tovan breweries, more an experiment than anything else, relying on various herbs instead of hops."//OV Edit
 	boozepwr = 5
@@ -268,7 +234,7 @@
 
 /datum/reagent/consumable/ethanol/fireleaf // cabbbage
 	cuisine = CUISINE_SOUTH_IMPERIAL
-	drink_type = DRINKTYPE_WINE
+	drink_type = DRINKTYPE_ALE
 	name = "Fireleaf"
 	description = "Oooh, fireleaf. Who truly loves you? The desperate, the foolish, and Azurians."//OV Edit
 	boozepwr = 2
@@ -355,6 +321,7 @@
 
 /datum/reagent/consumable/ethanol/sourwine // Peasant grade shit.
 	cuisine = CUISINE_NORTH_IMPERIAL
+	drink_type = DRINKTYPE_WINE
 	name = "sour wine"
 	description = "Landsknecht companies often sour their wine with apple cider vinegar to keep it fresh. It's a mark of veterancy to drink this without making a face."//OV Edit
 	boozepwr = 20
@@ -616,7 +583,7 @@
 	quality = DRINK_NICE
 
 /datum/reagent/consumable/ethanol/rtoper
-	drink_type = DRINKTYPE_SPIRIT
+	drink_type = DRINKTYPE_CIDER
 	name = "Lirvas Toper"
 	description = "Extremely sour. Like any coinslave when you tell them that you do not know what a portfolio is."//OV Edit
 	boozepwr = 40
@@ -775,6 +742,7 @@
 
 // Special Drugs
 /datum/reagent/consumable/ethanol/murkwine // not Toilet wine
+	drink_type = DRINKTYPE_SPIRIT
 	name = "Mürkwine"
 	description = "Yes, this looks drinkable, from a particular point of view. It's a liquid, alright." //OV Edit
 	boozepwr = 50	// bubba's best
@@ -813,6 +781,7 @@
 	M.remove_status_effect(/datum/status_effect/buff/nocshine)
 
 /datum/reagent/consumable/ethanol/nocmash
+	drink_type = DRINKTYPE_SPIRIT
 	name = "Noc Mash"
 	description = "A raw, grain-fortified distillate. Must be distilled with swampweed before it becomes the notorious Noc's Shine."
 	boozepwr = 55
@@ -835,6 +804,7 @@
 	..()
 
 /datum/reagent/consumable/ethanol/whipwine // dont ask
+	drink_type = DRINKTYPE_RICEWINE
 	name = "Magickal Whip Wine"
 	description = "A recipe recently floated into the Peaks. Magickal Whip Wine is said to increase one's potence and stamina sevenfold."
 	boozepwr = 10 // it's a whip. it's an actual whip.
@@ -859,7 +829,7 @@
 
 /datum/reagent/consumable/ethanol/bloodymary
 	cuisine = CUISINE_RANESHENI
-	drink_type = DRINKTYPE_CIDER
+	drink_type = DRINKTYPE_SPIRIT
 	name = "Bloody Mary"
 	description = "Possibly the only way blood can be palatable for the normal non-graggarite. How moral it is to drink? Still questionable."
 	color = "#570000"
@@ -938,7 +908,7 @@
 
 /datum/reagent/consumable/ethanol/xylix_spice
 	cuisine = CUISINE_OTAVAIS
-	drink_type = DRINKTYPE_WINE
+	drink_type = DRINKTYPE_SPIRIT
 	name = "Spice of Xylix"
 	description = "A gamble to your senses, this drink is harsh and definitely an acquired taste."
 	color = "#EBBD1C"

@@ -499,6 +499,7 @@
 	min_pq = 15 //Cus it's a Martyr of the Ten. Get it. //OV EDIT
 	max_pq = null
 	round_contrib_points = 4
+	quest_claim_barred = TRUE
 	total_positions = 1
 	spawn_positions = 1
 	display_order = JDO_MARTYR
@@ -511,9 +512,9 @@
 	//No undeath-adjacent virtues for a role that can sacrifice itself. The Ten like their sacrifices 'pure'. (I actually didn't want to code returning those virtue traits post-sword use)
 	//They get those traits during sword activation, anyway.
 	//Dual wielder is there to stand-in for ambidextrous in case they activate their sword in their off-hand.
-	virtue_restrictions = list(/datum/virtue/utility/noble, /datum/virtue/combat/second_chance, /datum/virtue/utility/hollow, /datum/virtue/combat/dualwielder, /datum/virtue/heretic/zchurch_keyholder)
+	virtue_restrictions = list(/datum/virtue/utility/noble, /datum/virtue/combat/second_chance, /datum/virtue/utility/hollow, /datum/virtue/combat/dualwielder, /datum/virtue/utility/zchurch_keyholder)
 	quirk_restrictions = list(/datum/quirk/noble)
-	vice_restrictions = list(/datum/charflaw/silverweakness)
+	vice_restrictions = list(/datum/charflaw/silverweakness, /datum/charflaw/wanted)
 
 	advclass_cat_rolls = list(CTAG_MARTYR = 2)
 	job_subclasses = list(
@@ -587,7 +588,7 @@
 	H.AddComponent(/datum/component/wise_tree_alert)
 	if(H.mind)
 		var/helmets = list("Holy Silver Bascinet","Holy Silver Armet")
-		var/helmets_choice = input(H, "Choose your helmet.", "TAKE UP ARMS") as anything in helmets
+		var/helmets_choice = tgui_input_list(H, "Choose your helmet.", "TAKE UP ARMS", helmets)
 		H.set_blindness(0)
 		switch(helmets_choice)
 			if("Holy Silver Bascinet")
@@ -1226,7 +1227,7 @@
 	boobed = TRUE
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
 	flags_inv = HIDECROTCH|HIDEBOOB
-	storage = TRUE
+	storage = null
 	sellprice = 300
 
 #undef STATE_SAFE

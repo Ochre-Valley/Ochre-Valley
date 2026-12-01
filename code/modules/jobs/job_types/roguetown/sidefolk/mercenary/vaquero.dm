@@ -15,6 +15,9 @@
 		STATKEY_INT = 2,
 		STATKEY_WIL = 1
 	)
+	subclass_stashed_items = list(
+		"Wax Putty" = /obj/item/waxputty,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/swords = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/crossbows = SKILL_LEVEL_APPRENTICE,
@@ -27,15 +30,10 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/reading = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/music = SKILL_LEVEL_EXPERT,
 	)
-
-/datum/advclass/mercenary/vaquero/equipme(mob/living/carbon/human/H, dummy)
-	horse = /mob/living/simple_animal/hostile/retaliate/rogue/saiga/tame/saddled
-	return ..()
 
 /datum/outfit/job/roguetown/mercenary/vaquero/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -91,7 +89,7 @@
 			if("Shamisen")
 				backr = /obj/item/rogue/instrument/shamisen
 		var/weapons = list("Maille Training","Bardic Inspiration")
-		var/weapon_choice = input(H, "Choose your discipline.", "TAKE A PATH") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your discipline.", "TAKE A PATH", weapons)
 		switch(weapon_choice)
 			if("Maille Training")
 				ADD_TRAIT(H, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
@@ -99,4 +97,12 @@
 				var/datum/inspiration/I = new /datum/inspiration(H)
 				I.grant_inspiration(H, bard_tier = BARD_T1)
 				H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery) //I guess all the other bards have it too?
+	H.mind?.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount/vaquero)
 	H.merctype = 13
+
+/obj/effect/proc_holder/spell/self/choose_riding_virtue_mount/vaquero
+	desc = "Recall the form of your treasured Vaquero's mount."
+	vaquero = TRUE
+
+/obj/effect/proc_holder/spell/self/saddleborn/whistle/vaquero
+	recharge_time = 30 MINUTES

@@ -15,6 +15,11 @@
 		STATKEY_WIL = 2,
 		STATKEY_PER = 1
 	)
+	subclass_stashed_items = list(
+		"Wax Putty I" = /obj/item/waxputty,
+		"Wax Putty II" = /obj/item/waxputty,
+		"Wax Putty III" = /obj/item/waxputty,
+	)
 	subclass_skills = list(
 		/datum/skill/misc/tracking = SKILL_LEVEL_MASTER,
 		/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT,
@@ -28,7 +33,6 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_LEGENDARY,
 		/datum/skill/misc/reading = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
-		/datum/skill/misc/stealing = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_MASTER,
 		/datum/skill/craft/traps = SKILL_LEVEL_MASTER,
 	)
@@ -45,7 +49,7 @@
 	cloak = /obj/item/clothing/cloak/tabard/stabard/dungeon
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	backl = /obj/item/storage/backpack/rogue/satchel/short
-	belt = /obj/item/storage/belt/rogue/leather/knifebelt/black/steel
+	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/steel
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless_leather
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
@@ -61,11 +65,11 @@
 		)
 	if(H.mind)
 		var/weapons = list("Rapier","Parrying Dagger", "Whip")
-		var/weapon_choice = input(H, "Choose your weapon.", "TAKE UP ARMS") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		var/rangedweapons = list("Slurbow", "Crossbow", "Arquebus Pistol") //OV EDIT
-		var/rangedweapon_choice = input(H,"Choose your BOW.", "TAKE AIM.") as anything in rangedweapons
+		var/rangedweapon_choice = tgui_input_list(H,"Choose your BOW.", "TAKE AIM.", rangedweapons)
 		var/specialization = list("Fleet-Footed","Marksmanship","Athleticism","Night-Burglar","Master-Tracker","Dualist")
-		var/specialization_choice = input(H, "Choose your talent.", "TAKE UP ARMS") as anything in specialization
+		var/specialization_choice = tgui_input_list(H, "Choose your talent.", "TAKE UP ARMS", specialization)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Rapier")
@@ -88,15 +92,15 @@
 			//OV EDIT
 			if("Arquebus Pistol")
 				H.adjust_skillrank_up_to(/datum/skill/combat/firearms, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/pistol
-				beltr = /obj/item/quiver/bulletpouch/iron
+				backr = /obj/item/quiver/bulletpouch/powderkit/hollowpoint
+				beltr = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/pistol
 				backpack_contents = list(
 					/obj/item/lockpickring/mundane = 1,
 					/obj/item/flashlight/flare/torch/lantern/prelit = 1,
 					/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 					/obj/item/reagent_containers/glass/bottle/alchemical/healthpot = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1,
-					/obj/item/powderflask = 1, //Backpack needed special rearranging to fit it all.
+					/obj/item/rogueweapon/scabbard/sheath = 1, //Backpack needed special rearranging to fit it all.
+					/obj/item/quiver/bulletpouch/iron = 1
 					)
 			//OV EDIT END
 		switch(specialization_choice)

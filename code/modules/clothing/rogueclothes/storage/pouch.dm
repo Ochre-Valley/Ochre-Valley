@@ -20,6 +20,28 @@
 	grid_width = 32
 	component_type = /datum/component/storage/concrete/roguetown/coin_pouch
 
+/obj/item/storage/belt/rogue/pouch/Initialize(mapload)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/update_icon_state()
+	. = ..()
+	switch(initial(icon_state))
+		if("pouch")
+			icon_state = length(contents) ? "pouch" : "pouch_e"
+		if("clothpouch")
+			icon_state = length(contents) ? "clothpouch" : "clothpouch_e"
+		if("pouch_merchant")
+			icon_state = length(contents) ? "pouch_merchant" : "pouch_merchant_e"
+
+/obj/item/storage/belt/rogue/pouch/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/Exited(atom/movable/gone, direction)
+	. = ..()
+	update_icon_state()
+
 /obj/item/storage/belt/rogue/pouch/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
 	if(!proximity_flag)
@@ -35,6 +57,9 @@
 
 	var/datum/component/storage/storage_comp = GetComponent(/datum/component/storage)
 	if(!storage_comp)
+		return
+
+	if(target_coin.loc == storage_comp.real_location())
 		return
 
 	var/original_target_quantity = target_coin.quantity	// Store original quantity for verification
@@ -318,20 +343,20 @@
 	new /obj/item/reagent_containers/food/snacks/rogue/crackerscooked(src)
 
 /obj/item/storage/belt/rogue/pouch/healing
-
-/obj/item/storage/belt/rogue/pouch/healing/PopulateContents()
-	new /obj/item/reagent_containers/glass/bottle/alchemical/healthpot(src)
-	new /obj/item/reagent_containers/glass/bottle/alchemical/healthpot(src)
-	new /obj/item/reagent_containers/glass/bottle/alchemical/water(src)
-	new /obj/item/needle(src)
+	populate_contents = list(
+	/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+	/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,
+	/obj/item/reagent_containers/glass/bottle/alchemical/water,
+	/obj/item/needle
+	)
 
 /obj/item/storage/belt/rogue/pouch/alchemy
-
-/obj/item/storage/belt/rogue/pouch/alchemy/PopulateContents()
-	new /obj/item/reagent_containers/glass/bottle/alchemical(src)
-	new /obj/item/reagent_containers/glass/bottle/alchemical(src)
-	new /obj/item/reagent_containers/glass/bottle/alchemical(src)
-	new /obj/item/needle(src)
+	populate_contents = list(
+	/obj/item/reagent_containers/glass/bottle/alchemical,
+	/obj/item/reagent_containers/glass/bottle/alchemical,
+	/obj/item/reagent_containers/glass/bottle/alchemical,
+	/obj/item/needle
+	)
 
 /obj/item/storage/belt/rogue/pouch/zigarrete
 	name = "zig box"
@@ -341,21 +366,25 @@
 	component_type = /datum/component/storage/concrete/roguetown/zig_box
 	dropshrink = 0.5
 
-/obj/item/storage/belt/rogue/pouch/zigarrete/nicotine/PopulateContents()
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
-	new /obj/item/clothing/mask/cigarette/rollie/nicotine(src)
+/obj/item/storage/belt/rogue/pouch/zigarrete/nicotine
+	populate_contents = list(
+	/obj/item/clothing/mask/cigarette/rollie/nicotine,
+	/obj/item/clothing/mask/cigarette/rollie/nicotine,
+	/obj/item/clothing/mask/cigarette/rollie/nicotine,
+	/obj/item/clothing/mask/cigarette/rollie/nicotine,
+	/obj/item/clothing/mask/cigarette/rollie/nicotine,
+	/obj/item/clothing/mask/cigarette/rollie/nicotine
+	)
 
-/obj/item/storage/belt/rogue/pouch/zigarrete/cannabis/PopulateContents()
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
-	new /obj/item/clothing/mask/cigarette/rollie/cannabis(src)
+/obj/item/storage/belt/rogue/pouch/zigarrete/cannabis
+	populate_contents = list(
+	/obj/item/clothing/mask/cigarette/rollie/cannabis,
+	/obj/item/clothing/mask/cigarette/rollie/cannabis,
+	/obj/item/clothing/mask/cigarette/rollie/cannabis,
+	/obj/item/clothing/mask/cigarette/rollie/cannabis,
+	/obj/item/clothing/mask/cigarette/rollie/cannabis,
+	/obj/item/clothing/mask/cigarette/rollie/cannabis
+	)
 
 /obj/item/storage/belt/rogue/pouch/triumphlunch
 	name = "pouched luncheon"
@@ -368,10 +397,11 @@
 
 /obj/item/storage/belt/rogue/pouch/bombs
 
-/obj/item/storage/belt/rogue/pouch/bombs/PopulateContents()
-	new /obj/item/bomb/noshard(src)
-	new /obj/item/bomb/noshard(src)
-	new /obj/item/bomb/noshard(src)
+	populate_contents = list(
+	/obj/item/explosive/fused/bottle,
+	/obj/item/explosive/fused/bottle,
+	/obj/item/explosive/fused/bottle
+	)
 
 /obj/item/storage/belt/rogue/pouch/tailorscrap
 	name = "pouch of tailorscrap"

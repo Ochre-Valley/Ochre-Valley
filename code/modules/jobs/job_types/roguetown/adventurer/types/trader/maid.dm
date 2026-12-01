@@ -19,7 +19,6 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/reading = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/misc/stealing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_APPRENTICE
@@ -30,7 +29,7 @@
 	to_chat(H, span_warning("A surviving servant of a destroyed dynasty, an exile, or a spy, one way or another, your skills will help you serve. The rest is to find your master."))
 
 	var/choice_list = list("Butler", "Maid")
-	var/choice = input(H, "What are you?", "Occupation") as anything in choice_list
+	var/choice = tgui_input_list(H, "What are you?", "Occupation", choice_list)
 
 	switch(choice)
 		if("Maid")

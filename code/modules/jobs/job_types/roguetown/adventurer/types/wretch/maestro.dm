@@ -10,7 +10,7 @@
 	category_tags		= list(CTAG_WRETCH)
 	traits_applied		= list(TRAIT_DODGEEXPERT, TRAIT_GOODLOVER, TRAIT_INSPIRING_MUSICIAN)
 	extra_context		= "All paths gain Allegro: every 5th landed rhythm restores energy.<br>\
-							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Stealing, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
+							Busker gains Empath, Deceiving Meekness, and Light Step, with Expert Sneaking, Lockpicking, Climbing, and Knives (Parrying Knife).<br>\
 							Cacophonist gains a bonus rhythm pick (3 total) and song slot (5 total), with Expert Swords and Whips & Flails (Alloy-tipped whip & Arming Sword).<br>\
 							Boomwhacker gains Expert Pugilist and +1 Strength, with Expert Unarmed and Wrestling (Knuckle dusters & Katar).<br>\
 							Chanter gains T1 miracles (slow Devotion regen), with Journeyman Holy skill.<br>\
@@ -23,7 +23,6 @@
 	subclass_skills = list(
 		/datum/skill/misc/music		= SKILL_LEVEL_MASTER,
 		/datum/skill/misc/sneaking	= SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing	= SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics	= SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing	= SKILL_LEVEL_JOURNEYMAN,
@@ -48,7 +47,7 @@
 	pants	= /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes	= /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	gloves = /obj/item/clothing/gloves/roguetown/fingerless
-	belt	= /obj/item/storage/belt/rogue/leather/knifebelt/black/iron
+	belt	= /obj/item/storage/belt/rogue/leather/tossbelt/blade/black/iron
 	beltr	= /obj/item/rogueweapon/huntingknife/idagger/steel
 	backl	= /obj/item/storage/backpack/rogue/satchel
 	mask	= /obj/item/clothing/mask/rogue/duelmask
@@ -68,7 +67,7 @@
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 
 		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman","Psyaltery","Flute","Drums")
-		var/instrument_choice = input(H, "Choose your instrument.", "Choose your instrument.") as anything in instruments
+		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "Choose your instrument.", instruments)
 		H.set_blindness(0)
 		switch(instrument_choice)
 			if("Harp")
@@ -93,7 +92,7 @@
 				backr = /obj/item/rogue/instrument/drum
 
 		var/paths = list("Busker", "Cacophonist", "Boomwhacker", "Chanter", "Cipher")
-		var/path_choice = input(H, "Choose your genre.", "Choose your genre") as anything in paths
+		var/path_choice = tgui_input_list(H, "Choose your genre.", "Choose your genre", paths)
 		switch(path_choice)
 			if("Busker")
 				ADD_TRAIT(H, TRAIT_EMPATH, TRAIT_GENERIC)
@@ -105,7 +104,6 @@
 
 				ADD_TRAIT(H, TRAIT_LIGHT_STEP, TRAIT_GENERIC)
 				H.adjust_skillrank_up_to(/datum/skill/misc/sneaking,	SKILL_LEVEL_EXPERT, TRUE)
-				H.adjust_skillrank_up_to(/datum/skill/misc/stealing,	SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/misc/lockpicking, SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/misc/climbing,	SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives,	SKILL_LEVEL_EXPERT, TRUE)

@@ -36,7 +36,7 @@
 
 // For university mage
 /obj/structure/roguemachine/potionseller/university
-	keycontrol = "apothecary" //OV EDIT - Now that the apothecary and uni are combined, only the apothecary gets to sell the potions.
+	keycontrol = "university"
 
 /obj/structure/roguemachine/potionseller/Initialize(mapload)
 	. = ..()
@@ -342,8 +342,7 @@
 		if(!usr.canUseTopic(src, BE_CLOSE) || !locked)
 			return
 		if(ishuman(usr) && budget > 0)
-			budget2change(budget, usr)
-			budget = 0
+			budget = refund_pouch(budget, usr)
 
 	if(href_list["withdrawgain"])
 		if(!usr.canUseTopic(src, BE_CLOSE) || locked)

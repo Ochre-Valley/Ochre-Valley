@@ -87,11 +87,9 @@
 			if(!L.rogue_sneaking && L.name != "Unknown")
 				recipient_choices += L
 
-	var/recipient_choice = input(src, "Pick a target?", "Subtle Emote") in recipient_choices
+	var/recipient_choice = tgui_input_list(src, "Pick a target?", "Subtle Emote", recipient_choices)
 	if(!recipient_choice)
 		return
-
-	mob.log_talk(msg, LOG_LOOC)
 
 	var/recipient_label
 	var/recipient_admin_label
@@ -109,7 +107,9 @@
 		else
 			recipient_admin_label = recipient_label
 
-	var/admin_info = " ([s_ckey]) [ADMIN_FLW(S)] <A href='?_src_=holder;[HrefToken()];mute=[s_ckey];mute_type=[MUTE_LOOC]'><font color='[(prefs.muted & MUTE_LOOC) ? "red" : "blue"]'>\[MUTE\]</font></a>"
+	mob.log_talk(msg, LOG_SUBTLE, tag = "SLOOC to [recipient_admin_label]")
+
+	var/admin_info = " ([s_ckey]) [ADMIN_FLW(S)]"
 	var/prefix_text = span_prefix("[pfx]:")
 
 	var/msg_reg = "<font color='#9DCCFF'><b>[prefix_text] <EM>[s_name] → [recipient_label]:</EM> <span class='message'>[msg]</span></b></font>"
@@ -169,7 +169,7 @@
 	if(is_banned_from(ckey, "LOOC"))
 		to_chat(src, span_danger("I cannot use LOOC (perma muted)."))
 		return
-	//Caustic edit
+//Caustic edit
 	/*
 	if(isobserver(mob))
 		to_chat(src, span_danger("I cannot use LOOC while dead."))

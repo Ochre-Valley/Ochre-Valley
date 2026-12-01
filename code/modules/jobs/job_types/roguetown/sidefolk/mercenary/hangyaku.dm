@@ -8,7 +8,7 @@
 	class_select_category = CLASS_CAT_KAZENGUN
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_VANGUARD)
 	traits_applied = list(TRAIT_NOBLE) //i hate nobles but it's thematic
-	noble_income = 15
+	noble_rank = NOBLE_RANK_GENTRY
 	cmode_music = 'sound/music/combat_Kazengun_Firestorm.ogg'
 	maximum_possible_slots = 3
 	subclass_stats = list(	// 11 - 2 weight, aka, 9 weighted. same as grenzel.
@@ -59,8 +59,8 @@
 
 /datum/outfit/job/roguetown/mercenary/hangyaku/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
-	var/weapons = list("Sword & Bow","Kodachi","Great Mace","Spear",)
-	var/weapon_choice = input(H, "Choose your weapon.", "WHEN STEEL MUST SPEAK...") as anything in weapons
+	var/weapons = list("Sword & Bow","Kodachi","Great Mace","Spear", "Nodachi")
+	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "WHEN STEEL MUST SPEAK...", weapons)
 	switch(weapon_choice)
 		if("Sword & Bow")
 			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
@@ -81,8 +81,12 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_EXPERT, TRUE)
 			H.put_in_hands(new /obj/item/rogueweapon/spear/naginata)
 			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE)
+		if("Nodachi")
+			H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
+			H.put_in_hands(new /obj/item/rogueweapon/greatsword/nodachi)
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap/nodachi, SLOT_BACK_R, TRUE)
 	var/armors = list("Heavy Armor","Medium Armor")
-	var/armor_choice = input(H, "Choose your armor.", "...THE TONGUE MUST STAY QUIET.") as anything in armors
+	var/armor_choice = tgui_input_list(H, "Choose your armor.", "...THE TONGUE MUST STAY QUIET.", armors)
 	switch(armor_choice)
 		if("Heavy Armor")
 			ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
@@ -96,7 +100,7 @@
 			H.equip_to_slot_or_del(new /obj/item/clothing/under/roguetown/heavy_leather_pants/kazengun, SLOT_PANTS, TRUE)
 			H.change_stat(STATKEY_SPD, 1) //+1 speed for taking the worse armor, which is identical to mounted knight, but with worse armor
 	var/masks = list("Full Mask","Half-Mask")
-	var/mask_choice = input(H, "Choose your mask.", "GREET THE SUN?") as anything in masks
+	var/mask_choice = tgui_input_list(H, "Choose your mask.", "GREET THE SUN?", masks)
 	switch(mask_choice)
 		if("Full Mask")
 			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun/full, SLOT_WEAR_MASK, TRUE)
@@ -160,7 +164,7 @@
 /datum/outfit/job/roguetown/mercenary/chonin/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
 	var/trades = list("Town Physician","Farmer","Tailor","Laborer","Merchant","Levy","Ashigaru") //JMAN COMBAT SKILLS... AND TOWNER TRADES. GOD I HOPE THIS ISN'T A TERRIBLE IDEA. // Caustic Cove edit - Adds Ashigaru
-	var/trade_choice = input(H, "Choose your former trade.", "WHO ARE YOU?") as anything in trades
+	var/trade_choice = tgui_input_list(H, "Choose your former trade.", "WHO ARE YOU?", trades)
 	switch(trade_choice)
 		if("Town Physician") //alchemy and medicine. that's pretty strong as-is, so...
 			ADD_TRAIT(H, TRAIT_MEDICINE_EXPERT, TRAIT_GENERIC)
@@ -216,7 +220,7 @@
 			H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			// H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/gwstrap, SLOT_BACK_R, TRUE) // OV Edit
 			H.equip_to_slot_or_del(new /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus, SLOT_BACK_R, TRUE) // OV Edit // H.put_in_hands(new /obj/item/gun/ballistic/arquebus), Arquebus Refactor
-			H.put_in_hands(new /obj/item/powderflask)
+			H.put_in_hands(new /obj/item/quiver/bulletpouch/iron)
 			H.put_in_hands(new /obj/item/rogueweapon/huntingknife/idagger/steel/kazengun)
 			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sheath/kazengun, SLOT_BELT_R, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/quiver/bulletpouch/iron, SLOT_BELT_L, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/quiver/bulletpouch/powderkit/hollowpoint, SLOT_BELT_L, TRUE)

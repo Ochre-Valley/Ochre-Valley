@@ -47,7 +47,7 @@
 	to_chat(H, span_warning("You are a professional soldier, clad in maille, with years of experience in warfare and battle under your belt, far more than most mortals could claim. Your lord's will be done."))
 	if(H.mind)
 		var/weapons = list("Warhammer & Shield","Sabre & Shield","Longsword & Shield","Axe & Shield","Battleaxe","Billhook","Greataxe","Halberd")
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Warhammer & Shield") //Steel warhammer for armor + skull shatterer
@@ -101,7 +101,7 @@
 		"Winged Helmet"	= /obj/item/clothing/head/roguetown/helmet/winged,
 		"None"
 		)
-		var/helmchoice = input(H, "Choose your Helm.", "A VISAGE IN THE NITE") as anything in helmets
+		var/helmchoice = tgui_input_list(H, "Choose your Helm.", "A VISAGE IN THE NITE", helmets)
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 
@@ -188,7 +188,7 @@
 
 	if(H.mind)
 		var/weapons = list("Recurve Bow","Yew Longbow","Crossbow")
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Recurve Bow")
@@ -240,7 +240,7 @@
 	H.set_blindness(0)
 	if(H.mind)
 		var/weapons = list("Messer & Parrying Dagger","Messer & Buckler","Heavy Dagger & Parrying Dagger","Dual Wield Messers") //Rapiers are a newer design, therefore ancient vampires use something else...
-		var/weapon_choice = input(H, "Choose your weapon.", "ARMS TO HERALD THE NITE") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "ARMS TO HERALD THE NITE", weapons)
 		switch(weapon_choice)
 			if("Messer & Parrying Dagger")
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_EXPERT, TRUE)
@@ -347,7 +347,7 @@
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/rope/chain = 1,
 		/obj/item/flint = 1,
-		/obj/item/bomb = 2 //CHAOS REIGNS
+		/obj/item/explosive/fused/bottle = 2 //CHAOS REIGNS
 		)
 
 //A bunch of motherfuckin' draculas and they're all playin' flute. Buff-class lite duelist, doesn't perform as well as duelist in tradeoff for being able to buff up their teammates with music and perform vicious mockery.
@@ -374,7 +374,6 @@
 		/datum/skill/misc/reading = SKILL_LEVEL_MASTER, //Dead men tell no tales, fortunately undead ones tell many more.
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE, //Keeping captives, alive. We're not a lich's army, we have standards.
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/stealing = SKILL_LEVEL_APPRENTICE, //Worse than adv, intended.
 		/datum/skill/misc/music = SKILL_LEVEL_LEGENDARY, //SOVL NUKE
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_EXPERT, //Keeping it, unironically works perfectly here.
 	)
@@ -409,7 +408,7 @@
 	if(H.mind)
 		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
 		var/weapons = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute")
-		var/weapon_choice = input(H, "Choose your instrument.", "STRINGS TO PLAY LYKE MORTALS.") as anything in weapons
+		var/weapon_choice = tgui_input_list(H, "Choose your instrument.", "STRINGS TO PLAY LYKE MORTALS.", weapons)
 		H.set_blindness(0)
 		switch(weapon_choice)
 			if("Harp")

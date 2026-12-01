@@ -136,9 +136,6 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	/// List of personal objectives not tied to the antag roles.
 	var/list/personal_objectives = list()
 
-	var/has_bomb = FALSE
-	var/has_drug_delivery = FALSE
-
 	/// Triumph discount for donators
 	var/triumph_discount_remaining = 0
 
@@ -383,13 +380,15 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	transfer_antag_huds(hud_to_transfer)				//inherit the antag HUD
 	transfer_actions(new_character)
 	transfer_martial_arts(new_character)
-	if(old_current.skills)
+	if(old_current?.skills)
 		old_current.skills.set_current(new_character)
 
-	RegisterSignal(new_character, COMSIG_MOB_DEATH, PROC_REF(set_death_time))
+	RegisterSignal(new_character, COMSIG_MOB_DEATH, PROC_REF(set_death_time), TRUE)
 	if(active || force_key_move)
 
 		new_character.key = key		//now transfer the key to link the client to our new body
+	if(new_character.client)
+		LAZYCLEARLIST(new_character.client.recent_examines)
 	new_character.update_fov_angles()
 
 	SEND_SIGNAL(src, COMSIG_MIND_TRANSFERRED, old_current)
@@ -519,6 +518,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 			RemoveSpell(existing)
 	aspect.chosen_spell = new_choice
 	if(has_spell(new_path, specific = TRUE))
+		aspect.claim_utility_spell(src, new_path)
 		rebuild_action_order()
 		return TRUE
 	var/datum/action/cooldown/spell/new_spell = new new_path
@@ -574,6 +574,9 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		A.on_gain(TRUE)
 	else
 		A.on_gain()
+	if(A.overrides_forlorne_vice)
+		var/datum/charflaw/forlorne/forlorne_vice = current?.get_flaw(/datum/charflaw/forlorne)
+		forlorne_vice?.antag_override(current)
 	log_game("[key_name(src)] has gained antag datum [A.name]([A.type])")
 	var/client/picked_client = current?.client
 	picked_client?.mob?.mind.picking = FALSE
@@ -748,12 +751,22 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		var/new_role = input(usr, "Select new role", "Assigned role", assigned_role) as null|anything in sortList(get_all_jobs())
 		if (!new_role)
 			return
+		message_admins(span_danger("[key_name_admin(usr)] changed the assigned role of [key_name_admin(src)] from [assigned_role] to [new_role]."))
+		if(current)
+			current.log_message("had their assigned role changed from [assigned_role] to [new_role] by [key_name(usr)]", LOG_ADMIN)
+		else
+			log_admin("[key_name(usr)] changed the assigned role of [key_name(src)] from [assigned_role] to [new_role].")
 		assigned_role = new_role
 
 	else if (href_list["memory_edit"])
 		var/new_memo = copytext(sanitize(input(usr, "Write new memory", "Memory", memory) as null|message),1,MAX_MESSAGE_LEN)
 		if (isnull(new_memo))
 			return
+		message_admins(span_danger("[key_name_admin(usr)] edited the memory of [key_name_admin(src)]."))
+		if(current)
+			current.log_message("had their memory edited by [key_name(usr)]: [new_memo]", LOG_ADMIN)
+		else
+			log_admin("[key_name(usr)] edited the memory of [key_name(src)]: [new_memo]")
 		memory = new_memo
 
 	else if (href_list["obj_edit"] || href_list["obj_add"])
@@ -857,6 +870,11 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	else if (href_list["common"])
 		switch(href_list["common"])
 			if("undress")
+				message_admins(span_danger("[key_name_admin(usr)] undressed [key_name_admin(src)]."))
+				if(current)
+					current.log_message("had all their items dropped by [key_name(usr)]", LOG_ADMIN)
+				else
+					log_admin("[key_name(usr)] undressed [key_name(src)].")
 				for(var/obj/item/W in current)
 					current.dropItemToGround(W, TRUE) //The 1 forces all items to drop, since this is an admin undress.
 	else if (href_list["obj_announce"])
@@ -1413,7 +1431,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 		ourlist = user.mind.special_items.Copy()
 	if(SSinventory_return.sorted_inv[user.real_name])	//OV ADD - Allows players to retrieve items from vore scenes
 		ourlist += "Recover lost items"					//OV ADD
-	var/item = input(user, "What will I take?", "STASH") as null|anything in ourlist
+	var/item = tgui_input_list(user, "What will I take?", "STASH", null|ourlist)
 	if(!item)
 		return
 	if(!user.Adjacent(host_object))

@@ -2,7 +2,7 @@
 /datum/job/roguetown/heartfelt/retinue
 	title = "Heartfelt Retinue"
 	allowed_sexes = list(MALE, FEMALE)
-	//forbidden_races = list(RACES_DESPISED) //OV Edit - Allows all
+	//forbidden_races = list(RACES_DESPISED RACES_HEARTFELT) //OV Edit - Allows all
 	job_traits = list(TRAIT_HEARTFELT)
 
 	job_subclasses = list(

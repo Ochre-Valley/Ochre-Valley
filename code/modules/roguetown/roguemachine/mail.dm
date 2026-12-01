@@ -11,23 +11,8 @@
 	var/inqonly = FALSE // Has the Inquisitor locked Marque-spending for lessers?
 	var/keycontrol = "puritan"
 	var/static/list/last_free_send = list()
-	var/static/list/ghost_sends = list()
-	var/allow_ghosts = TRUE
-	var/cat_current = "1"
-	var/list/all_category = list(
-		"✤ RELIQUARY ✤",
-		"✤ SUPPLIES ✤",
-		"✤ ARTICLES ✤",
-		"✤ EQUIPMENT ✤",
-		"✤ WARDROBE ✤"
-	)
-	var/list/category = list(
-		"✤ SUPPLIES ✤",
-		"✤ ARTICLES ✤",
-		"✤ EQUIPMENT ✤",
-		"✤ WARDROBE ✤"
-	)
-	var/list/inq_category = list("✤ RELIQUARY ✤")
+	var/static/list/daily_supply_claims = list()
+	var/datum/marquette_panel/marquette
 	var/ournum
 	var/mailtag
 	var/obfuscated = FALSE
@@ -42,6 +27,7 @@
 /obj/structure/roguemachine/mail/Destroy()
 	set_light(0)
 	SSroguemachine.hermailers -= src
+	QDEL_NULL(marquette)
 	return ..()
 
 /obj/structure/roguemachine/mail/proc/free_send_ready(mob/user)
@@ -66,107 +52,59 @@
 		return
 	last_free_send[user.ckey] = world.time
 
-/obj/structure/roguemachine/mail/proc/ghosts_allowed()
-	return allow_ghosts && CONFIG_GET(flag/ghost_letters)
-
-/obj/structure/roguemachine/mail/proc/ghost_mailbox(mob/user)
-	var/box_key = mail_key(user)
-	if(!box_key)
-		return null
-	return SSroguemachine.ghost_mailboxes[box_key]
-
-/obj/structure/roguemachine/mail/proc/ghost_unread(mob/user)
-	for(var/datum/ghost_letter/GL as anything in ghost_mailbox(user))
-		if(GL.unread)
-			return TRUE
-	return FALSE
-
-/obj/structure/roguemachine/mail/proc/read_mail(mob/user)
-	var/list/box = ghost_mailbox(user)
-	if(!length(box))
+/obj/structure/roguemachine/mail/proc/claim_daily_supply(mob/user, trait)
+	if(!user?.ckey || !HAS_TRAIT(user, trait))
 		return FALSE
-	var/body = ""
-	for(var/i = length(box), i >= 1, i--)
-		var/datum/ghost_letter/GL = box[i]
-		body += "<b>From [GL.sender], to [GL.recipient]</b><br>"
-		body += GL.content
-		GL.unread = FALSE
-		if(i > 1)
-			body += "<hr>"
-	return show_parchment(user, body, "ghostmail")
-
-/obj/structure/roguemachine/mail/proc/can_ghost_mail(mob/dead/observer/user, feedback = FALSE)
-	if(!isobserver(user) || !user.ckey)
+	var/claim_key = "[trait]|[user.ckey]"
+	if(daily_supply_claims[claim_key] == GLOB.dayspassed)
 		return FALSE
-	if(!ghosts_allowed())
-		if(feedback)
-			to_chat(user, span_warning("The machine is deaf to the dead."))
-		return FALSE
-	var/last = ghost_sends[user.ckey]
-	if(last && world.time < last + GHOST_LETTER_COOLDOWN)
-		if(feedback)
-			var/wait = last + GHOST_LETTER_COOLDOWN - world.time
-			to_chat(user, span_warning("My grip on the world is spent. I could try again in [round(wait / 600) + 1] minute\s."))
-		return FALSE
+	daily_supply_claims[claim_key] = GLOB.dayspassed
 	return TRUE
-
-/obj/structure/roguemachine/mail/attack_ghost(mob/dead/observer/user)
-	if(!in_range(src, user) || !ghosts_allowed())
-		return ..()
-	if(!ghost_unread(user) && can_ghost_mail(user, feedback = TRUE))
-		ui_interact(user)
-		return TRUE
-	if(read_mail(user))
-		return TRUE
-	return ..()
 
 /obj/structure/roguemachine/mail/attack_hand(mob/user)
 	if(SSroguemachine.hermailermaster && ishuman(user))
 		var/obj/item/roguemachine/mastermail/M = SSroguemachine.hermailermaster
 		var/mob/living/carbon/human/H = user
-		var/addl_mail = FALSE
-		for(var/obj/item/I in M.contents)
-			if(I.mailedto == H.real_name)
-				if(!addl_mail)
-					I.forceMove(src.loc)
-					user.put_in_hands(I)
-					addl_mail = TRUE
-				else
-					say("You have additional mail available.")
-					break
-		if(!any_additional_mail(M, H.real_name))
-			if(!addl_mail && H.has_status_effect(/datum/status_effect/ugotmail)) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
-				to_chat(user, span_notice("I look inside the machine and find no letter, how strange."))
-			H.remove_status_effect(/datum/status_effect/ugotmail)
+		var/list/held = M.mail_for(H.real_name)
+		var/list/missing = M.collect_missing(H.real_name)
+		var/list/taken = list()
+		for(var/obj/item/I as anything in held)
+			taken += mail_label(I)
+			I.forceMove(get_turf(H))
+			H.put_in_hands(I)
+		if(length(taken))
+			to_chat(user, span_notice("I take [english_list(taken)] out of [src]."))
+		for(var/label in missing)
+			to_chat(user, span_warning("[capitalize(label)] is missing."))
+		if(length(held))
+			SStgui.update_uis(M)
+		else if(!length(missing) && H.has_status_effect(/datum/status_effect/ugotmail)) // we apparently got mail, but never got mail (hint: it was stolen by someone with access to the master mailer)
+			to_chat(user, span_notice("I look inside the machine and find nothing, how strange."))
+		H.remove_status_effect(/datum/status_effect/ugotmail)
 	if(!ishuman(user))
 		return
-	if (user.mind?.has_bomb) //for TRAIT_EXPLOSIVE_SUPPLY. One bomb per one day.
+	if(claim_daily_supply(user, TRAIT_EXPLOSIVE_SUPPLY))
 		var/mob/living/carbon/human/H = user
-		H.mind?.has_bomb = FALSE
 		var/bomb_type
-		var/static/list/bomb_type_list = list(/obj/item/tntstick,
-		/obj/item/impact_grenade/explosion,
-		/obj/item/impact_grenade/smoke/poison_gas,
-		/obj/item/impact_grenade/smoke/fire_gas,
-		/obj/item/impact_grenade/smoke/healing_gas,
+		var/static/list/bomb_type_list = list(/obj/item/explosive/fused/powder/stick,
+		/obj/item/explosive/impact/shrapnel,
 		)
 		var/bonus = 0
 		if(H.STALUC > 10)
 			bonus = 10 * (H.STALUC - 10)
 		if(prob(90 - bonus))
-			bomb_type = /obj/item/bomb
+			bomb_type = /obj/item/explosive/fused/bottle
 		else
 			bomb_type = pick(bomb_type_list)
 		var/obj/item/S = new bomb_type(get_turf(H))
 		H.put_in_hands(S)
 		if(HAS_TRAIT(H, TRAIT_BOMBER_EXPERT))	//additional random second bomb.
-			bomb_type_list |= /obj/item/bomb
+			bomb_type_list |= /obj/item/explosive/fused/bottle
 			bomb_type = pick(bomb_type_list)
 			var/obj/item/B = new bomb_type(get_turf(H))
 			H.put_in_hands(B)
-	if(user.mind?.has_drug_delivery) //for TRAIT_DRUG_SUPPLY. One delivery per day.
+	if(claim_daily_supply(user, TRAIT_DRUG_SUPPLY))
 		var/mob/living/carbon/human/H = user
-		H.mind.has_drug_delivery = FALSE
 		var/static/list/common_drug_list = list(
 			/obj/item/reagent_containers/powder/spice,
 			/obj/item/reagent_containers/powder/moondust,
@@ -196,10 +134,8 @@
 	. += span_info("Insert coins to purchase supplies or send letters.")
 	. += span_info("Left click with a paper or package to send a prewritten letter for free.")
 	. += span_info("You can wrap an item in paper to create a mailable package.")
-	if(isobserver(user) && ghosts_allowed())
-		. += span_info("Mail from beyond the borders can also be received.")
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
-		. += span_info("<br>The MARQUETTE can be accessed via a secret compartment fitted within the HERMES. Load a Marque to access it.")
+		. += span_info("The MARQUETTE can be accessed via a secret compartment fitted within the HERMES. Load a Marque to access it.")
 		. += span_info("You can send arrival slips, accusation slips, fully loaded INDEXERs or confessions here.")
 		. += span_info("Properly sign them. Include an INDEXER where needed. Stamp them for two additional Marques.")
 
@@ -220,13 +156,6 @@
 /obj/structure/roguemachine/mail/ui_state(mob/user)
 	return GLOB.human_adjacent_state
 
-/obj/structure/roguemachine/mail/ui_status(mob/user, datum/ui_state/state)
-	if(isobserver(user))
-		if(!can_ghost_mail(user))
-			return UI_CLOSE
-		return in_range(src, user) ? UI_INTERACTIVE : UI_UPDATE
-	return ..()
-
 /obj/structure/roguemachine/mail/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -238,9 +167,6 @@
 	data["paper_cost"] = 1
 	data["quill_cost"] = 5
 	data["letter_cost"] = 1
-	data["ghost_mode"] = isobserver(user) ? TRUE : FALSE
-	data["delay_min"] = GHOST_LETTER_DELAY_MIN
-	data["delay_max"] = GHOST_LETTER_DELAY_MAX
 	return data
 
 /obj/structure/roguemachine/mail/ui_data(mob/user)
@@ -248,24 +174,113 @@
 	data["balance"] = coin_loaded
 	data["free_send_ready"] = free_send_ready(user) ? TRUE : FALSE
 	data["free_send_remaining_ds"] = free_send_remaining(user)
-	data["letter_count"] = isobserver(user) ? length(ghost_mailbox(user)) : 0
+	data["real_name"] = user.real_name
+	data["pen_name"] = mail_pen_name(user)
 	return data
 
-/obj/structure/roguemachine/mail/proc/log_mail_send(mob/user, sender_name, recipient_name, ghost_send = FALSE, content)
+/// Describes what is being mailed. Call before delivery, as delivering a letter to a ghost deletes it.
+/// Returns list("package" = bool, "content" = archive html, "summary" = top level item names for the log lines)
+/proc/mail_item_record(obj/item/I)
+	var/list/record = list("package" = FALSE, "content" = null, "summary" = "")
+	if(istype(I, /obj/item/smallDelivery))
+		var/obj/item/smallDelivery/D = I
+		var/list/papers = list()
+		var/list/top_names = list()
+		var/contents_html = package_contents_html(D, D.note, papers, top_names)
+		var/note_html = (D.note?.info && length(trim(D.note.info))) ? "<hr><b>Wrapping note</b><br>[D.note.info]" : ""
+		var/papers_html = ""
+		for(var/obj/item/paper/P as anything in papers)
+			papers_html += "<hr><b>[html_encode(P.name)]</b><br>[P.info || "<i>blank</i>"]"
+		record["package"] = TRUE
+		record["summary"] = top_names.Join(", ") || "empty"
+		record["content"] = "<b>[html_encode(D.name)]</b><br>[contents_html][note_html][papers_html]"
+	else if(istype(I, /obj/item/paper))
+		var/obj/item/paper/P = I
+		record["content"] = P.info
+	return record
+
+/// Walks a container once, returning a nested html list of its contents with type paths. Papers found at any depth are
+/// added to papers, and top level item names to top_names. The package's own note is skipped as it is logged separately.
+/proc/package_contents_html(atom/container, obj/item/skip, list/papers, list/top_names, depth = 0)
+	var/list/rows = list()
+	for(var/obj/item/I in container.contents)
+		if(I == skip)
+			continue
+		if(length(rows) >= 30)
+			rows += "<li>...</li>"
+			break
+		if(!depth)
+			top_names += I.name
+		if(istype(I, /obj/item/paper))
+			papers += I
+		var/row = "<li>[html_encode(I.name)] <small>[I.type]</small>"
+		if(length(I.contents) && depth < 3)
+			row += package_contents_html(I, null, papers, top_names, depth + 1)
+		rows += "[row]</li>"
+	if(!length(rows))
+		return depth ? "" : "<i>Empty</i>"
+	return "<ul style='margin:2px 0;padding-left:18px'>[rows.Join()]</ul>"
+
+/// Logs a sent letter or package to the game log, the admins and the letter archive. machine is where it was posted from, if any.
+/proc/log_mail_send(mob/user, recipient_name, list/record, ghost_send = FALSE, obj/machine, recipient_desc, signed_as)
 	if(!user)
 		return
-	var/what = ghost_send ? "posted GHOST mail (delayed)" : "sent mail"
-	user.log_message("[what] via [name]/[(loc)] from [sender_name] to [recipient_name]", LOG_GAME)
-	var/link = archive_letter(sender_name, recipient_name, content, key_name(user))
-	message_admins("[key_name(user)] [what] via [name]/[(loc)] from [sender_name] to [recipient_name][link]")
+	var/is_package = record?["package"]
+	var/what = ghost_send ? "posted GHOST mail (delayed)" : (is_package ? "sent a PACKAGE" : "sent mail")
+	if(!recipient_desc)
+		recipient_desc = mail_recipient_desc(recipient_name)
+	var/via = machine ? " via [machine.name]" : ""
+	var/contents_note = is_package ? " containing: [record["summary"]]" : ""
+	var/signed = signed_as ? ", signed [mail_signature_desc(user, signed_as)]" : ""
+	var/sender_desc = key_name(user)
+	user.log_message("[what][via] to [recipient_desc][signed][contents_note]", LOG_GAME)
+	var/link = archive_letter(recipient_desc, record?["content"], "[sender_desc][signed]", is_package)
+	message_admins("[html_encode(sender_desc)] [what][via] to [html_encode(recipient_desc)][html_encode(signed)][html_encode(contents_note)][link]")
 	return link
+
+/proc/mail_pen_name(mob/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		return H.pen_name
+	if(isobserver(user))
+		var/mob/dead/observer/G = user
+		return G.pen_name
+	return null
+
+/proc/mail_signature(mob/user, choice)
+	switch(choice)
+		if(MAIL_SIGN_REAL)
+			return user.real_name
+		if(MAIL_SIGN_PEN)
+			return mail_pen_name(user)
+		if(MAIL_SIGN_ANON)
+			return MAILER_ANONYMOUS
+	return null
+
+/proc/mail_signature_desc(mob/user, signed_as)
+	if(!signed_as || signed_as == MAILER_ANONYMOUS)
+		return "anonymously"
+	if(signed_as == user.real_name)
+		return "with their real name"
+	return "under the pen name '[signed_as]'"
+
+/proc/mail_signature_prompt(mob/user)
+	var/list/choices = list("Real name: [user.real_name]" = MAIL_SIGN_REAL)
+	var/pen = mail_pen_name(user)
+	if(pen)
+		choices["Pen name: [pen]"] = MAIL_SIGN_PEN
+	choices["Anonymous"] = MAIL_SIGN_ANON
+	var/picked = tgui_input_list(user, "Who is this from?", "ROGUETOWN", null|choices)
+	if(!picked)
+		return null
+	return mail_signature(user, choices[picked])
 
 /proc/show_parchment(mob/user, body, window = "parchment")
 	if(!user?.client)
 		return FALSE
 	user << browse_rsc('html/book.png')
 	var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-		<html><head><style type=\"text/css\">
+		<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\">
 		body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
 	dat += body
 	dat += "</body></html>"
@@ -273,26 +288,27 @@
 	return TRUE
 
 /datum/letter_record
-	var/sender
 	var/recipient
 	var/content
 	var/sender_key
+	var/is_package = FALSE
 
-/datum/letter_record/New(from_whom, to_whom, body, posted_by)
+/datum/letter_record/New(to_whom, body, posted_by, package = FALSE)
 	. = ..()
-	sender = from_whom
+	is_package = package
 	recipient = to_whom
 	content = body
 	sender_key = posted_by
 
 /datum/letter_record/proc/show_letter(mob/user)
-	return show_parchment(user, "<b>From [sender], to [recipient]</b> (sent by [sender_key])<hr>[content]", "letterlog")
+	var/header = "[is_package ? "<b>PACKAGE</b> to " : "Letter to "]<b>[html_encode(recipient)]</b><br>From [html_encode(sender_key)]"
+	return show_parchment(user, "<div style='font-style:normal;font-family:Verdana,Arial,sans-serif;font-size:13px;color:#1a1208'>[header]<hr>[content]</div>", "letterlog")
 
-/proc/archive_letter(sender, recipient, content, sender_key)
+/proc/archive_letter(recipient, content, sender_key, package = FALSE)
 	if(!content)
 		return ""
-	SSroguemachine.letter_archive += new /datum/letter_record(sender, recipient, content, sender_key)
-	return " <a href='?_src_=holder;[HrefToken(TRUE)];read_letter=[length(SSroguemachine.letter_archive)]'>\[Read Letter\]</a>"
+	SSroguemachine.letter_archive += new /datum/letter_record(recipient, content, sender_key, package)
+	return " <a href='?_src_=holder;[HrefToken(TRUE)];read_letter=[length(SSroguemachine.letter_archive)]'>\[[package ? "View Contents" : "Read Letter"]\]</a>"
 
 /proc/find_mail_box(destination)
 	if(!destination || !findtext(destination, "#"))
@@ -307,7 +323,7 @@
 	if(!destination)
 		return null
 	for(var/mob/living/carbon/human/H in GLOB.human_list)
-		if(H.real_name == destination)
+		if(strip_diacritics(H.real_name) == strip_diacritics(destination))
 			return H
 	return null
 
@@ -315,9 +331,21 @@
 	if(!destination)
 		return null
 	for(var/mob/dead/observer/G in GLOB.dead_mob_list)
-		if(G.ckey && G.real_name == destination)
+		if(G.ckey && strip_diacritics(G.real_name) == strip_diacritics(destination))
 			return G
 	return null
+
+/// Who actually receives mail addressed to destination, as ckey/character for logging. Mirrors the routing in deliver_mail.
+/proc/mail_recipient_desc(destination)
+	if(!destination)
+		return "*null*"
+	if(findtext(destination, "#"))
+		var/obj/structure/roguemachine/mail/box = find_mail_box(destination)
+		return box ? "[destination] ([box.name])" : "[destination] (no such HERMES)"
+	var/mob/recipient = find_mail_human(destination)
+	if(!recipient || recipient.stat == DEAD)
+		recipient = find_mail_ghost(destination) || recipient
+	return recipient ? key_name(recipient) : "[destination] (no such recipient)"
 
 /proc/mail_fail_msg(destination)
 	return findtext(destination, "#") ? "Cannot send it. Bad number?" : "There's no one by that name to receive it."
@@ -334,8 +362,34 @@
 	I.mailedto = destination
 	I.update_icon()
 
-/proc/deliver_mail(obj/item/I, destination, sender)
+/// Signs a letter, or a package's paper, for a named sender. Call before mail_item_record so the log includes it.
+/proc/sign_mail(obj/item/I, sender)
+	if(sender && sender != MAILER_ANONYMOUS)
+		sign_mail_paper(I, sender)
+
+#define MAIL_SIGNATURE_TAIL 150
+
+/// Appends the sender as a signature to a letter, or to the wrapping note of a package.
+/proc/sign_mail_paper(obj/item/I, sender)
+	var/obj/item/paper/P
+	if(istype(I, /obj/item/paper))
+		P = I
+	else if(istype(I, /obj/item/smallDelivery))
+		var/obj/item/smallDelivery/D = I
+		P = D.note
+	if(!P)
+		return
+	// Skip if the sender already signed the end of the letter themselves
+	if(findtext_char(copytext_char(P.info, -MAIL_SIGNATURE_TAIL), sender))
+		return
+	P.info += "<br><font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[sender]</font>"
+
+/// sender_log identifies the sender (ckey and character) for the logs, as sender is only the anonymous stamp.
+/proc/deliver_mail(obj/item/I, destination, sender, sender_log)
 	if(QDELETED(I) || !destination)
+		return FALSE
+	destination = sanitize_mail_destination(destination)
+	if(!destination)
 		return FALSE
 	if(findtext(destination, "#"))
 		var/obj/structure/roguemachine/mail/box = find_mail_box(destination)
@@ -347,78 +401,63 @@
 		playsound(box, 'sound/misc/hiss.ogg', 100, FALSE, -1)
 		return TRUE
 	var/mob/living/carbon/human/H = find_mail_human(destination)
+	if(H)
+		destination = H.real_name // stamp the real name, as retrieving mail compares names exactly
 	if(I.type == /obj/item/paper && (!H || H.stat == DEAD))
 		var/mob/dead/observer/G = find_mail_ghost(destination)
 		if(G)
+			destination = G.real_name
 			var/obj/item/paper/P = I
-			deliver_ghost(G, sender, destination, P.info)
+			deliver_ghost(G, sender, destination, P.info, sender_log)
 			qdel(I)
 			return TRUE
 	var/obj/item/roguemachine/mastermail/master = SSroguemachine.hermailermaster
 	if(!master)
 		return FALSE
 	stamp_mail(I, destination, sender)
-	I.forceMove(master.loc)
-	var/datum/component/storage/STR = master.GetComponent(/datum/component/storage)
-	STR.handle_item_insertion(I, prevent_warning = TRUE)
-	master.new_mail = TRUE
-	master.update_icon()
-	send_ooc_note("A new letter has arrived for you.", name = destination)
+	master.receive_mail(I)
+	var/noun = istype(I, /obj/item/paper) ? "letter" : "parcel"
+	send_ooc_note(sender == MAILER_ANONYMOUS ? "A new [noun] has arrived for you." : "New [noun] from <b>[sender]</b>.", name = destination)
 	if(H)
 		H.apply_status_effect(/datum/status_effect/ugotmail)
 		H.playsound_local(H, 'sound/misc/mail.ogg', 100, FALSE, -1)
 	return TRUE
 
-/obj/structure/roguemachine/mail/proc/build_sanitized_letter(mob/user, sender, recipient, content)
+/proc/sanitize_mail_sender(sender)
+	return sanitize(sender) || MAILER_ANONYMOUS
+
+/// Accepts a HERMES box number ("#12") or a valid character name. Returns canonical text or null.
+/proc/sanitize_mail_destination(destination)
+	if(!istext(destination))
+		return null
+	destination = trim(destination)
+	if(!length(destination))
+		return null
+	if(copytext(destination, 1, 2) == "#")
+		var/static/regex/box_regex = regex(@"^#[0-9]{1,5}$")
+		if(!box_regex.Find(destination))
+			return null
+		var/box_number = text2num(copytext(destination, 2))
+		if(box_number <= 0)
+			return null
+		return "#[box_number]"
+	return reject_bad_name(destination, max_length = MAX_HERMES_NAME_LEN)
+
+/// sender is the optional signature; blank means the letter goes out anonymous.
+/proc/build_sanitized_letter(mob/user, recipient, content, sender)
 	var/obj/item/paper/P = new
 	var/parsed_content = parsemarkdown(html_encode(content), user)
 	P.info += "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[parsed_content]</font>"
-	P.mailer = sanitize(sender)
-	if(!(findtext(recipient,"#")==1))
-		recipient = reject_bad_name(recipient, max_length=MAX_HERMES_NAME_LEN) // reject_bad_name doesn't let you use #s in names, so we only apply this if it's NOT a hermes number
-	P.mailedto = recipient
+	P.mailer = sanitize_mail_sender(sender)
+	P.mailedto = sanitize_mail_destination(recipient)
 	P.reload_fields()
 	P.update_icon()
 	return P
-
-/obj/structure/roguemachine/mail/proc/ghost_post(mob/dead/observer/user, list/params)
-	if(!can_ghost_mail(user, feedback = TRUE))
-		return FALSE
-	var/content = params["content"]
-	if(!length(content))
-		to_chat(user, span_warning("There is nothing written on it."))
-		return FALSE
-	if(length(content) > 2000)
-		to_chat(user, span_warning("Letter too long."))
-		return FALSE
-	var/obj/item/paper/P = build_sanitized_letter(null, params["sender"], params["recipient"], content)
-	if(!P.mailer)
-		P.mailer = "Anonymous"
-	var/target = P.mailedto
-	var/sender = P.mailer
-	if(!mail_exists(target))
-		to_chat(user, span_warning(mail_fail_msg(target)))
-		qdel(P)
-		return FALSE
-	var/datum/pending_mail/PM = new(P, sender, target, user.ckey, rand(GHOST_LETTER_DELAY_MIN, GHOST_LETTER_DELAY_MAX))
-	SSroguemachine.pending_letters += PM
-	ghost_sends[user.ckey] = world.time
-	PM.link = log_mail_send(user, sender, target, TRUE, P.info)
-	playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-	to_chat(user, span_notice("The letter slips away into the pipes. It will reach them when it reaches them."))
-	return TRUE
 
 /obj/structure/roguemachine/mail/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return TRUE
 	var/mob/user = usr
-	if(isobserver(user))
-		switch(action)
-			if("send_letter")
-				ghost_post(user, params)
-			if("read_letters")
-				read_mail(user)
-		return TRUE
 	switch(action)
 		if("buy_paper")
 			if(coin_loaded >= 1)
@@ -449,19 +488,23 @@
 			if(length(content) > 2000)
 				to_chat(user, span_warning("Letter too long."))
 				return TRUE
-			var/obj/item/paper/P = build_sanitized_letter(user, params["sender"], params["recipient"], content)
+			var/signed_as = mail_signature(user, params["signature"])
+			if(!signed_as)
+				to_chat(user, span_warning("I have no such name to sign with."))
+				return TRUE
+			var/obj/item/paper/P = build_sanitized_letter(user, params["recipient"], content, signed_as)
 			var/send2place = P.mailedto
-			var/sentfrom = P.mailer
 			if(!mail_exists(send2place))
-				to_chat(user, span_warning(mail_fail_msg(send2place)))
+				to_chat(user, span_warning(mail_fail_msg("[params["recipient"]]")))
 				qdel(P)
 				return TRUE
-			var/body = P.info
-			if(!deliver_mail(P, send2place, sentfrom))
+			sign_mail(P, P.mailer)
+			var/list/record = mail_item_record(P)
+			if(!deliver_mail(P, send2place, P.mailer, key_name(user)))
 				to_chat(user, span_warning("The master of mails has perished?"))
 				qdel(P)
 				return TRUE
-			log_mail_send(user, sentfrom, send2place, FALSE, body)
+			log_mail_send(user, send2place, record, machine = src, signed_as = signed_as)
 			visible_message(span_warning("[user] sends something."))
 			playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
 			if(is_free)
@@ -501,63 +544,6 @@
 		var/obj/item/parcel/towner_caravan/box = P
 		box.post_to_owner(src, user)
 		return
-	if(istype(P, /obj/item/merctoken))
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(H.mind.assigned_role != "Mercenary")
-				to_chat(H, "<span class='warning'>This is of no use to me - I may give this to a mercenary so they may send it themselves.</span>")
-				return
-			if(H.mind.assigned_role == "Mercenary")
-				if(H.tokenclaimed == TRUE)
-					to_chat(H, "<span class='warning'>I have already received my commendation. There's always next week to look forward to!</span>")
-					return
-			var/obj/item/merctoken/C = P
-			if(C.signed == 1)
-				qdel(C)
-				visible_message("<span class='warning'>[H] sends something.</span>")
-				playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-				sleep(20)
-				playsound(loc, 'sound/misc/triumph.ogg', 100, FALSE, -1)
-				playsound(src.loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
-				H.visible_message("<span class='warning'>A trinket comes tumbling down from the machine. Proof of your distinction.</span>")
-				H.adjust_triumphs(3)
-				H.tokenclaimed = TRUE
-				switch(H.merctype)
-					if(0)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal(src.loc)
-					if(1)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/atgervi(src.loc)
-					if(2)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/blackoak(src.loc)
-					if(3)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/condottiero(src.loc)
-					if(4)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/desertrider(src.loc)
-					if(5)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/forlorn(src.loc)
-					if(6)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/freifechter(src.loc)
-					if(7)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/grenzelhoft(src.loc)
-					if(8)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/grudgebearer(src.loc)
-					if(9)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal(src.loc) // NOT CURRENTLY IMPLEMENTED
-					if(10)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/routier(src.loc)
-					if(11)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/steppesman(src.loc)
-					if(12)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/underdweller(src.loc)
-					if(13)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/vaquero(src.loc)
-					if(14)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal(src.loc) // NOT CURRENTLY IMPLEMENTED
-					if(15)
-						new /obj/item/clothing/neck/roguetown/luckcharm/mercmedal/anthrax(src.loc)
-			if(C.signed == 0)
-				to_chat(H, "<span class='warning'>I cannot send an unsigned token.</span>")
-				return
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
 		if(istype(P, /obj/item/roguekey))
 			var/obj/item/roguekey/K = P
@@ -879,25 +865,23 @@
 			to_chat(user, span_warning("The machine doesn't respond."))
 			return
 		if(alert(user, "Send Mail?",,"YES","NO") == "YES")
-			var/send2place = input(user, "Where to? (Person or #number)", "ROGUETOWN", null)
-			if(!(findtext(send2place,"#")==1))
-				send2place = reject_bad_name(send2place, max_length=MAX_HERMES_NAME_LEN) // reject_bad_name doesn't let you use #s in names, so we only apply this if it's NOT a hermes number
-			var/sentfrom = sanitize(input(user, "Who is this from? (Leave blank to send anonymously)", "ROGUETOWN", null))
-			if(!sentfrom)
-				sentfrom = "Anonymous"
+			var/send2place = sanitize_mail_destination(input(user, "Where to? (Person or #number)", "ROGUETOWN", null))
 			if(!send2place)
 				return
 			if(!mail_exists(send2place))
 				to_chat(user, span_warning(mail_fail_msg(send2place)))
 				return
-			var/obj/item/paper/letter = istype(P, /obj/item/paper) ? P : null
-			var/body = letter?.info
-			if(!deliver_mail(P, send2place, sentfrom))
+			var/sentfrom = mail_signature_prompt(user)
+			if(!sentfrom)
+				return
+			sign_mail(P, sentfrom)
+			var/list/record = mail_item_record(P)
+			if(!deliver_mail(P, send2place, sentfrom, key_name(user)))
 				to_chat(user, span_warning("The master of mails has perished?"))
 				return
 			if(!findtext(send2place, "#"))
 				playsound(src.loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
-			log_mail_send(user, sentfrom, send2place, FALSE, body)
+			log_mail_send(user, send2place, record, machine = src, signed_as = sentfrom)
 			visible_message(span_warning("[user] sends something."))
 			playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
 			return
@@ -932,6 +916,7 @@
 		return
 	..()
 
+#undef MAIL_SIGNATURE_TAIL
 #undef INDEXER_MISTAKE_MAX
 #undef INDEXER_MISTAKE_MIN
 
@@ -985,11 +970,12 @@
 	anchored = TRUE
 	w_class = WEIGHT_CLASS_GIGANTIC
 	var/new_mail
+	var/list/arrivals = list()
 
 /obj/item/roguemachine/mastermail/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("All mail sent through the HERMES is stored here until collected. Opening its storage will allow one to intercept letters.")
-	. += span_info("Any letters removed and read can be re-sealed by clicking this machine with them, which will put them back into storage.")
+	. += span_info("All mail sent through the HERMES is stored here until collected. Opening it will allow one to intercept letters.")
+	. += span_info("Any letters removed and read can be re-sealed by clicking this machine with them, which will put them back.")
 	. += span_info("If this is done before the recipient tries to withdraw the mail, they will never know.")
 
 /obj/item/roguemachine/mastermail/update_icon()
@@ -1000,18 +986,96 @@
 		icon_state = "mailspecial"
 	set_light(1, 1, 1, l_color = "#ff0d0d")
 
-/obj/item/roguemachine/mastermail/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/storage/concrete/roguetown/mailmaster)
-
 /obj/item/roguemachine/mastermail/attack_hand(mob/user)
-	var/datum/component/storage/CP = GetComponent(/datum/component/storage)
-	if(CP)
-		if(new_mail)
-			new_mail = FALSE
-			update_icon()
-		CP.rmb_show(user)
+	if(new_mail)
+		new_mail = FALSE
+		update_icon()
+	ui_interact(user)
+	return TRUE
+
+/obj/item/roguemachine/mastermail/proc/receive_mail(obj/item/I, notify = TRUE)
+	I.forceMove(src)
+	if(notify)
+		record_arrival(I)
+		new_mail = TRUE
+		update_icon()
+	SStgui.update_uis(src)
+
+/obj/item/roguemachine/mastermail/proc/record_arrival(obj/item/I)
+	if(!I.mailedto)
+		return
+	var/list/recorded = arrivals[I.mailedto]
+	if(!recorded)
+		recorded = list()
+		arrivals[I.mailedto] = recorded
+	recorded[WEAKREF(I)] = mail_label(I)
+
+/obj/item/roguemachine/mastermail/proc/collect_missing(name)
+	. = list()
+	var/list/recorded = arrivals[name]
+	if(!recorded)
+		return
+	arrivals -= name
+	for(var/datum/weakref/ref as anything in recorded)
+		var/obj/item/I = ref.resolve()
+		if(!I || I.loc != src)
+			. += recorded[ref]
+
+/obj/item/roguemachine/mastermail/proc/mail_for(name)
+	. = list()
+	for(var/obj/item/I in contents)
+		if(I.mailedto == name)
+			. += I
+
+/proc/mail_label(obj/item/I)
+	var/label = istype(I, /obj/item/paper) ? "a letter" : "\a [I.name]"
+	if(I.mailer && I.mailer != MAILER_ANONYMOUS)
+		label += " from [I.mailer]"
+	return label
+
+/obj/item/roguemachine/mastermail/attack_ghost(mob/dead/observer/user)
+	if(..())
 		return TRUE
+	ui_interact(user)
+	return TRUE
+
+/obj/item/roguemachine/mastermail/ui_state(mob/user)
+	if(isobserver(user))
+		return GLOB.observer_state
+	return GLOB.human_adjacent_state
+
+/obj/item/roguemachine/mastermail/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "MasterOfMails", name)
+		ui.open()
+
+/obj/item/roguemachine/mastermail/ui_data(mob/user)
+	var/list/held = list()
+	for(var/obj/item/I in contents)
+		held += list(list(
+			"ref" = REF(I),
+			"name" = I.name,
+			"recipient" = I.mailedto,
+			"sender" = I.mailer,
+		))
+	return list(
+		"mail" = held,
+		"can_take" = isliving(user),
+	)
+
+/obj/item/roguemachine/mastermail/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(. || action != "take")
+		return
+	var/obj/item/I = locate(params["ref"]) in contents
+	var/mob/living/user = usr
+	if(!I || !istype(user))
+		return
+	user.log_message("took [I.name] addressed to [I.mailedto || "no one"] from [I.mailer || "no sender"] out of [src]", LOG_GAME)
+	I.forceMove(get_turf(user))
+	user.put_in_hands(I)
+	return TRUE
 
 /obj/item/roguemachine/mastermail/Initialize(mapload)
 	. = ..()
@@ -1028,30 +1092,21 @@
 			PA.cached_mailedto = null
 			PA.update_icon()
 			to_chat(user, span_warning("I carefully re-seal the letter and place it back in the machine, no one will know."))
-		if(PA.mailer && PA.mailedto)
-			for(var/mob/living/carbon/human/H in GLOB.human_list)
-				if(H.real_name == PA.mailedto && !H.has_status_effect(/datum/status_effect/ugotmail)) // quietly readd the status if they tried to check their mail while the letter was being spied on
-					H.apply_status_effect(/datum/status_effect/ugotmail)
-		P.forceMove(loc)
-		var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-		STR.handle_item_insertion(P, prevent_warning=TRUE)
-	..()
+	if(!P.mailer || !P.mailedto)
+		return ..()
+	for(var/mob/living/carbon/human/H in GLOB.human_list)
+		if(H.real_name == P.mailedto && !H.has_status_effect(/datum/status_effect/ugotmail)) // quietly readd the status if they tried to check their mail while the letter was being spied on
+			H.apply_status_effect(/datum/status_effect/ugotmail)
+	if(user.transferItemToLoc(P, src))
+		receive_mail(P, FALSE)
 
 /obj/item/roguemachine/mastermail/Destroy()
 	set_light(0)
 	SSroguemachine.hermailers -= src
-	var/datum/component/storage/STR = GetComponent(/datum/component/storage)
-	if(STR)
-		var/list/things = STR.contents()
-		for(var/obj/item/I in things)
-			STR.remove_from_storage(I, get_turf(src))
+	var/turf/T = get_turf(src)
+	for(var/obj/item/I in contents)
+		I.forceMove(T)
 	return ..()
-
-/obj/structure/roguemachine/mail/proc/any_additional_mail(obj/item/roguemachine/mastermail/M, name)
-	for(var/obj/item/I in M.contents)
-		if(I.mailedto == name)
-			return TRUE
-	return FALSE
 
 
 /*
@@ -1061,65 +1116,12 @@
 /obj/structure/roguemachine/mail/proc/inqlock()
 	inqonly = !inqonly
 
-/obj/structure/roguemachine/mail/proc/decreaseremaining(datum/inqports/PA)
-	PA.remaining -= 1
-	PA.name = "[initial(PA.name)] ([PA.remaining]/[PA.maximum]) - ᛉ [PA.marquescost] ᛉ"
-	if(!PA.remaining)
-		PA.name = "[initial(PA.name)] (OUT OF STOCK) - ᛉ [PA.marquescost] ᛉ"
-	return
-
 /obj/structure/roguemachine/mail/proc/display_marquette(mob/user)
-	var/contents
-	contents = "<center>✤ ── L'INQUISITION MARQUETTE D'OTAVA ── ✤<BR>"
-	contents += "POUR L'ÉRADICATION DE L'HÉRÉSIE, TANT QUE PSYDON ENDURE.<BR>"
-	if(HAS_TRAIT(user, TRAIT_PURITAN))
-		contents += "✤ ── <a href='?src=[REF(src)];locktoggle=1]'> PURITAN'S LOCK: [inqonly ? "OUI":"NON"]</a> ── ✤<BR>"
-	else
-		contents += "✤ ── PURITAN'S LOCK: [inqonly ? "OUI":"NON"] ── ✤<BR>"
-	contents += "ᛉ <a href='?src=[REF(src)];eject=1'>MARQUES LOADED: [inqcoins]</a>ᛉ<BR>"
-
-	if(cat_current == "1")
-		contents += "<BR> <table style='width: 100%' line-height: 40px;'>"
-/*		if(HAS_TRAIT(user, TRAIT_PURITAN))
-			for(var/i = 1, i <= inq_category.len, i++)
-				contents += "<tr>"
-				contents += "<td style='width: 100%; text-align: center;'>\
-					<a href='?src=[REF(src)];changecat=[inq_category[i]]'>[inq_category[i]]</a>\
-					</td>"
-				contents += "</tr>"*/
-		for(var/i = 1, i <= category.len, i++)
-			contents += "<tr>"
-			contents += "<td style='width: 100%; text-align: center;'>\
-				<a href='?src=[REF(src)];changecat=[category[i]]'>[category[i]]</a>\
-				</td>"
-			contents += "</tr>"
-		contents += "</table>"
-	else
-		contents += "<center>[cat_current]<BR></center>"
-		contents += "<center><a href='?src=[REF(src)];changecat=1'>\[RETURN\]</a><BR><BR></center>"
-		contents += "<center>"
-		var/list/items = list()
-		for(var/pack in GLOB.inqsupplies)
-			var/datum/inqports/PA = pack
-			if(all_category[PA.category] == cat_current && PA.name)
-				items += GLOB.inqsupplies[pack]
-				if(PA.name == "Seizing Garrote" && !HAS_TRAIT(user, TRAIT_BLACKBAGGER))
-					items -= GLOB.inqsupplies[pack]
-		for(var/pack in sortNames(items, order=0))
-			var/datum/inqports/PA = pack
-			var/name = uppertext(PA.name)
-			if(inqonly && !HAS_TRAIT(user, TRAIT_PURITAN) || (PA.maximum && !PA.remaining) || inqcoins < PA.marquescost)
-				contents += "[name]<BR>"
-			else
-				contents += "<a href='?src=[REF(src)];buy=[PA.type]'>[name]</a><BR>"
-		contents += "</center>"
-	var/datum/browser/popup = new(user, "VENDORTHING", "", 500, 600)
-	popup.set_content(contents)
-	if(inqcoins == 0)
-		popup.close()
+	if(!inqcoins)
 		return
-	else
-		popup.open()
+	if(!marquette)
+		marquette = new(src)
+	marquette.ui_interact(user)
 
 /obj/structure/roguemachine/mail/Topic(href, href_list)
 	..()
@@ -1127,47 +1129,126 @@
 		return
 	if(href_list["directory"])
 		view_directory(usr)
-		return
-	if(href_list["eject"])
-		if(inqcoins <= 0)
-			return
-		coin_loaded = FALSE
-		update_icon()
-		budget2change(inqcoins, usr, "MARQUE")
-		inqcoins = 0
 
-	if(href_list["changecat"])
-		cat_current = href_list["changecat"]
+/// The MARQUETTE gets its own tgui datum since the HERMES itself already hosts the letter UI.
+/datum/marquette_panel
+	var/obj/structure/roguemachine/mail/host
 
-	if(href_list["locktoggle"])
-		playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
-		for(var/obj/structure/roguemachine/mail/everyhermes in SSroguemachine.hermailers)
-			everyhermes.inqlock()
+/datum/marquette_panel/New(obj/structure/roguemachine/mail/host)
+	src.host = host
 
-	if(href_list["buy"])
-		var/path = text2path(href_list["buy"])
+/datum/marquette_panel/Destroy()
+	SStgui.close_uis(src)
+	host = null
+	return ..()
+
+/datum/marquette_panel/ui_host(mob/user)
+	return host
+
+/datum/marquette_panel/ui_state(mob/user)
+	return GLOB.human_adjacent_state
+
+/datum/marquette_panel/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Marquette", "MARQUETTE")
+		ui.open()
+
+/datum/marquette_panel/ui_static_data(mob/user)
+	var/list/categories = list()
+	var/list/contents = list()
+	for(var/path in GLOB.inqsupplies)
 		var/datum/inqports/PA = GLOB.inqsupplies[path]
+		if(!PA.name)
+			continue
+		categories |= PA.category
+		var/list/lines = list()
+		if(PA.content_desc)
+			lines += PA.content_desc
+		else if(PA.contains)
+			for(var/atom/item_path as anything in PA.contains)
+				lines += "[PA.contains[item_path]]x [capitalize(initial(item_path.name))]"
+		else
+			var/atom/item_path = PA.item_type
+			lines += capitalize(initial(item_path.name))
+		contents["[path]"] = lines
+	return list("categories" = categories, "contents" = contents)
 
-		inqcoins -= PA.marquescost
-		if(PA.maximum)
-			decreaseremaining(PA)
-		visible_message(span_warning("[usr] sends something."))
-		if(!inqcoins)
-			coin_loaded = FALSE
-			update_icon()
-		playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-		var/area/A = GLOB.areas_by_type[/area/rogue/indoors/inq/import]
-		if(!A)
-			return
-		var/list/turfs = list()
-		for(var/turf/T in A)
-			turfs += T
-		var/turf/T = pick(turfs)
-		var/pathi = pick(PA.item_type)
-		playsound(T, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
-		new pathi(get_turf(T))
+/// Items keep their declaration order from inqshop.dm.
+/datum/marquette_panel/ui_data(mob/user)
+	var/list/items_data = list()
+	for(var/path in GLOB.inqsupplies)
+		var/datum/inqports/PA = GLOB.inqsupplies[path]
+		if(!PA.name)
+			continue
+		if(istype(PA, /datum/inqports/equipment/garrote) && !HAS_TRAIT(user, TRAIT_BLACKBAGGER))
+			continue
+		items_data += list(list(
+			"ref" = "[PA.type]",
+			"name" = PA.name,
+			"category" = PA.category,
+			"cost" = PA.marquescost,
+			"remaining" = PA.remaining,
+			"maximum" = PA.maximum,
+		))
+	return list(
+		"marques" = host.inqcoins,
+		"locked" = host.inqonly,
+		"is_puritan" = HAS_TRAIT(user, TRAIT_PURITAN),
+		"items" = items_data,
+	)
 
-	return display_marquette(usr)
+/datum/marquette_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return TRUE
+	var/mob/user = usr
+	if(!HAS_TRAIT(user, TRAIT_INQUISITION))
+		return TRUE
+	switch(action)
+		if("eject")
+			if(host.inqcoins <= 0)
+				return TRUE
+			host.coin_loaded = FALSE
+			host.update_icon()
+			budget2change(host.inqcoins, user, "MARQUE")
+			host.inqcoins = 0
+			ui.close()
+			return TRUE
+		if("toggle_lock")
+			if(!HAS_TRAIT(user, TRAIT_PURITAN))
+				return TRUE
+			playsound(host.loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
+			for(var/obj/structure/roguemachine/mail/everyhermes in SSroguemachine.hermailers)
+				everyhermes.inqlock()
+			return TRUE
+		if("buy")
+			var/datum/inqports/PA = GLOB.inqsupplies[text2path(params["ref"])]
+			if(!PA || host.inqcoins < PA.marquescost || (PA.maximum && !PA.remaining))
+				return TRUE
+			if(host.inqonly && !HAS_TRAIT(user, TRAIT_PURITAN))
+				return TRUE
+			var/area/A = GLOB.areas_by_type[/area/rogue/indoors/inq/import]
+			if(!A)
+				return TRUE
+			var/list/turfs = list()
+			for(var/turf/T in A)
+				turfs += T
+			host.inqcoins -= PA.marquescost
+			if(PA.maximum)
+				PA.remaining--
+			host.visible_message(span_warning("[user] sends something."))
+			playsound(host.loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+			var/turf/T = pick(turfs)
+			playsound(T, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+			var/atom/delivery = new PA.item_type(T)
+			for(var/item_path in PA.contains)
+				for(var/i in 1 to PA.contains[item_path])
+					new item_path(delivery)
+			if(!host.inqcoins)
+				host.coin_loaded = FALSE
+				host.update_icon()
+				ui.close()
+			return TRUE
 
 /*
 	INQUISITION INTERACTIONS - END

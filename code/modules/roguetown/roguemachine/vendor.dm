@@ -177,8 +177,7 @@
 		if(!usr.canUseTopic(src, BE_CLOSE) || !locked)
 			return
 		if(ishuman(usr) && budget > 0)
-			budget2change(budget, usr)
-			budget = 0
+			budget = refund_pouch(budget, usr)
 
 	// WITHDRAW GAIN (owner withdraws stored profit when unlocked)
 	if(href_list["withdrawgain"])
@@ -390,7 +389,7 @@
 	will_hawk = FALSE
 
 /obj/structure/roguemachine/vendor/bathhouse
-	keycontrol = "nightman"
+	keycontrol = "nightmaiden"
 
 /obj/structure/roguemachine/vendor/inn/Initialize(mapload)
 	. = ..()

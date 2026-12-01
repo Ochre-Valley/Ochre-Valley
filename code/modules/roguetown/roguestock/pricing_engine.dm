@@ -127,8 +127,6 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 		var/derived = GLOB.derived_sellprices[typepath]
 		if(derived && derived > 0)
 			TG.base_price = derived
-			TG.low_price = round(derived * 0.6)
-			TG.high_price = derived * 2
 	if(dump_audits)
 		fdel("pricing_engine_audit.csv")
 		text2file(jointext(audit_lines, "\n"), "pricing_engine_audit.csv")
@@ -632,6 +630,9 @@ GLOBAL_LIST_EMPTY(bulk_trade_item_types)
 		"code/controllers/subsystem/rogue/cooking/cooking_recipes.dm",
 	)
 	for(var/path in source_files)
+		if(!fexists(path))
+			parts += "src:[path]=ABSENT"
+			continue
 		var/hash = rustg_hash_file(RUSTG_HASH_MD5, path)
 		if(!hash)
 			log_world("Pricing engine WARNING: source file [path] could not be hashed. Cache may be stale.")
