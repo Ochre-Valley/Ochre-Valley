@@ -1,0 +1,18 @@
+2026-12-01:
+  NickBelmont:
+  - rscadd: 'New major aspect: Umbramancy'
+  - server: Ochrebot now fetches the date and any holidays for the week on roundstart
+  - rscadd: Conjure Servant spell, with associated scroll and loadout scroll
+  - bugfix: Keep tailwind from being used while grabbed
+  SatinIsle:
+  - admin: Adds an admin resize button to the player effects panel (under admin).
+      This button allows admins to resize people beyond the normal 0.25 to 2.0 limits
+      whilst also applying the proper size cats.
+  SomeDeviant:
+  - rscadd: Added new AP Sync 11.24.26
+  TankTheBirb:
+  - bugfix: witches had a typo in their arcana skill
+  Voidastra:
+  - rscadd: hypnotic command spell
+  - rscadd: hypnotic command loadout item
+  - rscadd: ' hypnotic command verb to disable all interactions with it'
