@@ -249,7 +249,7 @@
 #include "code\__DEFINES\mobs\simplemob_movement_speed.dm"
 #include "code\datums\sexcon2\ov_sex_helpers.dm"
 
-//Caustic Modular Defines
+//Ochre Modular Defines
 #include "modular_causticcove\code\__DEFINES\appearance_changer.dm"
 #include "modular_causticcove\code\__DEFINES\belly_messages.dm"
 #include "modular_causticcove\code\__DEFINES\belly_modes.dm"
@@ -262,7 +262,8 @@
 #include "modular_causticcove\code\__DEFINES\vore_defines.dm"
 #include "modular_causticcove\code\__DEFINES\vore_liquid_defines.dm"
 #include "modular_causticcove\code\__DEFINES\vore_prefs.dm"
-//Caustic Modular Defines End
+#include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
+//Ochre Modular Defines End
 
 #include "code\__HELPERS\_auxtools_api.dm"
 #include "code\__HELPERS\_lists.dm"
@@ -337,9 +338,10 @@
 #include "code\__HELPERS\sorts\MergeSort.dm"
 #include "code\__HELPERS\sorts\TimSort.dm"
 
-//Caustic Modular Helpers
+//Ochre Modular Helpers
 #include "modular_causticcove\code\_helpers\vore.dm"
-//Caustic Modular Helpers End
+#include "modular_ochrevalley\code\__HELPERS\calendar.dm"
+//Ochre Modular Helpers End
 
 #include "code\_globalvars\bitfields.dm"
 #include "code\_globalvars\colorvars.dm"
@@ -3983,11 +3985,9 @@
 
 #include "modular_ochrevalley\code\datums\components\breakin_protection.dm"
 #include "modular_ochrevalley\code\datums\elements\breakin_rules_enforcement.dm"
-#include "modular_ochrevalley\code\__HELPERS\calendar.dm"
 #include "modular_ochrevalley\code\modules\admin\admin_items\admin_items.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\edit_operations\area_door_breakin_protections.dm"
 #include "modular_deserttown\desertwalls.dm"
-#include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\map_edit_deployments.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\map_edit_operation.dm"
 #include "modular_ochrevalley\code\modules\map_edit_deployments\edit_operations\deploy_keymasters.dm"
@@ -4215,8 +4215,6 @@
 #include "modular_ochrevalley\code\inventory_return.dm"
 #include "modular_ochrevalley\code\ooc_escape.dm"
 #include "modular_ochrevalley\code\vore_verb.dm"
-
-
 #include "modular_ochrevalley\code\modules\client\character_setup\character_overrides.dm"
 #include "modular_ochrevalley\code\modules\client\character_setup\act\character_creator\identity.dm"
 #include "modular_ochrevalley\code\modules\client\character_setup\data\character_creator\identity.dm"
