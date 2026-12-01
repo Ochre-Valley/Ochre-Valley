@@ -1440,7 +1440,7 @@
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
 	path = /obj/item/clothing/cloak/forgefiend
-	ckeywhitelist = list("Tamaya")
+	ckeywhitelist = list("tamaya")
 
 /datum/loadout_item/donator/universal/forgefiendhood
 	name = "Donator Item - Forgefiend Hood"
