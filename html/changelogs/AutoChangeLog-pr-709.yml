@@ -1,0 +1,4 @@
+author: "SatinIsle"
+delete-after: True
+changes:
+  - admin: "Adds an admin resize button to the player effects panel (under admin). This button allows admins to resize people beyond the normal 0.25 to 2.0 limits whilst also applying the proper size cats."
