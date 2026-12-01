@@ -94,6 +94,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/gladiator
 	armor = /obj/item/clothing/suit/roguetown/shirt/robe/mage
 	head = /obj/item/clothing/head/roguetown/roguehood/mage
+	id = /obj/item/scomstone/bad //OV edit - give the college a serfstone so they can hear whats going on
 	backpack_contents = list(
 		/obj/item/rogueweapon/spellbook = 1,
 		/obj/item/chalk = 1,

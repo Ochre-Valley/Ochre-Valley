@@ -122,7 +122,8 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot,
 		/obj/item/rogueweapon/spellbook/grand,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/arcyne,
-		/obj/item/chalk
+		/obj/item/chalk,
+		/obj/item/scomstone/bad //OV edit - give the college a serfstone so they can hear whats going on
 	)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_RICH, H)
