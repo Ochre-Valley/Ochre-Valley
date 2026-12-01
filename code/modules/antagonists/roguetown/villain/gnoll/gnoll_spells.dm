@@ -314,7 +314,7 @@
 	name = "Stalk"
 	desc = "Fade from view. Lasts until you attack. Taking damage makes it impossible to go invisible for a minute."
 	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell
-	recharge_time = 2 MINUTES
+	recharge_time = 3 MINUTES // OV Edit - longer recharge time (was 2 minutes)
 	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	overlay_state = "stalk"
@@ -340,7 +340,7 @@
 		return FALSE
 
 	// Practically indefinite
-	var/base_dur = 1 MINUTES // OV EDIT - NOT indefinite
+	var/base_dur = 2 MINUTES // OV EDIT - NOT indefinite
 
 	target.visible_message(span_warning("[target] vanishes into the scent of the hunt!"), span_notice("You vanish, the hunt guides your shadows."))
 
