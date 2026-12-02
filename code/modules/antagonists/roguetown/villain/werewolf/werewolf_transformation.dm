@@ -118,7 +118,13 @@
 	W.regenerate_icons()
 	W.stored_mob = src
 	W.werewolf_headshot_link = src.werewolf_headshot_link // OV Added Line
-	W.ooc_notes_cached = src.ooc_notes_cached
+	if(src.werewolf_setdesc && src.werewolf_setdesc_cached)
+		W.ooc_notes = src.werewolf_setdesc //examine code is currently a bit silly and checks THIS for the "Examine closer" link
+		W.ooc_notes_cached = src.werewolf_setdesc_cached
+	else
+		W.ooc_notes = "A cursed beast courtesy of the mad god... "
+		W.ooc_notes_cached = W.ooc_notes
+
 	W.erpprefs_cached = src.erpprefs_cached //OV end
 	// Set the werewolf's name from the antagonist datum
 	var/datum/antagonist/werewolf/Were = mind.has_antag_datum(/datum/antagonist/werewolf/)
