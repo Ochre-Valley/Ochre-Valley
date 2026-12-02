@@ -101,8 +101,10 @@
 	if(joined_area)
 		joined_area.on_joining_game(new_character)
 	new_character.update_fov_angles()
-
 	new_character.after_creation()
+	var/datum/mind/brain = new_character.mind
+	brain.set_assigned_role(SSjob.GetJobType(/datum/job/unassigned))
+	brain.sleep_adv = new /datum/sleep_adv(src)
 
 	GLOB.chosen_names += new_character.real_name
 	new_character.islatejoin = TRUE
