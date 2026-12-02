@@ -82,7 +82,7 @@
 		to_chat(user, span_warning("The air is stale. No hunted souls are in the region."))
 		return
 
-	var/selection = input(user, "Whose scent shall we follow?", "The Great Hunt") as null|anything in sort_list(possible_targets)
+	var/selection = tgui_input_list(user, "Whose scent shall we follow?", "The Great Hunt", null|sort_list(possible_targets))
 	if(!selection)
 		return
 
@@ -340,7 +340,7 @@
 		return FALSE
 
 	// Practically indefinite
-	var/base_dur = 999 MINUTES
+	var/base_dur = 1 MINUTES // OV EDIT - NOT indefinite
 
 	target.visible_message(span_warning("[target] vanishes into the scent of the hunt!"), span_notice("You vanish, the hunt guides your shadows."))
 

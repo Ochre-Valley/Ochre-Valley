@@ -75,11 +75,13 @@ type Data = {
   notes: string;
   can_edit: boolean;
   rows: Record<string, Row[]>;
+  headings: Record<string, string>;
   columns: ColumnInfo[];
   cup: { icon: string; icon_state: string; fill_state: string };
   max_price: number;
   title_len: number;
   line_len: number;
+  heading_len: number;
   notes_len: number;
   pen_name_len: number;
   import_len: number;
@@ -109,6 +111,9 @@ const faintHintStyle: CSSProperties = {
 const emptyNoteStyle: CSSProperties = { color: INK_FAINT, fontStyle: 'italic' };
 
 const rowsFor = (data: Data, key: string) => data.rows[key] || [];
+
+const headingFor = (data: Data, info: ColumnInfo) =>
+  data.headings?.[info.key] || info.label;
 
 const iconUrl = (icon: string, state: string) => {
   const ref = Byond.iconRefMap?.[icon];
@@ -332,6 +337,7 @@ const Picker = () => {
     return null;
   }
 
+  const heading = headingFor(data, info);
   const full = rowsFor(data, info.key).length >= info.cap;
   const typed = query.trim();
   const needle = typed.toLowerCase();
@@ -358,17 +364,19 @@ const Picker = () => {
             style={tabStyle(c.key === info.key)}
             onClick={() => setTab(c.key)}
           >
-            {c.label} {rowsFor(data, c.key).length}/{c.cap}
+            {headingFor(data, c)} {rowsFor(data, c.key).length}/{c.cap}
           </div>
         ))}
       </div>
 
-      <SubLabel>Add a pre-existing item, or write your own custom item</SubLabel>
+      <SubLabel>
+        Add a pre-existing item, or write your own custom item
+      </SubLabel>
       <input
         type="text"
         value={query}
         maxLength={data.line_len}
-        placeholder={`Search ${info.label.toLowerCase()}...`}
+        placeholder={`Search ${heading.toLowerCase()}...`}
         style={{ ...inkInputStyle, width: '100%', boxSizing: 'border-box' }}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={(e) => {
@@ -391,7 +399,7 @@ const Picker = () => {
       </div>
 
       {full ? (
-        <div style={emptyNoteStyle}>The {info.label} list is full.</div>
+        <div style={emptyNoteStyle}>The {heading} list is full.</div>
       ) : (
         <div
           style={{
@@ -468,14 +476,33 @@ const WriterRow = (props: { row: Row; column: string }) => {
 };
 
 const WriterList = (props: { info: ColumnInfo }) => {
-  const { data } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { key, label, cap } = props.info;
   const rows = rowsFor(data, key);
   return (
     <div>
-      <div style={sectionHeaderStyle}>
-        {label}
-        <span style={{ ...faintHintStyle, float: 'right', fontWeight: 'normal' }}>
+      <div
+        style={{
+          ...sectionHeaderStyle,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+        }}
+      >
+        <CommitInput
+          value={data.headings?.[key] || ''}
+          maxLength={data.heading_len}
+          placeholder={label}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            fontSize: 'inherit',
+            fontWeight: 'inherit',
+            color: 'inherit',
+          }}
+          onCommit={(text) => act('set_heading', { column: key, text })}
+        />
+        <span style={{ ...faintHintStyle, fontWeight: 'normal' }}>
           {rows.length} / {cap}
         </span>
       </div>
@@ -562,7 +589,8 @@ const CopyPanel = (props: { canImport: boolean }) => {
       {mode === 'in' && canImport && (
         <>
           <SubLabel>
-            Paste a copied menu. It will replace everything currently on the menu.
+            Paste a copied menu. It will replace everything currently on the
+            menu.
           </SubLabel>
           <textarea
             rows={8}
@@ -593,7 +621,9 @@ const CopyPanel = (props: { canImport: boolean }) => {
               setConfirming(false);
             }}
           >
-            {confirming ? 'Click again to replace this menu' : 'Replace this menu'}
+            {confirming
+              ? 'Click again to replace this menu'
+              : 'Replace this menu'}
           </button>
         </>
       )}
@@ -666,9 +696,7 @@ const SignaturePanel = () => {
             maxLength={data.pen_name_len}
             placeholder="Name to sign with"
             style={{ width: '180px' }}
-            onCommit={(text) =>
-              act('set_signature', { mode: 'pen', text })
-            }
+            onCommit={(text) => act('set_signature', { mode: 'pen', text })}
           />
         )}
       </div>
@@ -765,14 +793,14 @@ const ReaderRow = (props: { row: Row }) => {
 
 const ReaderColumn = (props: { info: ColumnInfo }) => {
   const { data } = useBackend<Data>();
-  const { key, label } = props.info;
+  const { key } = props.info;
   const rows = rowsFor(data, key);
   if (rows.length === 0) {
     return null;
   }
   return (
     <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-      <div style={sectionHeaderStyle}>{label}</div>
+      <div style={sectionHeaderStyle}>{headingFor(data, props.info)}</div>
       {rows.map((row) => (
         <ReaderRow key={row.uid} row={row} />
       ))}
@@ -788,14 +816,20 @@ const ReaderView = () => {
     data.columns.every((info) => !rowsFor(data, info.key).length);
   if (blank) {
     return (
-      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>Nothing here.</div>
+      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>
+        Nothing here.
+      </div>
     );
   }
   return (
     <>
       {!!data.foreign_hand && (
         <div
-          style={{ ...emptyNoteStyle, textAlign: 'center', marginBottom: '6px' }}
+          style={{
+            ...emptyNoteStyle,
+            textAlign: 'center',
+            marginBottom: '6px',
+          }}
         >
           This is written by someone else.
         </div>
