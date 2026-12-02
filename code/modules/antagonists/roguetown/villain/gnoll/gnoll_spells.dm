@@ -312,7 +312,7 @@
 
 /obj/effect/proc_holder/spell/invoked/invisibility/gnoll
 	name = "Stalk"
-	desc = "Fade from view. Lasts until you attack. Taking damage makes it impossible to go invisible for a minute."
+	desc = "Fade from view. Taking damage makes it impossible to go invisible for a minute. Cannot be used on the ground floor of the town." // OV Edit - clarified that the spell can't be used on the ground floor of town
 	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell
 	recharge_time = 3 MINUTES // OV Edit - longer recharge time (was 2 minutes)
 	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
@@ -346,6 +346,12 @@
 
 	animate(target, alpha = 0, time = 1 SECONDS, easing = EASE_IN)
 	target.mob_timers[MT_INVISIBILITY] = world.time + base_dur
+
+	// OV ADD BEGIN - inform our restriction component that we turned invisible (no more elegant way for us to tell otherwise)
+	var/datum/component/gnoll_invisibility_restrictions/IR = target.GetComponent(/datum/component/gnoll_invisibility_restrictions)
+	if(IR)
+		IR.on_turned_invisible(base_dur)
+	// OV ADD END
 
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, update_sneak_invis), TRUE), base_dur)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/atom/movable, visible_message), span_warning("[target] lunges out of the shadows!"), span_notice("Your invisibility fades.")), base_dur)
