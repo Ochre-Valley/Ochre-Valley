@@ -55,15 +55,15 @@
 	playsound(target, 'sound/misc/mat/fingering.ogg', 20, TRUE, (do_subtle ? -6 : -2), ignore_walls = FALSE, quiet = TRUE)
 
 /datum/sex_action/sex/other/thighsmother/proc/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
-    target.muffled = TRUE ///If this doesn't work replace it with the mute trait.
-    ADD_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
+	target.muffled = TRUE ///If this doesn't work replace it with the mute trait.
+	ADD_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
 	target.visible_message(span_warning("My voice is quickly muffled as [user]'s thighs envelop my head"))
-    .=..() //IMPORTANT!
+	.=..() //IMPORTANT!
 
 /datum/sex_action/sex/other/thighsmother/proc/on_finish(mob/living/carbon/human/user, mob/living/carbon/human/target)
-    target.muffled = FALSE ///If this doesn't work replace it with the mute trait.
-    REMOVE_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
-    .=..() //IMPORTANT!
+	target.muffled = FALSE ///If this doesn't work replace it with the mute trait.
+	REMOVE_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
+	.=..() //IMPORTANT!
 
 	sex_session.perform_sex_action(target, 2, 4, TRUE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
