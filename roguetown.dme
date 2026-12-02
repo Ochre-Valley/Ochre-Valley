@@ -4105,6 +4105,7 @@
 #include "modular_causticcove\code\modules\vore\eating\stumblevore_vr.dm"
 #include "modular_causticcove\code\modules\vore\eating\vertical_nom_vr.dm"
 #include "modular_causticcove\code\modules\vore\eating\vore_procs.dm"
+#include "modular_ochrevalley\code\controller\subsystem\more_votes.dm"
 #include "modular_causticcove\code\modules\vore\eating\vore_verbs.dm"
 #include "modular_causticcove\code\modules\vore\eating\vore_vr.dm"
 #include "modular_causticcove\code\modules\vore\eating\vorepanel_vr.dm"
@@ -4284,5 +4285,4 @@
 #include "modular_ochrevalley\code\recipes\pastry_recipes.dm"
 #include "modular_ochrevalley\virtues\combat.dm"
 #include "modular_ochrevalley\virtues\utility.dm"
-#include "modular_ochrevalley\code\controller\subsystem\more_votes.dm"
 // END_INCLUDE
