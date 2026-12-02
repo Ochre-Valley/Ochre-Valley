@@ -308,8 +308,8 @@
 	effectedstats = list(STATKEY_INT = -4)
 
 /datum/status_effect/debuff/addiction/manabroken/process()
-  . = ..()
-  owner.energy_add(-owner.max_energy/1000)
+	. = ..()
+	owner.energy_add(-owner.max_energy/1000)
 
 /atom/movable/screen/alert/status_effect/debuff/ochreaddiction/manabroken
 	name = "Mana-Broken"
