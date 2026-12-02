@@ -38,4 +38,5 @@
 
 /datum/loadout_item/servantspell //I'd have this even further up the list if I could, but I don't want to needlessly edit the Azure loadouts
 	name = "Scroll of Conjure Servant"
+	cost = 0 // All the others cost 0 as well
 	path = /obj/item/book/granter/spell/bonechill/servant/loadout
