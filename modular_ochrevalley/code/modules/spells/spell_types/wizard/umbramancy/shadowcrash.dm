@@ -52,11 +52,9 @@
 
 /datum/action/cooldown/spell/projectile/shadowcrash/Grant(mob/grant_to)
 	. = ..()
-	apply_mode(current_mode)
 
-/datum/action/cooldown/spell/projectile/shadowcrash/apply_mode(index)
+/datum/action/cooldown/spell/projectile/shadowcrash/apply_mode()
 	..()
-	var/list/mode = modes[index]
 	cooldown_time = mode["cooldown"]
 	button_icon_state = mode["icon"]
 	invocations = list(mode["invocation"])
