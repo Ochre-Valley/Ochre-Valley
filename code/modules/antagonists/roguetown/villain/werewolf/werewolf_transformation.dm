@@ -119,7 +119,7 @@
 	W.stored_mob = src
 	W.werewolf_headshot_link = src.werewolf_headshot_link // OV Added Line
 	W.ooc_notes_cached = src.ooc_notes_cached
-	W.erpprefs_cached = src.erpprefs_cached
+	W.erpprefs_cached = src.erpprefs_cached //OV end
 	// Set the werewolf's name from the antagonist datum
 	var/datum/antagonist/werewolf/Were = mind.has_antag_datum(/datum/antagonist/werewolf/)
 	if(Were)
