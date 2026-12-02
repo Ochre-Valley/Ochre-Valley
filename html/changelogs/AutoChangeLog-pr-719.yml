@@ -1,0 +1,7 @@
+author: "Ryumi"
+delete-after: True
+changes:
+  - balance: "Gnoll invisibility now lasts 2 minutes, but its cooldown has been raised to 3."
+  - balance: "Gnolls have \"quiet\" jump emotes. In other words: The gnoll will hear their own jumps, but nobody around them will except for those who are on the same tile as them."
+  - balance: "All gnolls now have master sneaking."
+  - bugfix: "Gnoll invisibility restriction mechanics now only care if the gnoll is invisible. Area restrictions triggering while the gnoll is just sneaking was unintended behavior."

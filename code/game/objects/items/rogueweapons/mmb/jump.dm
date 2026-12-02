@@ -73,7 +73,12 @@
 	var/jroot = FALSE
 
 	if(m_intent == MOVE_INTENT_RUN)
-		emote("leap", forced = TRUE)
+		// OV Edit Start - Gnolls specifically have quiet jumps
+		if(isgnoll(src))
+			emote("leap", forced = TRUE, quiet = TRUE)
+		else
+			emote("leap", forced = TRUE)
+		// OV Edit End
 		OffBalance(30)
 		jadded = 45
 		jrange = 3
@@ -82,7 +87,12 @@
 		if(!HAS_TRAIT(src, TRAIT_LEAPER))// The Jester lands where the Jester wants.
 			jextra = TRUE
 	else
-		emote("jump", forced = TRUE)
+		// OV Edit Start - Gnolls specifically have quiet jumps
+		if(isgnoll(src))
+			emote("jump", forced = TRUE, quiet = TRUE)
+		else
+			emote("jump", forced = TRUE)
+		// OV Edit End
 		OffBalance(20)
 		jadded = 20
 		jrange = 2
