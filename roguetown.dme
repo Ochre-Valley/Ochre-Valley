@@ -4257,6 +4257,7 @@
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\engineer\anvil_recipes\mechanical.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\mages\item_tf.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguemachine\gm_quest.dm"
+#include "modular_ochrevalley\code\modules\size_scaling\micro_shake_intent.dm"
 #include "modular_ochrevalley\code\modules\spells\spell_types\wizard\aeromancy\_aeromancy_shared.dm"
 #include "modular_ochrevalley\code\modules\spells\spell_types\wizard\aeromancy\airblade.dm"
 #include "modular_ochrevalley\code\modules\spells\spell_types\wizard\aeromancy\cyclone.dm"
@@ -4290,5 +4291,4 @@
 #include "modular_ochrevalley\code\recipes\pastry_recipes.dm"
 #include "modular_ochrevalley\virtues\combat.dm"
 #include "modular_ochrevalley\virtues\utility.dm"
-#include "modular_ochrevalley\code\modules\size_scaling\micro_shake_intent.dm"
 // END_INCLUDE
