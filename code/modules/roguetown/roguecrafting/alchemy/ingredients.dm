@@ -596,7 +596,7 @@
 	name = "manabloom powder"
 	icon_state = "bluepowder"
 	sellprice = SELLPRICE_ARCANE_DUST_HIGH
-    ///OV edit
+	///OV edit
 	possible_item_intents = list(/datum/intent/food)
 ///OV edit end
 
