@@ -1,0 +1,4 @@
+author: "SatinIsle"
+delete-after: True
+changes:
+  - qol: "When you put clothing in a skin armour's cosmetic slot, it now inherits the visual coverage (hiding breasts, belly, etc) of the item you layer over it. When removing said clothing, it reverts back to null."
