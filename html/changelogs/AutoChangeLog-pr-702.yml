@@ -1,4 +1,0 @@
-author: "NickBelmont"
-delete-after: True
-changes:
-  - server: "Ochrebot now fetches the date and any holidays for the week on roundstart"

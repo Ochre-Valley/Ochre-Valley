@@ -1,6 +1,0 @@
-author: "Voidastra"
-delete-after: True
-changes:
-  - rscadd: "hypnotic command spell"
-  - rscadd: "hypnotic command loadout item"
-  - rscadd: " hypnotic command verb to disable all interactions with it"
