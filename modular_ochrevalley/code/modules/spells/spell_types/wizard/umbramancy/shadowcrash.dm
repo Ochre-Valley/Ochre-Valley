@@ -55,6 +55,7 @@
 
 /datum/action/cooldown/spell/projectile/shadowcrash/apply_mode()
 	..()
+	var/list/mode = modes[current_mode]
 	cooldown_time = mode["cooldown"]
 	button_icon_state = mode["icon"]
 	invocations = list(mode["invocation"])

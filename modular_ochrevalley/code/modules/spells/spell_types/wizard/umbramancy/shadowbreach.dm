@@ -50,6 +50,7 @@
 
 /datum/action/cooldown/spell/shadowbreach/apply_mode()
 	..()
+	var/list/mode = modes[current_mode]
 	invocations = list(mode["invocation"])
 	cooldown_time = mode["cooldown"]
 
