@@ -1,4 +1,0 @@
-author: "TeleTubby2"
-delete-after: True
-changes:
-  - rscadd: "anyone held in hand with a client can now be shaken upside down via new intent, this causes any gold stack on their person to drop one gold each"

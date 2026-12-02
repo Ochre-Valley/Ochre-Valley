@@ -90,6 +90,37 @@
     - rscadd: Added one extra say line to the Xylix's fortune. Because I can.
     - bugfix: Zizo no longer misleadingly lies about lux extractions being clergy killed
 2026-12-02:
+  Dunn:
+    - qol:
+        Pityweight system for map votes. Less played maps get an increasing bonus
+        to votes for them, recently played maps suffer a malus to votes for them until
+        they haven't been played in a bit.
+  Obengrad:
+    - rscadd: Added the goat/satyr type taur legs to tieflings.
+  Randroid001:
+    - rscadd: Smothered Raspberries, crafted using sugar and raspberries on a table
+    - rscadd:
+        Jellytallow, a Raspberry equivalent to Jamtallow made by frying Smothered
+        Raspberries in tallow
+    - rscadd:
+        Jellytallowed foods, such as toast, bookbread, and buns of all varieties
+        (Normal, Psy, Z, Cross and Deca)
+  SatinIsle:
+    - qol:
+        When you put clothing in a skin armour's cosmetic slot, it now inherits the
+        visual coverage (hiding breasts, belly, etc) of the item you layer over it.
+        When removing said clothing, it reverts back to null.
+  TeleTubby2:
+    - rscadd:
+        anyone held in hand with a client can now be shaken upside down via new
+        intent, this causes any gold stack on their person to drop one gold each
+  Voidastra:
+    - balance: hypnotic command set to 0 budget in loadout
+    - balance: conjure servant set to 0 budget in loadout
+  pontifexminimus2:
+    - rscadd: More lore to drinks.
+  theXDkidoflol:
+    - qol: You now speak softly instead of shouting when using inanimate TF runes.
   FreeStylaLT:
     - qol: Slowdown status effect tweaked to be less overt.
   Ollanius:
