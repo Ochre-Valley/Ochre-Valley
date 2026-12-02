@@ -87,7 +87,7 @@
 	if(!new_character)
 		return
 
-	prey.client.prefs.copy_to(new_character)
+	prey.client.prefs.copy_to(new_character) //god i wish i had a proc to just. spawn someone's character
 	new_character.dna.update_dna_identity()
 	if(prey.mind)
 		prey.mind.late_joiner = TRUE
@@ -100,10 +100,11 @@
 	var/area/joined_area = get_area(pred.loc)
 	if(joined_area)
 		joined_area.on_joining_game(new_character)
-	new_character.update_fov_angles()
 	new_character.after_creation()
+	try_apply_character_post_equipment(new_character, prey.client)
 	var/datum/mind/brain = new_character.mind
-	brain.set_assigned_role(SSjob.GetJobType(/datum/job/unassigned))
+	new_character.job = "Wanderer"
+	brain.set_assigned_role(SSjob.GetJobType(/datum/job/roguetown/vagabond)) //Ensures they display as "wanderer" and not "." on examine
 	brain.sleep_adv = new /datum/sleep_adv(brain)
 
 	GLOB.chosen_names += new_character.real_name
@@ -114,7 +115,7 @@
 
 	new_character.regenerate_icons()
 	new_character.update_transform()
-	new_character.forceMove(target_belly)		// Now that they're all setup and configured, send them to their destination.
+	target_belly.nom_atom(new_character)		// Using forcemove was causing issues, this is the intended way!
 
 	if(absorbed)
 		target_belly.absorb_living(new_character)	// Glorp.
