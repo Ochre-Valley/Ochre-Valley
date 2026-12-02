@@ -4292,4 +4292,5 @@
 #include "modular_ochrevalley\code\modules\food_and_drinks\recipes\container_craft\pot\deepfried.dm"
 #include "modular_ochrevalley\code\cooked\cooked_baked.dm"
 #include "modular_ochrevalley\code\controller\subsystem\more_votes.dm"
+#include "modular_ochrevalley\code\modules\size_scaling\micro_shake_intent.dm"
 // END_INCLUDE
