@@ -22,7 +22,7 @@
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/athletics = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
+		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER, // OV Edit - Raised to master (Was Expert)
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 	)
 	cmode_music = 'sound/music/combat_graggar.ogg'
@@ -46,7 +46,7 @@
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
 		var/pelts = list("firepelt", "rotpelt", "whitepelt", "bloodpelt", "nightpelt", "darkpelt")
-		var/pelt_choice = input(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.") as anything in pelts
+		var/pelt_choice = tgui_input_list(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.", pelts)
 		H.set_blindness(0)
 		H.icon_state = "[pelt_choice]"
 		H.dna?.species?.custom_base_icon = "[pelt_choice]"

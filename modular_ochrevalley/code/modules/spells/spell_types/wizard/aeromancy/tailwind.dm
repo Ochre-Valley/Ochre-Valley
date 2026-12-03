@@ -46,7 +46,7 @@
 	var/facing = H.dir
 	var/turf/start = get_turf(H)
 	var/turf/first_step = get_step(start, facing)
-	if(!first_step || first_step.density)
+	if(!first_step || first_step.density || H.pulledby)
 		to_chat(H, span_warning("There's no room to move!"))
 		return FALSE
 

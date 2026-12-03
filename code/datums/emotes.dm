@@ -97,7 +97,7 @@
 			mobsadjacent |= M.held_mob
 		//OV Edit End
 		if(mobsadjacent.len)
-			chosenmob = input(user, "[key] who?") as null|anything in mobsadjacent
+			chosenmob = tgui_input_list(user, "[key] who?", "make your choice", null|mobsadjacent)
 			if(!chosenmob)
 				return FALSE
 		if(chosenmob)
