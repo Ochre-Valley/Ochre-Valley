@@ -59,8 +59,7 @@
 	materia = list(/datum/materia_aspect/arcyne, /datum/materia_aspect/herb)
 	possible_item_intents = list(/datum/intent/food)
 
-///OV edit
-
+	//OV ADD START
 /obj/item/reagent_containers/food/snacks/grown/manabloom/attack(mob/living/target, mob/living/user)
 
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -74,6 +73,7 @@
 		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
 			user.sate_addiction(/datum/charflaw/addiction/manabroken)
 		qdel(src)
+	//OV ADD END
 
 /obj/item/magic/manacrystal
 	name = "crystalized mana"
@@ -81,6 +81,7 @@
 	desc = "A crystal made of mana, woven into an artifical structure."
 	w_class = WEIGHT_CLASS_SMALL
 
+	//OV ADD START
 /obj/item/magic/manacrystal/attack(mob/living/target, mob/living/user)
 
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -94,8 +95,7 @@
 		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
 			user.sate_addiction(/datum/charflaw/addiction/manabroken)
 		qdel(src) // All of the edible mana stuff is locked to mana vices, but if I could I think I would sunder people who ate it otherwise because it'd be funny but I think I would get murdered for it.
-
-///OV edit end
+	//OV ADD END
 
 /obj/item/magic/artifact
 	name = "runed artifact"
@@ -131,10 +131,9 @@
 	icon_state = "infernalash"
 	desc = "Ash burnt and burnt once again. Smells of brimstone and hellfire. Still has embers within."
 	tier = 1
-	possible_item_intents = list(/datum/intent/food)
+	possible_item_intents = list(/datum/intent/food) //OV ADD
 
-///OV edit
-
+	//OV ADD START
 /obj/item/magic/infernal/ash/attack(mob/living/target, mob/living/user)
 
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -151,8 +150,7 @@
 		user.adjust_fire_stacks(20, /datum/status_effect/fire_handler/fire_stacks/vheslyn)
 		user.ignite_mob()
 		qdel(src) // Anyone want some mage drugs?
-
-		///OV edit end
+	//OV ADD END
 
 /obj/item/magic/infernal/fang//T2 mage summon loot
 	name = "hellhound fang"
@@ -186,10 +184,9 @@
 	icon_state = "fairy_dust"
 	desc = "A glittering powder from a fae sprite."
 	tier = 1
-	possible_item_intents = list(/datum/intent/food)
-	///OV edit
-	//eat_effect = /datum/status_effect/debuff/mishap_arcane_high - commented this out since eat_effect is a specific variable for food items only, grant it in the below block of text instead?
+	possible_item_intents = list(/datum/intent/food) //OV ADD
 
+	//OV ADD START
 /obj/item/magic/fae/fairydust/attack(mob/living/target, mob/living/user)
 
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -205,8 +202,7 @@
 		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
 			user.sate_addiction(/datum/charflaw/addiction/manabroken)
 		qdel(src) // Anyone want some mage drugs?
-
-///OV edit end
+	//OV ADD END
 
 /obj/item/magic/fae/iridescentscale	//T2 mage summon loot
 	name = "iridescent scales"
