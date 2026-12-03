@@ -165,8 +165,7 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 		list(/obj/item/rogueweapon/woodstaff/implement/greater/sapphire)
 	)
 
-//Umbramancer - Spells not currently set to be usable by NPCs, but the loadout is here for future use.
-/*
+//Umbramancer
 /mob/living/carbon/human/species/human/northern/legendary_umbramancer
 	npc_archetype = /datum/npc_archetype/legendary_umbramancer
 	ai_controller = /datum/ai_controller/human_npc
@@ -217,7 +216,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	weapons = list(
 		list(/obj/item/rogueweapon/woodstaff/implement/greater/quartz)
 	)
-*/
 
 //Telomancer
 /mob/living/carbon/human/species/human/northern/legendary_telomancer
@@ -376,8 +374,7 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 		list(/obj/item/rogueweapon/greatsword/grenz)
 	)
 
-//Aeromancer - Spells not currently set to be usable by NPCs, but the loadout is here for future use.
-/*
+//Aeromancer
 /mob/living/carbon/human/species/human/northern/legendary_aeromancer
 	npc_archetype = /datum/npc_archetype/legendary_aeromancer
 	ai_controller = /datum/ai_controller/human_npc
@@ -428,7 +425,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	weapons = list(
 		list(/obj/item/rogueweapon/woodstaff/implement/greater/sapphire)
 	)
-*/
 
 //archmage
 /mob/living/carbon/human/species/human/northern/legendary_archmage
