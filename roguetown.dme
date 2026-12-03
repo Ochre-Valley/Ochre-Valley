@@ -4229,6 +4229,7 @@
 #include "modular_ochrevalley\code\datums\sexcon2\actions\pred_actions\tentacle_stuff.dm"
 #include "modular_ochrevalley\code\datums\sexcon2\actions\prey_actions\hump_as_prey.dm"
 #include "modular_ochrevalley\code\datums\sexcon2\actions\prey_actions\squirm_in_belly.dm"
+#include "modular_ochrevalley\code\datums\sexcon2\actions\other\thighsmother.dm"
 #include "modular_ochrevalley\code\datums\sexcon2\actions\prey_actions\submit.dm"
 #include "modular_ochrevalley\code\datums\sexcon2\actions\prey_actions\kiss_inside_belly.dm"
 #include "modular_ochrevalley\code\game\objects\items\donator_modkit.dm"
