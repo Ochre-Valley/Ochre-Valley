@@ -14,13 +14,13 @@
 	tastes = list("stickied deliciousness" = 1, "subtle sweet-tartiness" = 1)
 	eat_effect = /datum/status_effect/buff/sweet
 
-/obj/item/reagent_containers/food/snacks/jamtallow/update_icon()
+/obj/item/reagent_containers/food/snacks/jellytallow/update_icon()
 	if(slices_num)
 		icon_state = "jellytallow[slices_num]"
 	else
 		icon_state = "jellytallow_slice"
 
-/obj/item/reagent_containers/food/snacks/jamtallow/On_Consume(mob/living/eater)
+/obj/item/reagent_containers/food/snacks/jellytallow/On_Consume(mob/living/eater)
 	..()
 	if(slices_num)
 		if(bitecount == 1)
