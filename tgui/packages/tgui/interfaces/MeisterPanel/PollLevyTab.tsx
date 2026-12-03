@@ -1,3 +1,4 @@
+import { formatMammon } from '../common/format';
 import {
   cardStyle,
   fieldLabelStyle,
@@ -29,7 +30,7 @@ export const PollLevyTab = ({ data }: TabProps) => {
       <div style={fieldRowStyle}>
         <div style={fieldLabelStyle}>Arrears</div>
         <div style={fieldValueStyle}>
-          {tax.owed > 0 ? `${tax.owed}m owed` : 'None'}
+          {tax.owed > 0 ? `${formatMammon(tax.owed)}m owed` : 'None'}
         </div>
       </div>
     </div>

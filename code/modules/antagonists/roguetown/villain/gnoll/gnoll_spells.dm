@@ -82,7 +82,7 @@
 		to_chat(user, span_warning("The air is stale. No hunted souls are in the region."))
 		return
 
-	var/selection = input(user, "Whose scent shall we follow?", "The Great Hunt") as null|anything in sort_list(possible_targets)
+	var/selection = tgui_input_list(user, "Whose scent shall we follow?", "The Great Hunt", null|sort_list(possible_targets))
 	if(!selection)
 		return
 
@@ -312,9 +312,9 @@
 
 /obj/effect/proc_holder/spell/invoked/invisibility/gnoll
 	name = "Stalk"
-	desc = "Fade from view. Lasts until you attack. Taking damage makes it impossible to go invisible for a minute."
+	desc = "Fade from view. Taking damage makes it impossible to go invisible for a minute. Cannot be used on the ground floor of the town." // OV Edit - clarified that the spell can't be used on the ground floor of town
 	var/obj/effect/proc_holder/spell/invoked/gnoll_sniff/sniff_spell
-	recharge_time = 2 MINUTES
+	recharge_time = 3 MINUTES // OV Edit - longer recharge time (was 2 minutes)
 	overlay_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	action_icon = 'icons/mob/actions/gnollmiracles.dmi'
 	overlay_state = "stalk"
@@ -340,12 +340,18 @@
 		return FALSE
 
 	// Practically indefinite
-	var/base_dur = 999 MINUTES
+	var/base_dur = 2 MINUTES // OV EDIT - NOT indefinite
 
 	target.visible_message(span_warning("[target] vanishes into the scent of the hunt!"), span_notice("You vanish, the hunt guides your shadows."))
 
 	animate(target, alpha = 0, time = 1 SECONDS, easing = EASE_IN)
 	target.mob_timers[MT_INVISIBILITY] = world.time + base_dur
+
+	// OV ADD BEGIN - inform our restriction component that we turned invisible (no more elegant way for us to tell otherwise)
+	var/datum/component/gnoll_invisibility_restrictions/IR = target.GetComponent(/datum/component/gnoll_invisibility_restrictions)
+	if(IR)
+		IR.on_turned_invisible(base_dur)
+	// OV ADD END
 
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, update_sneak_invis), TRUE), base_dur)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/atom/movable, visible_message), span_warning("[target] lunges out of the shadows!"), span_notice("Your invisibility fades.")), base_dur)

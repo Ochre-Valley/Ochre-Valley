@@ -16,7 +16,7 @@
 
 	display_order = JDO_LADY
 	give_bank_account = TRUE
-	noble_income = 22
+	noble_rank = NOBLE_RANK_ROYAL
 	min_pq = 10 //OV EDIT
 	max_pq = null
 	round_contrib_points = 3
