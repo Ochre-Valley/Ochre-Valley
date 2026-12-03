@@ -85,6 +85,11 @@
 	vore_organs.Cut()
 	// CC Edit End
 
+
+	W.ooc_notes = src.ooc_notes //OV added - examine code is currently a bit silly and checks THIS for the "Examine closer" link
+	W.ooc_notes_cached = src.ooc_notes_cached
+	W.erpprefs_cached = src.erpprefs_cached //OV end
+
 	for(var/datum/wound/old_wound in W.get_wounds())
 		var/obj/item/bodypart/bp = W.get_bodypart(old_wound.bodypart_owner.body_zone)
 		bp?.remove_wound(old_wound.type)
