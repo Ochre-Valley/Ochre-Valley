@@ -211,7 +211,7 @@
 
 /datum/loadout_item/maidapron
 	name = "Maid Apron"
-	path = /obj/item/clothing/cloak/apron/waist/fancymaid
+	path = /obj/item/clothing/cloak/apron/waist/maid
 	sort_category = "Cloaks"
 
 /datum/loadout_item/wicker
@@ -257,5 +257,10 @@
 /datum/loadout_item/toga_dress
 	name = "Toga, Dress"
 	path = /obj/item/clothing/cloak/tabard/toga/dress
+	sort_category = "Cloaks"
+
+/datum/loadout_item/maidapronfancy
+	name = "Valorian Maid Apron"
+	path = /obj/item/clothing/cloak/apron/waist/fancymaid
 	sort_category = "Cloaks"
 
