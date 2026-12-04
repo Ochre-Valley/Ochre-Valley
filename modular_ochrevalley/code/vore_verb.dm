@@ -338,7 +338,7 @@
 	if(IsSleeping())
 		to_chat(src,span_warning("You can't do that while sleeping."))
 		return
-	if(!isturf(loc))
+	if(!isturf(loc)) //hiding places are allowed below
 		var/static/list/allowed_vore_locs = list(
 			/obj/structure/haybale,
 			/obj/structure/table,
