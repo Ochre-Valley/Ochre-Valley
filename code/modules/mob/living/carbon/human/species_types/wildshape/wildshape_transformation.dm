@@ -88,6 +88,7 @@
 
 	W.ooc_notes = src.ooc_notes //OV added - examine code is currently a bit silly and checks THIS for the "Examine closer" link
 	W.ooc_notes_cached = src.ooc_notes_cached
+	W.voice_type = src.voice_type
 	W.erpprefs_cached = src.erpprefs_cached //OV end
 
 	for(var/datum/wound/old_wound in W.get_wounds())

@@ -124,7 +124,7 @@
 	else
 		W.ooc_notes = "A cursed beast courtesy of the mad god... "
 		W.ooc_notes_cached = W.ooc_notes
-
+	W.voice_type = src.voice_type
 	W.erpprefs_cached = src.erpprefs_cached //OV end
 	// Set the werewolf's name from the antagonist datum
 	var/datum/antagonist/werewolf/Were = mind.has_antag_datum(/datum/antagonist/werewolf/)
