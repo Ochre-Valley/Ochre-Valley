@@ -156,7 +156,7 @@
 	if(prob(20))
 		if(carbon_owner)
 			carbon_owner.handle_dreams()
-			if(prob(10) && owner.health > owner.crit_threshold)
+			if(prob(10) && owner.health > owner.crit_threshold && (!isbelly(owner.loc) || !owner.last_logout_time)) //OV edit - ignore SSD folks who are in bellies
 				owner.emote("snore")
 	/*if(isharpy(owner)) // OV Add Start //OV EDIT - HARPY SKIN RUNTIME FIX
 		var/obj/item/clothing/suit/roguetown/armor/skin_armor/harpy_skin = human_owner.skin_armor
