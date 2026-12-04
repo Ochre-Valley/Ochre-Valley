@@ -37,9 +37,8 @@
 	/datum/rmb_intent/weak)
 	H.swap_rmb_intent(num=1)
 
-	if(H.mind) // fixes runtime w/ dummys and credit generation(?)
-		var/datum/antagonist/new_antag = new /datum/antagonist/skeleton()
-		H.mind.add_antag_datum(new_antag)
+	var/datum/antagonist/new_antag = new /datum/antagonist/skeleton()
+	H.mind.add_antag_datum(new_antag)
 
 	H.grant_language(/datum/language/undead)
 
