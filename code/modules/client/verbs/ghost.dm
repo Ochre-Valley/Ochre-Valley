@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(ghost_verbs, list(
 	/client/proc/reenter_corpse,
 	/client/proc/dead_observe, //OV EDIT
 	/client/proc/find_respawn, //OV ADD
+	/client/proc/ToggleInBellySpawnAttempts //OV ADD
 	))
 
 /client/proc/ghost_up()
