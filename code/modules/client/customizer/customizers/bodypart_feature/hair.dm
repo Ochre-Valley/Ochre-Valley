@@ -944,7 +944,6 @@
 		/datum/sprite_accessory/hair/head/sidetail2,
 		/datum/sprite_accessory/hair/head/sidetail3,
 		/datum/sprite_accessory/hair/head/sidetail4,
-		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/ponytail_witcheralt,
 		/datum/sprite_accessory/hair/head/ponytailwitcher,
 		/datum/sprite_accessory/hair/head/ponytail2,
@@ -1022,6 +1021,7 @@
 		/datum/sprite_accessory/hair/head/spiky,
 		/datum/sprite_accessory/hair/head/spiky2,
 		/datum/sprite_accessory/hair/head/spiky3,
+		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/squire,
 		/datum/sprite_accessory/hair/head/squire_f,
 		/datum/sprite_accessory/hair/head/stacy,
@@ -1354,7 +1354,6 @@
 		/datum/sprite_accessory/hair/head/sidetail2,
 		/datum/sprite_accessory/hair/head/sidetail3,
 		/datum/sprite_accessory/hair/head/sidetail4,
-		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/ponytail2,
 		/datum/sprite_accessory/hair/head/ponytail3,
 		/datum/sprite_accessory/hair/head/ponytail4,
@@ -1389,6 +1388,7 @@
 		/datum/sprite_accessory/hair/head/spiky,
 		/datum/sprite_accessory/hair/head/spiky2,
 		/datum/sprite_accessory/hair/head/spiky3,
+		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/swept,
 		/datum/sprite_accessory/hair/head/swept2,
 		/datum/sprite_accessory/hair/head/thinning,
