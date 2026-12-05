@@ -338,9 +338,24 @@
 	if(IsSleeping())
 		to_chat(src,span_warning("You can't do that while sleeping."))
 		return
-	if(!isturf(loc))
-		to_chat(src,span_warning("You need to be on the open ground to do that."))
-		return
+	if(!isturf(loc)) //hiding places are allowed below
+		var/static/list/allowed_vore_locs = list(
+			/obj/structure/haybale,
+			/obj/structure/table,
+			/obj/structure/chair/bench,
+			/obj/structure/bed/rogue,
+			/obj/structure/flora/roguetree/stump/log,
+			/obj/structure/flora/roguegrass/bush,
+			/obj/structure/bookcase,
+		)
+		var/allowed_vore_loc = FALSE
+		for(var/type in allowed_vore_locs)
+			if(istype(loc, type))
+				allowed_vore_loc = TRUE
+				break
+		if(!allowed_vore_loc)
+			to_chat(src,span_warning("You need to be on the open ground to do that."))
+			return
 
 	var/list/potential_targets = list()
 

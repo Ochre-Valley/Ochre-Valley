@@ -1,4 +1,4 @@
-	
+
 /datum/world_topic/givebenefits
 	keyword = "givebenefits"
 	require_comms_key = TRUE
@@ -6,7 +6,7 @@
 	if(!("ckey" in input))
 		return "No ckey given!"
 	var/key = input["ckey"]
-	if(donator_addkey(key))
+	if(donator_addkey(key, tier=DONATOR_TIER_TWO))
 		message_admins("Ochrebot added [key] to the donator list.")
 		log_admin("Ochrebot added [key] to the donator list.")
 		return "Ochrebot added [key] to the donator list."
