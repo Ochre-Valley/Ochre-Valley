@@ -131880,6 +131880,13 @@
 /obj/structure/table/wood/large_table/north_west,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/indoors/town/bath)
+"vYx" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/structure/roguemachine/noticeboard/wall/bulletinboard,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/outdoors/town)
 "vYz" = (
 /obj/structure/lever/wall{
 	dir = 4;
@@ -302830,7 +302837,7 @@ hau
 hau
 fIQ
 fIQ
-lgD
+vYx
 exD
 mfC
 rkI
