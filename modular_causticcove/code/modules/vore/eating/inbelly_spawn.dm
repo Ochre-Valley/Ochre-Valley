@@ -73,7 +73,6 @@
 			return*/
 		if(!potential_prey.vore_death)
 			var/mob/living/carbon/human/preytoeat = spawn_ghost_with_prefs(potential_prey, src, belly_choice, absorbed)
-			sleep(100)
 			belly_choice.nom_atom(preytoeat)		// Using forcemove was causing issues, this is the intended way!
 			if(absorbed)
 				belly_choice.absorb_living(preytoeat)	// Glorp.
@@ -92,7 +91,7 @@
 	if(!new_character)
 		return
 
-	spawned.client.prefs.copy_to(new_character) //god i wish i had a proc to just. spawn someone's character
+	spawned.client.prefs.copy_to(new_character)
 	new_character.dna.update_dna_identity()
 	new_character.key = spawned.client.key
 	new_character.name = new_character.client.prefs.real_name
@@ -126,6 +125,12 @@
 
 	log_admin("[prey] (as [preyBody.real_name]) has respawned inside one of [pred]'s bellies.")				// Log it. Avoid abuse.
 	message_admins("[prey] (as [preyBody.real_name]) has respawned inside one of [pred]'s bellies.")
+
+/*/mob/living/proc/put_in_belly(mob/dead/observer/potential_prey)
+	belly_choice.nom_atom(preytoeat)		// Using forcemove was causing issues, this is the intended way!
+	if(absorbed)
+		belly_choice.absorb_living(preytoeat)	// Glorp.
+	log_admin("[potential_prey] (as [preytoeat.real_name]) has spawned inside one of [src]'s bellies.")	*/
 
 /mob/dead/observer
 	var/enable_inbelly_spawn_attempts = FALSE
