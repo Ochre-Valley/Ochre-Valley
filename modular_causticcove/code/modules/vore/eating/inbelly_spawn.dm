@@ -72,40 +72,34 @@
 			to_chat(src, span_notice("Prey accepted the confirmation, but something went wrong with spawning their character."))
 			return*/
 		if(!potential_prey.vore_death)
-			inbelly_spawn(potential_prey, src, belly_choice, absorbed)
+			var/mob/living/carbon/human/preytoeat = spawn_ghost_with_prefs(potential_prey, src, belly_choice, absorbed)
+			sleep(100)
+			belly_choice.nom_atom(preytoeat)		// Using forcemove was causing issues, this is the intended way!
+			if(absorbed)
+				belly_choice.absorb_living(preytoeat)	// Glorp.
+			log_admin("[potential_prey] (as [preytoeat.real_name]) has spawned inside one of [src]'s bellies.")				// Log it. Avoid abuse.
 		else
 			inbelly_respawn(potential_prey, src, belly_choice, absorbed)
 	else
 		to_chat(potential_prey, span_warning("Inbelly spawn cancelled."))
 		to_chat(src, span_warning("Prey cancelled their inbelly spawn request."))
 
-/proc/inbelly_spawn(mob/dead/observer/prey, mob/living/pred, obj/belly/target_belly, var/absorbed = FALSE)
-	var/mob/living/carbon/human/new_character
-
-	new_character = new(null)		// Spawn them in nullspace first. Can't have "Defaultname Defaultnameson slides into your Stomach".
+/proc/spawn_ghost_with_prefs(mob/dead/observer/spawned)
+	var/mob/living/carbon/human/new_character = new
+	var/turf/startmenu = locate(14,108,1)
+	new_character = new(startmenu)		// Spawn them in the start menu first. Can't have "Defaultname Defaultnameson slides into your Stomach".
 
 	if(!new_character)
 		return
 
-	prey.client.prefs.copy_to(new_character) //god i wish i had a proc to just. spawn someone's character
+	spawned.client.prefs.copy_to(new_character) //god i wish i had a proc to just. spawn someone's character
 	new_character.dna.update_dna_identity()
-	if(prey.mind)
-		prey.mind.late_joiner = TRUE
-		prey.mind.active = 0					//we wish to transfer the key manually
-		prey.mind.transfer_to(new_character)					//won't transfer key since the mind is not active
+	new_character.key = spawned.client.key
+	new_character.name = new_character.client.prefs.real_name
 
-	new_character.name = prey.client.prefs.real_name
-
-	new_character.key = prey.key		//Manually transfer the key to log them in
-	var/area/joined_area = get_area(pred.loc)
-	if(joined_area)
-		joined_area.on_joining_game(new_character)
-	new_character.after_creation()
-	try_apply_character_post_equipment(new_character, prey.client)
-	var/datum/mind/brain = new_character.mind
+	apply_prefs_sizecat(new_character, new_character.client)
+	apply_character_post_equipment(new_character, new_character.client)
 	new_character.job = "Wanderer"
-	brain.set_assigned_role(SSjob.GetJobType(/datum/job/roguetown/vagabond)) //Ensures they display as "wanderer" and not "." on examine
-	brain.sleep_adv = new /datum/sleep_adv(brain)
 
 	GLOB.chosen_names += new_character.real_name
 	new_character.islatejoin = TRUE
@@ -115,13 +109,6 @@
 
 	new_character.regenerate_icons()
 	new_character.update_transform()
-	target_belly.nom_atom(new_character)		// Using forcemove was causing issues, this is the intended way!
-
-	if(absorbed)
-		target_belly.absorb_living(new_character)	// Glorp.
-
-	log_admin("[prey] (as [new_character.real_name]) has spawned inside one of [pred]'s bellies.")				// Log it. Avoid abuse.
-	message_admins("[prey] (as [new_character.real_name]) has spawned inside one of [pred]'s bellies.")
 
 	return new_character			// incase its ever needed
 
