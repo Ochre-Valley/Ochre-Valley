@@ -264,6 +264,10 @@
 #include "modular_causticcove\code\__DEFINES\vore_prefs.dm"
 //Caustic Modular Defines End
 
+//Ochre Valley Modular Defines
+#include "modular_ochrevalley\code\__DEFINES\trade_goods.dm"
+//Ochre Valley Modular Defines End
+
 #include "code\__HELPERS\_auxtools_api.dm"
 #include "code\__HELPERS\_lists.dm"
 #include "code\__HELPERS\_logging.dm"
@@ -4022,6 +4026,7 @@
 #include "modular_causticcove\code\game\objects\items\rogueitems\util.dm"
 #include "modular_causticcove\code\game\objects\items\weapons\ranged\ammo.dm"
 #include "modular_causticcove\code\game\objects\items\weapons\ranged\arquebus.dm"
+#include "modular_ochrevalley\code\modules\roguetown\roguestock\stockpile_venisoncuts.dm"
 #include "modular_causticcove\code\modules\accessability\epilepsy.dm"
 #include "modular_causticcove\code\modules\accessability\epilepsy_prefs.dm"
 #include "modular_ochrevalley\code\game\items\soulgem.dm"
@@ -4037,8 +4042,8 @@
 #include "modular_causticcove\code\modules\classes\domesticated_wildsoul.dm"
 #include "modular_causticcove\code\modules\classes\shophand.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguecrafting\roguestructure.dm"
+#include "modular_ochrevalley\code\modules\roguetown\roguestock\trade_goods\food_venisoncuts.dm"
 #include "modular_ochrevalley\code\cooked\cooked_pastry.dm"
-#include "modular_ochrevalley\code\modules\roguetown\stockpile_venisoncuts.dm"
 #include "modular_causticcove\code\modules\classes\wildsoul.dm"
 #include "modular_causticcove\code\modules\classes\shrine_priest\shrine_guardian.dm"
 #include "modular_causticcove\code\modules\classes\shrine_priest\shrine_priest.dm"
