@@ -170,6 +170,7 @@
 		/datum/sprite_accessory/tail/large_snake_banded,
 		/datum/sprite_accessory/tail/large_snake_streaked,
 		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/perrintentacles,
 		//OV edit end
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
@@ -276,6 +277,7 @@
 		/datum/sprite_accessory/tail/large_snake_banded,
 		/datum/sprite_accessory/tail/large_snake_streaked,
 		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/perrintentacles,
 		//OV edit end
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,

@@ -558,4 +558,11 @@
 	icon_state = "large_snake_ringed"
 	color_keys = 3
 	color_key_names = list("Tail", "Underbelly", "Rings")
+
+/datum/sprite_accessory/tail/perrintentacles
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Tentacles, Colored"
+	icon_state = "perrintentacles"
+	color_keys = 2
+	color_key_names = list("Tentacles")
 //OV EDIT END
