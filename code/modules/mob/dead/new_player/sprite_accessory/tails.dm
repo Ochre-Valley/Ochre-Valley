@@ -563,6 +563,6 @@
 	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
 	name = "Tentacles, Colored"
 	icon_state = "perrintentacles"
-	color_keys = 2
+	color_keys = 1
 	color_key_names = list("Tentacles")
 //OV EDIT END
