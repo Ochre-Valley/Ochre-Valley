@@ -52,11 +52,10 @@
 
 /datum/action/cooldown/spell/projectile/shadow_bolt/Grant(mob/grant_to)
 	. = ..()
-	apply_mode(current_mode)
 
-/datum/action/cooldown/spell/projectile/shadow_bolt/apply_mode(index)
+/datum/action/cooldown/spell/projectile/shadow_bolt/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	projectile_type = mode["proj"]
 	invocations = list(mode["invocation"])
 	charge_time = mode["charge_time"]

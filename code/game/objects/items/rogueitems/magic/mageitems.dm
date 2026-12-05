@@ -75,6 +75,12 @@
 		playsound(user.loc, 'sound/misc/eat.ogg', rand(30,60), TRUE)
 		user.visible_message(span_notice("[user] finishes eating [src]."), span_notice("I finish eating [src]. Yum!"))
 		user.reagents.add_reagent(/datum/reagent/medicine/manapot, 15)
+		///OV edit
+		if(user.has_flaw(/datum/charflaw/addiction/manathirst))
+			user.sate_addiction(/datum/charflaw/addiction/manathirst)
+		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
+			user.sate_addiction(/datum/charflaw/addiction/manabroken)
+		///OV edit end
 		qdel(src)
 
 /obj/item/chalk/attack_self(mob/living/carbon/human/user)
@@ -354,9 +360,11 @@
 	obj_flags = UNIQUE_RENAME
 
 /obj/item/natural/stone/sending/attack_self(mob/user)
+	user.display_typing_indicator() //OV add
 	var/input_text = input(user, "Enter your message:", "Message")
 	if(input_text)
 		paired_with.say(input_text)
+	user.clear_typing_indicator() // OV add
 
 /obj/item/clothing/neck/roguetown/collar/leather/nomagic
 	name = "mana-binding collar"

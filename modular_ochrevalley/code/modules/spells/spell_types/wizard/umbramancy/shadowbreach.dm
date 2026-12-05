@@ -47,11 +47,10 @@
 
 /datum/action/cooldown/spell/shadowbreach/Grant(mob/grant_to)
 	. = ..()
-	apply_mode(current_mode)
 
-/datum/action/cooldown/spell/shadowbreach/apply_mode(index)
+/datum/action/cooldown/spell/shadowbreach/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	invocations = list(mode["invocation"])
 	cooldown_time = mode["cooldown"]
 

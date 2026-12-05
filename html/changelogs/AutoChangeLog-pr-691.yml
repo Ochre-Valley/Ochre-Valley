@@ -1,4 +1,0 @@
-author: "Dunn"
-delete-after: True
-changes:
-  - qol: "Pityweight system for map votes. Less played maps get an increasing bonus to votes for them, recently played maps suffer a malus to votes for them until they haven't been played in a bit."
