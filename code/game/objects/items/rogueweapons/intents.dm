@@ -1047,6 +1047,10 @@
 /datum/intent/hand/convert
 	name = "convert"
 	icon_state = "inbless"
+/// OV edit
+/datum/intent/hand/weave
+	name = "weave"
+/// OV edit end
 
 /datum/intent/effect
 	blade_class = BCLASS_EFFECT
