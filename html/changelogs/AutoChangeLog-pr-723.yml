@@ -1,0 +1,4 @@
+author: "Dunn"
+delete-after: True
+changes:
+  - qol: "Sending stones now show a say indicator over the user's head when they're busy typing in a message."
