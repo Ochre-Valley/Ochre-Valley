@@ -209,7 +209,7 @@
 	var/prefix = ""
 
 	mob.log_talk(msg, LOG_LOOC)
-	var/badge = donator_chat_badge(ckey)
+	//var/badge = donator_chat_badge(ckey) //OV EDIT - Badge Disabled
 
 	if(wp == 0)
 		prefix = "LOOC"
