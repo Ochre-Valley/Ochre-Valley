@@ -155,3 +155,7 @@
   - bugfix: Gnoll invisibility restriction mechanics now only care if the gnoll is
       invisible. Area restrictions triggering while the gnoll is just sneaking was
       unintended behavior.
+2026-12-06:
+  Dunn:
+  - qol: Sending stones now show a say indicator over the user's head when they're
+      busy typing in a message.
