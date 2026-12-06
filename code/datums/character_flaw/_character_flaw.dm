@@ -646,6 +646,7 @@ GLOBAL_LIST_INIT(averse_factions, list(
 				else
 					concious_timer = rand(7 MINUTES, 15 MINUTES)
 					to_chat(user, span_boldwarning("I can't keep my eyes open any longer..."))
+					SEND_SIGNAL(user, COMSIG_MOB_SLEEP)
 					user.Sleeping(rand(30 SECONDS, 50 SECONDS))
 					user.visible_message(span_warning("[user] suddenly collapses!"))
 				//Caustic Edit - If you stand still, you only have to deal with two iterations of this loop before it'll just cancel early

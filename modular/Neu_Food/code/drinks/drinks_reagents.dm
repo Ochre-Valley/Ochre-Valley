@@ -349,6 +349,7 @@
 		M.energy_add(3)
 	..()
 
+	//OV ADD START
 /datum/reagent/consumable/puremana
 	name = "Pure Mana"
 	description = "Liquid mana, straight from the source."
@@ -363,3 +364,4 @@
 	apply_brew(M)
 	M.sate_addiction(/datum/charflaw/addiction/manathirst)
 	M.sate_addiction(/datum/charflaw/addiction/manabroken)
+	//OV ADD END

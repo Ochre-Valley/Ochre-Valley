@@ -78,13 +78,13 @@
 	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_NORTHERN
 	quality = DRINK_NICE
 
-///OV edit
+	//OV ADD START
 /datum/reagent/consumable/caffeine/bloomtea/on_mob_life(mob/living/carbon/M)
 	if(volume > 0.99)
 		M.sate_addiction(/datum/charflaw/addiction/manathirst)
 		M.sate_addiction(/datum/charflaw/addiction/manabroken)
 	..()
-///OV edit end
+	//OV ADD END
 
 /datum/reagent/consumable/caffeine/fyretea
 	name = "tì teine"

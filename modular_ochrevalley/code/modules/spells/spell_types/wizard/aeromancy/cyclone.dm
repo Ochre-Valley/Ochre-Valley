@@ -1,5 +1,5 @@
 #define CYCLONE_DAMAGE 30
-#define CYCLONE_TELEGRAPH 5
+#define CYCLONE_TELEGRAPH 10
 #define CYCLONE_DURATION 10 SECONDS
 #define CYCLONE_INTERRUPTS list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_CAST_SPELL, COMSIG_MOB_ITEM_BEING_ATTACKED, COMSIG_MOB_ATTACKED_BY_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_WAS_ATTACKED)
 /datum/action/cooldown/spell/cyclone
@@ -71,8 +71,9 @@
 
 	H.visible_message(span_boldwarning("[H] whips up a fierce gale!"))
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE, 6)
-	RegisterSignal(H, CYCLONE_INTERRUPTS, PROC_REF(end_cyclone))
-	active_zone = new(centerpoint, H, src, "Cyclone")
+	spawn(CYCLONE_TELEGRAPH)
+		RegisterSignal(H, CYCLONE_INTERRUPTS, PROC_REF(end_cyclone))
+		active_zone = new(centerpoint, H, src, "Cyclone")
 	return TRUE
 
 /datum/action/cooldown/spell/cyclone/proc/end_cyclone()
@@ -90,14 +91,8 @@
 	var/datum/beam/caster_beam
 
 /obj/effect/tempest/cyclone/Initialize(mapload, mob/living/summoner, datum/action/cooldown/spell/spell_ref)
-	var/turf/center = get_turf(src)
-	for(var/turf/T in range(effect_radius, center))
-		if(!(T in get_hear(effect_radius, center)) || T == center)
-			continue
-		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, CYCLONE_TELEGRAPH)
-	spawn(CYCLONE_TELEGRAPH)
-		. = ..()
-		INVOKE_ASYNC(src, PROC_REF(setup_visuals))
+	. = ..()
+	INVOKE_ASYNC(src, PROC_REF(setup_visuals))
 
 /obj/effect/tempest/cyclone/proc/setup_visuals()
 	// Visible beam from zone center to caster

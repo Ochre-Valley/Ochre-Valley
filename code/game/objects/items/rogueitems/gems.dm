@@ -147,15 +147,14 @@
 	..()
 	add_filter(FORCE_FILTER, 2, list("type" = "outline", "color" = GLOW_COLOR_VAMPIRIC, "alpha" = 188, "size" = 1))
 
-///OV edit
 
 /obj/item/roguegem/amethyst
 	name = "amythortz"
 	icon_state = "amethyst"
 	desc = "A deep lavender crystal, it surges with magical energy, yet its artificial nature means it is worth little."
-	possible_item_intents = list(/datum/intent/use, /datum/intent/food)
+	possible_item_intents = list(/datum/intent/use, /datum/intent/food) //OV ADD
 
-
+	//OV ADD START
 /obj/item/roguegem/amethyst/attack(mob/living/target, mob/living/user)
 
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -170,12 +169,14 @@
 		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
 			user.sate_addiction(/datum/charflaw/addiction/manabroken)
 		qdel(src)
+	//OV ADD END
 
 /obj/item/roguegem/amethyst/naledi
 	name = "naledic amythortz"
 	desc = "A deep lavender crystal, crackling with magical energy. To a Disciple, it might simply be a keepsake from pilgrimages abroad: but to a Sojourner, it is the leyline to their arcyne-enchanted form of martial combat. </br>This gemstone can be applied to a yet-unfinished spelltome by those with arcyne potential, in order to recall more spells."
-	possible_item_intents = list(/datum/intent/use, /datum/intent/food)
+	possible_item_intents = list(/datum/intent/use, /datum/intent/food) //OV ADD
 
+	//OV ADD START
 /obj/item/roguegem/amethyst/naledi/attack(mob/living/target, mob/living/user)
 
 	if(istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
@@ -190,8 +191,7 @@
 		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
 			user.sate_addiction(/datum/charflaw/addiction/manabroken)
 		qdel(src) // Ponti told me to make this a delicious treat
-
-///OV edit end
+	//OV ADD END
 
 /obj/item/roguegem/random
 	name = "random gem"
