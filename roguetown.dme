@@ -3942,7 +3942,6 @@
 #include "modular\Neu_Food\code\others\dairy.dm"
 #include "modular\Neu_Food\code\others\dried_fruits.dm"
 #include "modular\Neu_Food\code\others\fat.dm"
-#include "modular_ochrevalley\code\datums\virtues\spinnerets.dm"
 #include "modular\Neu_Food\code\others\honey.dm"
 #include "modular\Neu_Food\code\others\preserved_meat.dm"
 #include "modular\Neu_Food\code\others\sweet.dm"
