@@ -4,9 +4,7 @@
 	spell_tier = 1
 	cooldown_time = 2 MINUTES
 
-	background_icon = 'icons/mob/actions/genericmiracles.dmi'
-	button_icon = 'icons/mob/actions/genericmiracles.dmi'
-	button_icon_state = "thaumaturgy"
+	button_icon = 'icons/mob/actions/roguespells.dmi'
 
 	self_cast_possible = TRUE
 	ignore_armor_penalty = TRUE
@@ -57,6 +55,10 @@
 		to_chat(caster, span_info("I need to be next to [victim] to cocoon them!"))
 		return
 
+	if(!isliving(victim))
+		to_chat(caster, span_notice("Only creachers can be woven into a cocoon."))
+		return
+
 	if(victim != caster)
 		caster.visible_message(span_notice("[caster] reaches towards [victim], preparing to cocoon them..."))
 	else
@@ -68,8 +70,11 @@
 	if (living_thing.has_status_effect(/datum/status_effect/buff/healing/spider_cocoon))
 		caster.visible_message(span_notice("[living_thing] is already wrapped tightly within a cocoon..."), span_notice("[living_thing] is already wrapped tightly within a cocoon..."))
 	else
-		caster.visible_message(span_notice("A silken cocoon is woven around [living_thing]!"), span_notice("I tighly cocoon [living_thing] in silk."))
+		caster.visible_message(span_notice("A silken cocoon is woven around [living_thing]!"), span_notice("[living_thing] is tightly cocooned in silk."))
 
+	var/turf/T = get_turf(victim)
+	var/cocoon = new /obj/structure/spider/cocoon/playermade(T)
+	living_thing.forceMove(cocoon)
 
 		// Very gentle healing effect that restores a lot of bloodloss. Allows the target to break out later.
 	living_thing.apply_status_effect(/datum/status_effect/buff/healing/spider_cocoon, 0.25)
