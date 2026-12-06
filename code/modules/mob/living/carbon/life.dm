@@ -74,7 +74,7 @@
 		// if the belly they're in has eating_privacy_local set to subtle, it's always silent
 		//if either pred or prey has eating_privacy_global set to subtle, it's silent
 		if(their_belly.eating_privacy_local != "subtle")
-			if(src.eating_privacy_global && their_belly.owner.eating_privacy_global)
+			if(src.eating_privacy_global || their_belly.owner.eating_privacy_global)
 				silentdigestionpain = TRUE
 		else
 			silentdigestionpain = TRUE
