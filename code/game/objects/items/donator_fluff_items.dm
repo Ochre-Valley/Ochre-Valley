@@ -2293,7 +2293,7 @@
 	allowed_sex = list(FEMALE)
 
 /obj/item/clothing/shoes/roguetown/boots/leather/reinforced/dasfox_ranger
-	name = "ranger's woadwoven stirruped schynbalds"
+	name = "ranger's woven stirruped schynbalds"
 	desc = "A stirruped, soleless pair of woven schynbalds seen among some of the members of the Black Oaks. Woadwoven leather is fitted to the form, \
 	to keep glancing blows away from the lower legs and feet. And for keeping your feet to the ground."
 	icon_state = "dasfox_elfboots"
@@ -2502,6 +2502,9 @@
 	slot_flags = ITEM_SLOT_ARMOR
 	icon_state = "bloak_plate"
 	item_state = "bloak_plate"
+	icon = 'icons/roguetown/clothing/armor.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/armor.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_armor.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bloakbarbute
 	name = "woad blessed barbute"
@@ -5298,12 +5301,17 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	icon_state = "lunarmuzzle"
 	item_state = "lunarmuzzle"
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
 	resistance_flags = FIRE_PROOF
 	flags_inv = HIDEFACE|HIDESNOUT
 	body_parts_covered = FACE
 	block2add = FOV_DEFAULT
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD|ITEM_SLOT_MOUTH
 	experimental_onhip = TRUE
+
+/obj/item/clothing/mask/rogue/lunarmuzzle/ComponentInitialize()
+	AddComponent(/datum/component/adjustable_clothing, NECK, null, null, 'sound/foley/equip/rummaging-03.ogg', null, (UPD_HEAD|UPD_MASK))	//Standard mask
 
 /obj/item/clothing/mask/cigarette/pipe/donator_eastern
 	name = "ornate eastern pipe"
@@ -5505,6 +5513,7 @@
 	item_state = "visoredburgeonet"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	anvilrepair = /datum/skill/craft/armorsmithing
 
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/donator_norgi_burgeonet/attackby(obj/item/W, mob/living/user, params)
 	return
@@ -5513,3 +5522,4 @@
 	name = "decorated burgeonet"
 	icon_state = "visoredburgeonetdec"
 	item_state = "visoredburgeonetdec"
+	anvilrepair = /datum/skill/craft/armorsmithing
