@@ -52,17 +52,15 @@
 
 /datum/trade_good_group/game_meats
 	name = "Game Meats"
-	//OV Edit - Add Venison Prime Cuts and Loins to Game Meat
 	goods = list(
 		TRADE_GOOD_VENISON,
 		TRADE_GOOD_VENISON_RIBS,
-		TRADE_GOOD_VENISON_LOINS,
-		TRADE_GOOD_VENISON_PRIMECUTS,
+		TRADE_GOOD_VENISON_LOINS,//OV Edit - Add Venison Prime Cuts and Loins to Game Meat
+		TRADE_GOOD_VENISON_PRIMECUTS,//OV Edit - As Above
 		TRADE_GOOD_BUSHMEAT,
 		TRADE_GOOD_GREATER_BUSHMEAT,
 		TRADE_GOOD_BOAR_HAM,
 	)
-	//OV Edit End
 
 /datum/trade_good_group/dairy
 	name = "Dairy"
