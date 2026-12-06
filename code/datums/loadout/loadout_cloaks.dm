@@ -208,12 +208,12 @@
 	name = "Tabard, Sleeved"
 	path = /obj/item/clothing/cloak/sleevedtabard
 	sort_category = "Cloaks"
-/// OV edit
+
 /datum/loadout_item/maidapron
 	name = "Maid Apron"
-	path = /obj/item/clothing/cloak/apron/waist/maid
+	path = /obj/item/clothing/cloak/apron/waist/maid /// OV edit
 	sort_category = "Cloaks"
-/// OV edit end
+
 /datum/loadout_item/wicker
 	name = "Wicker Cloak"
 	path = /obj/item/clothing/cloak/wickercloak
