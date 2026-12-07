@@ -542,6 +542,14 @@
 		backl = /obj/item/storage/backpack/rogue/satchel
 		pants = /obj/item/clothing/under/roguetown/trou/leather
 		// OV EDIT END
+	if(istype(H.patron, /datum/patron/divine))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
+	if(istype(H.patron, /datum/patron/inhumen))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+	if(istype(H.patron, /datum/patron/old_god))
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
+	backl = /obj/item/storage/backpack/rogue/satchel
+	pants = /obj/item/clothing/under/roguetown/trou/leather
 	backpack_contents = list(
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1,
 		/obj/item/flashlight/flare/torch = 1,
@@ -797,12 +805,6 @@
 				r_hand = /obj/item/rogueweapon/woodstaff
 			if("Quarterstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
-	if(istype(H.patron, /datum/patron/divine))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
-	if(istype(H.patron, /datum/patron/inhumen))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
-	if(istype(H.patron, /datum/patron/old_god))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
