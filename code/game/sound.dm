@@ -2,7 +2,7 @@
 	var/list/played_loops = list() //uses dlink to link to the sound
 
 
-/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff, frequency = null, channel, pressure_affected = FALSE, ignore_walls = TRUE, soundping = FALSE, repeat, animal_pref = FALSE, quiet = FALSE, pref_toggle, vorepain_toggle = FALSE) //OV edit - guess who had to add an argument anywaaaaay
+/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff, frequency = null, channel, pressure_affected = FALSE, ignore_walls = TRUE, soundping = FALSE, repeat, animal_pref = FALSE, quiet = FALSE, pref_toggle)
 	if(isarea(source))
 		CRASH("playsound(): source is an area")
 
@@ -24,7 +24,11 @@
 
 	if(!turf_source)
 		return
-
+	//OV add
+	var/vorepain_toggle = FALSE
+	if(isbelly(source.loc))
+		vorepain_toggle = TRUE
+	//OV end
 	//allocate a channel if necessary now so its the same for everyone
 	channel = channel || SSsounds.random_available_channel()
 

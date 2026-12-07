@@ -167,7 +167,7 @@
 		if(key == "burp" || key == "belch")
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet, pref_toggle = "belch_noises")
 		else if(isinbelly && (key == "painmoan" || key == "painscream" || key == "superagony"))
-			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, ignore_walls = FALSE, soundping = soundping, animal_pref = animal, quiet = is_quiet, vorepain_toggle = TRUE)
+			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, ignore_walls = FALSE, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		else
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		//OV edit end
