@@ -211,7 +211,7 @@
 
 /datum/loadout_item/maidapron
 	name = "Maid Apron"
-	path = /obj/item/clothing/cloak/apron/waist/fancymaid
+	path = /obj/item/clothing/cloak/apron/waist/maid /// OV edit
 	sort_category = "Cloaks"
 
 /datum/loadout_item/wicker
@@ -258,4 +258,9 @@
 	name = "Toga, Dress"
 	path = /obj/item/clothing/cloak/tabard/toga/dress
 	sort_category = "Cloaks"
-
+/// OV edit
+/datum/loadout_item/maidapronfancy
+	name = "Valorian Maid Apron"
+	path = /obj/item/clothing/cloak/apron/waist/fancymaid
+	sort_category = "Cloaks"
+/// OV edit end
