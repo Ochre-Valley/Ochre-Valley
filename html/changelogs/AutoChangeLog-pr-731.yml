@@ -1,0 +1,5 @@
+author: "Myrrin"
+delete-after: True
+changes:
+  - bugfix: "Constructs not being able to use Amythortz."
+  - bugfix: "People not being able to bathe with Manabloom Soap, only consume it."
