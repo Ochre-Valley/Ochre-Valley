@@ -1,6 +1,0 @@
-author: "SatinIsle"
-delete-after: True
-changes:
-  - rscadd: "Added new mage legendary mobs"
-  - rscadd: "Enabled Umbramancy and Aeromancy NPCs."
-  - bugfix: "fixed legendary mobs"

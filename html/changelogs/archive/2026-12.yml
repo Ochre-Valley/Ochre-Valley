@@ -159,3 +159,12 @@
   Dunn:
   - qol: Sending stones now show a say indicator over the user's head when they're
       busy typing in a message.
+2026-12-08:
+  Myrrin:
+  - bugfix: Constructs not being able to use Amythortz.
+  - bugfix: People not being able to bathe with Manabloom Soap, only consume it.
+  - rscadd: Valorian Maid Apron to the loadout menu.
+  SatinIsle:
+  - rscadd: Added new mage legendary mobs
+  - rscadd: Enabled Umbramancy and Aeromancy NPCs.
+  - bugfix: fixed legendary mobs
