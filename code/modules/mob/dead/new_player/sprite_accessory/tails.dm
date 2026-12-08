@@ -618,4 +618,25 @@
 	color_keys = 2
 	color_key_names = list("Abdomen", "Underbelly")
 
+/datum/sprite_accessory/tail/waspthread
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Threaded)"
+	icon_state = "wasp_thread"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
+/datum/sprite_accessory/tail/waspstingerless
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Stingerless)"
+	icon_state = "wasp_stingerless"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
+/datum/sprite_accessory/tail/waspstinger
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Stinger)"
+	icon_state = "wasp_stinger"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
 //OV EDIT END
