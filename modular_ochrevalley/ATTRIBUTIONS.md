@@ -94,3 +94,9 @@ Title: snouts.dmi
 Icon: mandibles
 Creator / Copyright: iskawhiskers, Created for NovaSector
 License: CC BY-SA 3.0
+
+Folder: modular_ochrevalley\icons\mob\sprite_accessory\ears\ears.dmi
+Title: ears.dmi
+Icon: floppy
+Creator / Copyright: iskawhiskers, Created for NovaSector
+License: CC BY-SA 3.0
