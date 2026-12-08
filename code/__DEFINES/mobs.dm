@@ -52,12 +52,12 @@
 //#define MOB_MEDIUM 		20
 //#define MOB_SMALL 		10
 //#define MOB_TINY 		5
-//#define MOB_MINISCULE	1
-#define MOB_SIZE_TINY 0
-#define MOB_SIZE_SMALL 1
-#define MOB_SIZE_HUMAN 2
-#define MOB_SIZE_LARGE 3
-#define MOB_SIZE_MASSIVE 4
+#define MOB_SIZE_MINISCULE 0 //OV ADD
+#define MOB_SIZE_TINY 1 //OV EDIT - 0
+#define MOB_SIZE_SMALL 2 //OV EDIT - 1
+#define MOB_SIZE_HUMAN 3 //OV EDIT - 2
+#define MOB_SIZE_LARGE 4 //OV EDIT - 3
+#define MOB_SIZE_MASSIVE 5 //OV EDIT - 5
 //OCHRE EDIT END
 
 //Ventcrawling defines

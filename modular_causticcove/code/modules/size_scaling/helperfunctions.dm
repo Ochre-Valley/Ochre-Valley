@@ -1,7 +1,7 @@
 /proc/issmall(A)
 	if(A && isliving(A))
 		var/mob/living/L = A
-		return L.mob_size <= MOB_SMALL
+		return L.mob_size <= MOB_SIZE_SMALL
 	return 0
 
 //returns the number of size categories between two mob_sizes, rounded. Positive means A is larger than B
@@ -16,14 +16,14 @@
 /proc/istiny(A)
 	if(A && isliving(A))
 		var/mob/living/L = A
-		return L.mob_size <= MOB_TINY
+		return L.mob_size <= MOB_SIZE_TINY
 	return 0
 
 
 /proc/ismini(A)
 	if(A && isliving(A))
 		var/mob/living/L = A
-		return L.mob_size <= MOB_MINISCULE
+		return L.mob_size <= MOB_SIZE_MINISCULE
 	return 0
 
 //Older helpers - Might not be used now?
@@ -47,7 +47,7 @@
 		return beeg
 	else
 		return 3
-		
+
 
 /mob/living/carbon/human/proc/small_enough(mob/living/carbon/human/other)
 	var/othersize = other.get_size()

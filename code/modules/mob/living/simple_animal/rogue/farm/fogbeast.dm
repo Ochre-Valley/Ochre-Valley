@@ -180,7 +180,7 @@ GLOBAL_LIST_INIT(valid_fogbeast_colors, list("White" = COLOR_WHITE, "Gray" = COL
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	melee_damage_lower = 1
 	melee_damage_upper = 6
 	STACON = 5

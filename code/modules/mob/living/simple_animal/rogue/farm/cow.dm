@@ -73,7 +73,7 @@
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 20
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
 	milkies = FALSE
 	melee_damage_lower = 1
@@ -140,7 +140,7 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/bull
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 	name = "bull"
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	desc = "Cattle are a staple of animal husbandry across the world, both for their milk and for their meat."
 	icon_state = "bull"
 	icon_living = "bull"
@@ -252,7 +252,7 @@
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	milkies = FALSE
 	melee_damage_lower = 1
 	melee_damage_upper = 6

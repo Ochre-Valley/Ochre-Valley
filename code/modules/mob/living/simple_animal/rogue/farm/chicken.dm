@@ -51,7 +51,7 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	var/body_color
 	var/icon_prefix = "chicken"
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	var/list/layMessage = EGG_LAYING_MESSAGES
 	var/list/validColors = list("brown","black","white")
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
@@ -192,7 +192,7 @@ GLOBAL_VAR_INIT(chicken_count, 0)
 	maxHealth = 3
 	ventcrawler = VENTCRAWLER_ALWAYS
 	pass_flags = PASSTABLE | PASSGRILLE | PASSMOB
-	mob_size = MOB_TINY //OV EDIT
+	mob_size = MOB_SIZE_TINY
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	STACON = 3
 	STASTR = 3

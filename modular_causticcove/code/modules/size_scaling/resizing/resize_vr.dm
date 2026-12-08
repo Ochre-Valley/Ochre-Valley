@@ -264,9 +264,9 @@
 		var/mob/living/simple_animal/SA = M
 		if(!SA.has_hands())
 			return FALSE
-		if(mob_size < MOB_SMALL && src == M)
+		if(mob_size < MOB_SIZE_SMALL && src == M)
 			return FALSE
-	if(size_diff >= 0.50 || mob_size < MOB_SMALL || size_diff >= get_effective_size() || ignore_size)
+	if(size_diff >= 0.50 || mob_size < MOB_SIZE_SMALL || size_diff >= get_effective_size() || ignore_size)
 		if(buckled)
 			to_chat(src,span_notice("You have to unbuckle \the [src] before you pick them up."))
 			return FALSE

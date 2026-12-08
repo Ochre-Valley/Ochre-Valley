@@ -67,7 +67,6 @@
 /datum/npc_archetype/orc/berserker
 	name = "Orc Berserker"
 	threat_point = THREAT_DANGEROUS
-	body = /datum/npc_body/orc/berserker //OV Add
 	statpack = /datum/npc_statpack/line/t2
 	traits = list(TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE)
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -86,7 +85,6 @@
 /datum/npc_archetype/orc/warlord
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
-	body = /datum/npc_body/orc/warlord //OV Add
 	statpack = /datum/npc_statpack/heavy/t3
 	armor_training = ARMOR_CLASS_HEAVY
 	melee = SKILL_LEVEL_EXPERT
@@ -113,17 +111,6 @@
 	)
 
 //** BODY **//
-
-//OV Edit, all of these are our shit.
-/datum/npc_body/orc
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcaggrolines.txt"
-/datum/npc_body/orc/warlord
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcbossaggrolines.txt"
-/datum/npc_body/orc/juggernaut
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcbossaggrolines.txt"
-/datum/npc_body/orc/berserker
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcberserkaggrolines.txt"
-//OV Edit end
 
 /datum/npc_body/orc/juggernaut/get_head_sellprice()
 	return HEAD_BOUNTY_BIG_GUY

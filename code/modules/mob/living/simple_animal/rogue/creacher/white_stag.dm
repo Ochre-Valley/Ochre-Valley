@@ -6,7 +6,7 @@
 	icon_dead = "stag_dead"
 	pixel_x = -32
 	gender = NEUTER
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/quadruped/white_stag
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	faction = list("White Stag")
