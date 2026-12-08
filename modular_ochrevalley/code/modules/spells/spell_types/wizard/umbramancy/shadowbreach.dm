@@ -60,11 +60,13 @@
 	if(!istype(H))
 		return FALSE
 	var/turf/aimed = get_turf(cast_on)
-	if(!aimed || aimed.density)
+	if(!aimed)
 		return FALSE
 	if(current_mode == 1)
 		INVOKE_ASYNC(src, PROC_REF(shadow_breach), aimed, telegraph_cardinal(owner.dir))
 	else
+		if(!aimed || aimed.density)
+			return FALSE
 		active_fount = new /obj/effect/umbralfount(aimed, owner)
 
 /datum/action/cooldown/spell/shadowbreach/proc/get_pattern_offsets(flanks = 0)
