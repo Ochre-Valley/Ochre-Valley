@@ -47,7 +47,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 /mob/living/carbon/human/species/human/northern/searaider_legendary/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.searaider_aggro, TRUE)
 	job = "Sea Raider"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -103,8 +102,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/human/vikingf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/human/vikingm.txt"))
-	update_hair()
-	update_body()
 
 //ORC
 /mob/living/carbon/human/species/orc/orc_legendary
@@ -182,8 +179,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/other/halforcf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/other/halforcm.txt"))
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/orc_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
@@ -285,9 +280,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/natural_armor/dense(src)
 
-	update_hair()
-	update_body()
-
 /datum/npc_loadout/armor/wildman_legendary
 	pants = /obj/item/clothing/under/roguetown/loincloth
 	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
@@ -342,7 +334,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 /mob/living/carbon/human/species/human/northern/psydonite_heretic_legendary/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.psydonite_aggro, TRUE)
 	job = "Psydonite Heretic"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -394,9 +385,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
 
-	update_hair()
-	update_body()
-
 /datum/npc_loadout/armor/psydonite_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/psythorns
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate
@@ -443,7 +431,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 /mob/living/carbon/human/species/human/northern/bogbun_legendary/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.bogbun_aggro, TRUE)
 	job = "Garrison Deserter"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -511,9 +498,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	if(organ_eyes)
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
-
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/bogbun_legendary
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk

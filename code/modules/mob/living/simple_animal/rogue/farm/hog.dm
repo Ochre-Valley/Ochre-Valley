@@ -87,7 +87,7 @@
 	base_intents = list(/datum/intent/simple/headbutt)
 	health = 20
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	maxHealth = 20
 	milkies = FALSE
 	melee_damage_lower = 1
@@ -253,7 +253,7 @@
 	health = 20
 	maxHealth = 20
 	pass_flags = PASSTABLE | PASSMOB
-	mob_size = MOB_SMALL
+	mob_size = MOB_SIZE_SMALL
 	can_buckle = FALSE
 	can_saddle = FALSE
 	melee_damage_lower = 1

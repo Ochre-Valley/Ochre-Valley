@@ -559,6 +559,13 @@
 	color_keys = 3
 	color_key_names = list("Tail", "Underbelly", "Rings")
 
+/datum/sprite_accessory/tail/perrintentacles
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Tentacles, Colored"
+	icon_state = "perrintentacles"
+	color_keys = 1
+	color_key_names = list("Tentacles")
+
 /datum/sprite_accessory/tail/fuzzy
 	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
 	name = "Fuzzy"

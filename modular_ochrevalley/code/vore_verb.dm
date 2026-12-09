@@ -338,9 +338,24 @@
 	if(IsSleeping())
 		to_chat(src,span_warning("You can't do that while sleeping."))
 		return
-	if(!isturf(loc))
-		to_chat(src,span_warning("You need to be on the open ground to do that."))
-		return
+	if(!isturf(loc)) //hiding places are allowed below
+		var/static/list/allowed_vore_locs = list(
+			/obj/structure/haybale,
+			/obj/structure/table,
+			/obj/structure/chair/bench,
+			/obj/structure/bed/rogue,
+			/obj/structure/flora/roguetree/stump/log,
+			/obj/structure/flora/roguegrass/bush,
+			/obj/structure/bookcase,
+		)
+		var/allowed_vore_loc = FALSE
+		for(var/type in allowed_vore_locs)
+			if(istype(loc, type))
+				allowed_vore_loc = TRUE
+				break
+		if(!allowed_vore_loc)
+			to_chat(src,span_warning("You need to be on the open ground to do that."))
+			return
 
 	var/list/potential_targets = list()
 
@@ -1629,10 +1644,7 @@
 	petrification_debug("refresh_icons start: owner=[key_name(human_owner)] override=[petrification_debug_value(petrified_color_override)] old_key=[petrification_debug_value(human_owner.icon_render_key)] body_overlay_len=[petrification_debug_len(human_owner.overlays_standing[BODYPARTS_LAYER])]")
 	petrification_debug_human_state("refresh-before", human_owner)
 	human_owner.icon_render_key = null
-	human_owner.update_body()
-	human_owner.update_hair()
-	human_owner.rebuild_obscured_flags()
-	human_owner.update_body_parts(TRUE, petrified_color_override)
+	human_owner.update_body(TRUE, petrified_color_override)
 	human_owner.update_damage_overlays()
 	human_owner.update_transform()
 	petrification_debug("refresh_icons end: owner=[key_name(human_owner)] new_key=[petrification_debug_value(human_owner.icon_render_key)] body_overlay_len=[petrification_debug_len(human_owner.overlays_standing[BODYPARTS_LAYER])]")
@@ -1644,9 +1656,6 @@
 		return
 	var/petrified_color_override = sanitize_hexcolor(petrified.material_color, 6, TRUE, PETRIFICATION_DEFAULT_COLOR)
 	icon_render_key = null
-	update_body()
-	update_hair()
-	rebuild_obscured_flags()
 	update_inv_wear_id()
 	update_inv_gloves()
 	update_inv_shoes()
@@ -1656,19 +1665,15 @@
 	update_inv_back()
 	update_inv_pants()
 	update_inv_armor()
-	update_inv_pockets()
 	update_inv_neck()
 	update_inv_cloak()
 	update_inv_shirt()
 	update_inv_mouth()
 	update_inv_wrists()
-	update_inv_ears()
-	update_inv_s_store()
 	update_inv_hands()
 	update_inv_handcuffed()
 	update_inv_legcuffed()
-	update_inv_glasses()
-	update_body_parts(TRUE, petrified_color_override)
+	update_body(TRUE, petrified_color_override)
 	update_damage_overlays()
 	update_transform()
 	if(loc)
@@ -1868,8 +1873,6 @@
 		human_owner.clear_petrified_head_vision()
 	petrified_view_head = null
 	human_owner.dna?.species.handle_body(human_owner)
-	human_owner.update_body()
-	human_owner.update_hair()
 	human_owner.update_body_parts(TRUE)
 	appearance_state = null
 

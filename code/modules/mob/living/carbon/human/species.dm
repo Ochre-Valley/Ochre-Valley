@@ -545,12 +545,16 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/datum/organ_dna/new_dna = neworgan.create_organ_dna()
 			C.dna.organ_dna[slot] = new_dna
 
-/datum/species/proc/apply_organ_stuff_species(mob/living/carbon/C) // OV Add
+	C.update_body()
+
+//OV ADD START
+/datum/species/proc/apply_organ_stuff_species(mob/living/carbon/C) // OV Add - Harpy Pre Req
 	var/obj/item/organ/organ
 
 	for(organ in C.internal_organs)
 		if(organ.should_regenerate)
 			organ.Insert(C, TRUE, FALSE)
+//OV ADD END
 
 /datum/species/proc/random_character(mob/living/carbon/human/H)
 	H.real_name = random_name(H.gender,1)
@@ -569,9 +573,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.dna.real_name = H.real_name
 		H.dna.features = get_random_features()
 		H.dna.body_markings = get_random_body_markings(H.dna.features)
-	H.update_body()
-	H.update_hair()
-	H.update_body_parts()
+	H.update_body(TRUE)
 
 
 /datum/species/proc/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
@@ -1270,7 +1272,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 	if(H.gender == FEMALE)
 		H.facial_hairstyle = "Nothing"
 	H.hairstyle = "Bald"
-	H.update_hair()
+	H.rebuild_obscured_flags()
 
 //////////////////
 // ATTACK PROCS //
@@ -2128,7 +2130,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
-						H.update_inv_glasses()
 
 			if(BODY_ZONE_CHEST)
 //				if(H.stat == CONSCIOUS && !I.get_sharpness() && armor_block < 50)

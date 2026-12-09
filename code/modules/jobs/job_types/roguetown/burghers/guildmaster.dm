@@ -71,6 +71,9 @@
 		/datum/skill/combat/firearms = SKILL_LEVEL_JOURNEYMAN //caustic edit
 	)
 	tempo_capable = FALSE
+	subclass_choices = list(
+		/datum/class_choice/guildmaster_wrench,
+	)
 
 /datum/outfit/job/roguetown/guildmaster
 	has_loadout = TRUE
@@ -98,13 +101,6 @@
 		belt = /obj/item/storage/belt/rogue/leather
 		beltl = /obj/item/storage/belt/rogue/pouch/coins/rich
 		beltr = /obj/item/storage/keyring/guildmaster
-		var/wrenches = list("Compact Golden Wrench", "Massive Golden Wrench")
-		var/wrench_choice = tgui_input_list(H, "Choose your wrench.", "SYMBOL OF OFFICE", wrenches)
-		switch(wrench_choice)
-			if("Compact Golden Wrench")
-				r_hand = /obj/item/rogueweapon/contraption/linker/mace/master
-			if("Massive Golden Wrench")
-				r_hand = /obj/item/rogueweapon/contraption/linker/mace/big/master
 	ADD_TRAIT(H, TRAIT_MASTER_CARPENTER, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_MASTER_MASON, TRAIT_GENERIC)
 	if(H.mind)
@@ -112,3 +108,12 @@
 
 /datum/outfit/job/roguetown/guildmaster/choose_loadout(mob/living/carbon/human/H)
 	. = ..()
+
+/datum/class_choice/guildmaster_wrench
+	name = "Wrench"
+	desc = "SYMBOL OF OFFICE"
+	slot = "r_hand"
+	options = list(
+		"Gold-Reinforced Wrench" = /obj/item/rogueweapon/contraption/linker/mace/master,
+		"Massive Gold Wrench" = /obj/item/rogueweapon/contraption/linker/mace/big/master,
+	)

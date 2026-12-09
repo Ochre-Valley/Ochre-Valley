@@ -37,7 +37,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_pyromancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.pyromancer_aggro, TRUE)
 	job = "pyromancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -89,7 +88,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_fulgurmancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.fulgurmancer_aggro, TRUE)
 	job = "fulgurmancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -141,7 +139,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_cryomancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.cryomancer_aggro, TRUE)
 	job = "cryomancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -193,7 +190,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_umbramancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.umbramancer_aggro, TRUE)
 	job = "umbramancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -245,7 +241,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_telomancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.telomancer_aggro, TRUE)
 	job = "telomancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -297,7 +292,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_geomancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.geomancer_aggro, TRUE)
 	job = "geomancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -349,7 +343,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_ferramancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.ferramancer_aggro, TRUE)
 	job = "ferramancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -402,7 +395,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_aeromancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.aeromancer_aggro, TRUE)
 	job = "aeromancer"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -454,7 +446,6 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 
 /mob/living/carbon/human/species/human/northern/legendary_archmage/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.archmage_aggro, TRUE)
 	job = "archmage"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)

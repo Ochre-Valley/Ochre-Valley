@@ -224,6 +224,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	var/firefuel = 0 //add this idiot
 
+	var/tumbles_when_thrown = TRUE
+	var/throw_landing_angle = 0
 	var/thrown_bclass = BCLASS_BLUNT
 
 	var/icon/experimental_inhand = TRUE
@@ -385,11 +387,13 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/update_transform()
 	transform = null
-	if(dropshrink)
-		if(isturf(loc))
-			var/matrix/M = matrix()
-			M.Scale(dropshrink,dropshrink)
-			transform = M
+	if(isturf(loc) && (dropshrink || throw_landing_angle))
+		var/matrix/ground_transform = matrix()
+		if(dropshrink)
+			ground_transform.Scale(dropshrink)
+		if(throw_landing_angle)
+			ground_transform.Turn(throw_landing_angle)
+		transform = ground_transform
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
@@ -965,6 +969,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/dropped(mob/user, silent = FALSE)
 	SHOULD_CALL_PARENT(TRUE)
+	throw_landing_angle = 0
 	end_spin()
 	for(var/X in actions)
 		var/datum/action/A = X
@@ -992,6 +997,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 // called just as an item is picked up (loc is not yet changed)
 /obj/item/proc/pickup(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
+	throw_landing_angle = 0
 	//OV Edit: Don't let item TFed players pick themselves up
 	if(mob_possession == user)
 		return
@@ -1249,16 +1255,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(ishuman(owner))
 		H = owner
 	var/flags = slot_flags
-//	if(flags & ITEM_SLOT_OCLOTHING)
-//		owner.update_inv_wear_suit()
-//	if(flags & ITEM_SLOT_ICLOTHING)
-//		owner.update_inv_w_uniform()
 	if(flags & ITEM_SLOT_GLOVES)
 		owner.update_inv_gloves()
-//	if(flags & ITEM_SLOT_HEAD)
-//		owner.update_inv_glasses()
-//	if(flags & ITEM_SLOT_HEAD)
-//		owner.update_inv_ears()
 	if(flags & ITEM_SLOT_MASK)
 		owner.update_inv_wear_mask()
 	if(flags & ITEM_SLOT_SHOES)
@@ -1915,14 +1913,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	looted = TRUE
 	item_quality = ITEM_QUALITY_LOOTED
-	name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
+	if(!no_looted_prefix) //anti metagame check
+		name = "[ITEM_QUALITY_PREFIX_LOOTED] [name]"
 
 /obj/item/proc/unmark_as_looted()
 	if(!looted)
 		return
 	looted = FALSE
 	item_quality = ITEM_QUALITY_STANDARD
-	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
+	if(!no_looted_prefix) //in case of fuckery
+		name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 // Do not rename the item
 /obj/item/proc/mark_as_worn()
