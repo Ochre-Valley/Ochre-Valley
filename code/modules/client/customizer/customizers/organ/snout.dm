@@ -242,10 +242,11 @@
 		/datum/sprite_accessory/snout/stubby,
 		/datum/sprite_accessory/snout/stubbyalt,
 		/datum/sprite_accessory/snout/vskunk,
-		//OV ADD END
+		//OV ADD START
 		/datum/sprite_accessory/snout/caustic/extra_magus,
 		/datum/sprite_accessory/snout/ochre/gator_snout,
-		//OV ADD START
+		/datum/sprite_accessory/snout/ochre/mandibles,
+		//OV ADD END
 		)
 
 /datum/customizer_choice/organ/snout/anthro/dullahan
@@ -342,6 +343,7 @@
 		//OV ADD START
 		/datum/sprite_accessory/snout/caustic/extra_magus,
 		/datum/sprite_accessory/snout/ochre/gator_snout,
+		/datum/sprite_accessory/snout/ochre/mandibles,
 		//OV ADD END
 		)
 
@@ -439,6 +441,7 @@
 		/datum/sprite_accessory/snout/vskunk,
 		//OV ADD START
 		/datum/sprite_accessory/snout/ochre/gator_snout,
+		/datum/sprite_accessory/snout/ochre/mandibles,
 		//OV ADD END
 		)
 
@@ -499,6 +502,7 @@
 		/datum/sprite_accessory/snout/front/bug,
 		/datum/sprite_accessory/snout/front/bugna,
 		/datum/sprite_accessory/snout/front/pede,
+		/datum/sprite_accessory/snout/ochre/mandibles, // OV Add
 		)
 
 // --- Aasimar Only

@@ -565,4 +565,85 @@
 	icon_state = "perrintentacles"
 	color_keys = 1
 	color_key_names = list("Tentacles")
+
+/datum/sprite_accessory/tail/fuzzy
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Fuzzy"
+	icon_state = "fuzzy"
+
+/datum/sprite_accessory/tail/centipede
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Centipede"
+	icon_state = "centipede"
+	color_keys = 3
+	color_key_names = list("Trunk", "Legs", "Rear Legs")
+
+/datum/sprite_accessory/tail/earwig
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Earwig"
+	icon_state = "earwig"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Pincer")
+
+/datum/sprite_accessory/tail/spider
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider"
+	icon_state = "spider"
+
+/datum/sprite_accessory/tail/spiderscarred
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider (Scarred)"
+	icon_state = "spider_scarred"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Scar")
+
+/datum/sprite_accessory/tail/spiderspotted
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider (Spotted)"
+	icon_state = "spider_spotted"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Spots")
+
+/datum/sprite_accessory/tail/spidertipped
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider (Tipped)"
+	icon_state = "spider_tipped"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Tip")
+
+/datum/sprite_accessory/tail/spidercontour
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider (Contour)"
+	icon_state = "spider_contour"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Contour")
+
+/datum/sprite_accessory/tail/spiderunderbelly
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Spider (Underbelly)"
+	icon_state = "spider_underbelly"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
+/datum/sprite_accessory/tail/waspthread
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Threaded)"
+	icon_state = "wasp_thread"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
+/datum/sprite_accessory/tail/waspstingerless
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Stingerless)"
+	icon_state = "wasp_stingerless"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
+/datum/sprite_accessory/tail/waspstinger
+	icon = 'modular_ochrevalley/icons/mob/tails/tails.dmi'
+	name = "Wasp (Stinger)"
+	icon_state = "wasp_stinger"
+	color_keys = 2
+	color_key_names = list("Abdomen", "Underbelly")
+
 //OV EDIT END

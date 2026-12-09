@@ -54,3 +54,7 @@
 	name = "Gator Snout Head"
 	color_keys = 1
 	color_key_names = list("Head")
+
+/datum/sprite_accessory/snout/ochre/mandibles
+	icon_state = "mandibles"
+	name = "Mandibles"

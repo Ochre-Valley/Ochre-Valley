@@ -220,6 +220,18 @@
 		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
 		/datum/sprite_accessory/tail/large_tails/flagtail,
+		/datum/sprite_accessory/tail/fuzzy, // OV Add
+		/datum/sprite_accessory/tail/centipede, // OV Add
+		/datum/sprite_accessory/tail/earwig, // OV Add
+		/datum/sprite_accessory/tail/spider, // OV Add
+		/datum/sprite_accessory/tail/spiderscarred, // OV Add
+		/datum/sprite_accessory/tail/spiderspotted, // OV Add
+		/datum/sprite_accessory/tail/spidertipped, // OV Add
+		/datum/sprite_accessory/tail/spidercontour, // OV Add
+		/datum/sprite_accessory/tail/spiderunderbelly, // OV Add
+		/datum/sprite_accessory/tail/waspthread, // OV Add
+		/datum/sprite_accessory/tail/waspstinger, // OV Add
+		/datum/sprite_accessory/tail/waspstingerless, // OV Add
 		//Caustic edit
 		/datum/sprite_accessory/tail/tiefling,
 		/datum/sprite_accessory/tail/tiefling/heart,
@@ -278,6 +290,18 @@
 		/datum/sprite_accessory/tail/large_snake_streaked,
 		/datum/sprite_accessory/tail/large_snake_ringed,
 		/datum/sprite_accessory/tail/perrintentacles,
+		/datum/sprite_accessory/tail/fuzzy,
+		/datum/sprite_accessory/tail/centipede,
+		/datum/sprite_accessory/tail/earwig,
+		/datum/sprite_accessory/tail/spider,
+		/datum/sprite_accessory/tail/spiderscarred,
+		/datum/sprite_accessory/tail/spiderspotted,
+		/datum/sprite_accessory/tail/spidertipped,
+		/datum/sprite_accessory/tail/spidercontour,
+		/datum/sprite_accessory/tail/spiderunderbelly,
+		/datum/sprite_accessory/tail/waspthread,
+		/datum/sprite_accessory/tail/waspstinger,
+		/datum/sprite_accessory/tail/waspstingerless,
 		//OV edit end
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
@@ -402,7 +426,19 @@
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
 		/datum/sprite_accessory/tail/rattlesnake,
-		/datum/sprite_accessory/tail/lynx
+		/datum/sprite_accessory/tail/lynx,
+		/datum/sprite_accessory/tail/fuzzy, // OV Add
+		/datum/sprite_accessory/tail/centipede, // OV Add
+		/datum/sprite_accessory/tail/earwig, // OV Add
+		/datum/sprite_accessory/tail/spider, // OV Add
+		/datum/sprite_accessory/tail/spiderscarred, // OV Add
+		/datum/sprite_accessory/tail/spiderspotted, // OV Add
+		/datum/sprite_accessory/tail/spidertipped, // OV Add
+		/datum/sprite_accessory/tail/spidercontour, // OV Add
+		/datum/sprite_accessory/tail/spiderunderbelly, // OV Add
+		/datum/sprite_accessory/tail/waspthread, // OV Add
+		/datum/sprite_accessory/tail/waspstinger, // OV Add
+		/datum/sprite_accessory/tail/waspstingerless, // OV Add
 		)
 	allows_accessory_color_customization = TRUE
 
@@ -573,7 +609,19 @@
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
 		/datum/sprite_accessory/tail/rattlesnake,
-		/datum/sprite_accessory/tail/lynx
+		/datum/sprite_accessory/tail/lynx,
+		/datum/sprite_accessory/tail/fuzzy, // OV Add
+		/datum/sprite_accessory/tail/centipede, // OV Add
+		/datum/sprite_accessory/tail/earwig, // OV Add
+		/datum/sprite_accessory/tail/spider, // OV Add
+		/datum/sprite_accessory/tail/spiderscarred, // OV Add
+		/datum/sprite_accessory/tail/spiderspotted, // OV Add
+		/datum/sprite_accessory/tail/spidertipped, // OV Add
+		/datum/sprite_accessory/tail/spidercontour, // OV Add
+		/datum/sprite_accessory/tail/spiderunderbelly, // OV Add
+		/datum/sprite_accessory/tail/waspthread, // OV Add
+		/datum/sprite_accessory/tail/waspstinger, // OV Add
+		/datum/sprite_accessory/tail/waspstingerless, // OV Add
 		)
 
 //Fluvian
@@ -590,6 +638,18 @@
 	sprite_accessories = list(
 		/datum/sprite_accessory/tail/bee,
 		/datum/sprite_accessory/tail/insect,
+		/datum/sprite_accessory/tail/fuzzy, // OV Add
+		/datum/sprite_accessory/tail/centipede, // OV Add
+		/datum/sprite_accessory/tail/earwig, // OV Add
+		/datum/sprite_accessory/tail/spider, // OV Add
+		/datum/sprite_accessory/tail/spiderscarred, // OV Add
+		/datum/sprite_accessory/tail/spiderspotted, // OV Add
+		/datum/sprite_accessory/tail/spidertipped, // OV Add
+		/datum/sprite_accessory/tail/spidercontour, // OV Add
+		/datum/sprite_accessory/tail/spiderunderbelly, // OV Add
+		/datum/sprite_accessory/tail/waspthread, // OV Add
+		/datum/sprite_accessory/tail/waspstinger, // OV Add
+		/datum/sprite_accessory/tail/waspstingerless, // OV Add
 		)
 
 //Goblin
