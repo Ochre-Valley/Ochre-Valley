@@ -55,13 +55,10 @@
 	else if(delay_time)
 		swallow_time = delay_time
 	else
-		swallow_time = ishuman(prey) ? belly.human_prey_swallow_time : belly.nonhuman_prey_swallow_time
+		swallow_time = ishuman(prey) ? HUMAN_PREY_SWALLOW_TIME : NONHUMAN_PREY_SWALLOW_TIME
 
-	// Their AI should get notified so they can stab us //OV EDIT - Disabled 11.11.26 with AI changes
-	//prey.ai_holder?.react_to_attack(user)
-	//if(istype(prey, /mob/living/simple_animal/hostile/retaliate))
-	//	var/mob/living/simple_animal/hostile/retaliate/retaliatePrey = prey
-	//	retaliatePrey.Retaliate() //OV EDIT END
+	// Their AI should get notified so they can stab us
+	// prey.ai_holder?.react_to_attack(user) // Disabled because of AI rewrite
 
 	//Timer and progress bar
 	if(!do_after(user, swallow_time, target = prey))
