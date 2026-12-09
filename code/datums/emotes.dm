@@ -155,11 +155,19 @@
 		//OV Add Start
 		if(message_origin != user)
 			emotelocation = message_origin
+
+		//do a quick belly check so we know to muffle it and notify what pref we should be using
+		var/isinbelly = FALSE
+		if(isbelly(user.loc))
+			isinbelly = TRUE
+			sound_range = -6 //always try to muffle this a bit even if it's not set to quiet
 		//OV Add End
 
 		//OV edit
 		if(key == "burp" || key == "belch")
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet, pref_toggle = "belch_noises")
+		else if(isinbelly && (key == "painmoan" || key == "painscream" || key == "superagony"))
+			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, ignore_walls = FALSE, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		else
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		//OV edit end
