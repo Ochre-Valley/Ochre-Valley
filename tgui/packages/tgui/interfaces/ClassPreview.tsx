@@ -170,7 +170,11 @@ const Block = (props: { label: string; children: ReactNode }) => (
   </>
 );
 
-const StatLine = (props: { stats: Stat[]; limits?: boolean; end?: boolean }) => (
+const StatLine = (props: {
+  stats: Stat[];
+  limits?: boolean;
+  end?: boolean;
+}) => (
   <div
     style={{
       display: 'flex',
@@ -224,7 +228,9 @@ const Header = (props: {
       </div>
       <div style={{ marginLeft: 'auto', paddingTop: '4px' }}>
         {props.stats.length > 0 && <StatLine stats={props.stats} end />}
-        {props.limits.length > 0 && <StatLine stats={props.limits} limits end />}
+        {props.limits.length > 0 && (
+          <StatLine stats={props.limits} limits end />
+        )}
       </div>
     </div>
     {!!props.tutorial && (

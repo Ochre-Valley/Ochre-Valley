@@ -458,7 +458,8 @@ export const Stockpile = () => {
               <>
                 Goods sold from the market CANNOT be re-exported at the
                 Navigator, the Black Market or the ship crates due to the law
-                against cabotage. Seek Agency from the ATC to use their export license to re-export goods.
+                against cabotage. Seek Agency from the ATC to use their export
+                license to re-export goods.
               </>
             )}
           </div>

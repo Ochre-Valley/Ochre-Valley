@@ -214,8 +214,7 @@ const ComposeView = () => {
   const isHoardRecovery = type === HOARD_RECOVERY_TYPE;
   const isWrit = isBlockade || isHoardRecovery;
   const canProclaim =
-    funding !== 'directive' &&
-    (data.proclamation_types || []).includes(type);
+    funding !== 'directive' && (data.proclamation_types || []).includes(type);
   const useProclaimed = canProclaim && proclaimed;
   const regionHasActiveWrit =
     isWrit && !!region && (data.active_writ_regions || []).includes(region);
@@ -244,8 +243,9 @@ const ComposeView = () => {
     isWrit && region ? data.writ_base_pay?.[type]?.[region] : undefined;
   const writPay = (asProclaimed: boolean) =>
     Math.round(
-      Math.round((writBasePay ?? 0) * (asProclaimed ? data.proclamation_pay_mult : 1)) *
-        bonusMult,
+      Math.round(
+        (writBasePay ?? 0) * (asProclaimed ? data.proclamation_pay_mult : 1),
+      ) * bonusMult,
     );
   const costLabel = topupActive
     ? `${coin(scaledCost - pledgeShortfall)} Pledge + ${coin(pledgeShortfall)} Purse`
