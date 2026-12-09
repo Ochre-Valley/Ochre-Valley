@@ -1,5 +1,0 @@
-author: "SatinIsle"
-delete-after: True
-changes:
-  - bugfix: "Fixes a mistake that applied armour layering changes to all armour rather than just skin armour."
-  - bugfix: "Fixed gold maillekini not hiding breasts"

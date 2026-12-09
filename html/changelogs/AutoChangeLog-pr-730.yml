@@ -1,4 +1,0 @@
-author: "DunnBunV"
-delete-after: True
-changes:
-  - qol: "Snores no longer play from prey that are disconnected while within a predator"

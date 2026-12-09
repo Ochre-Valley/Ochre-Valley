@@ -1,5 +1,0 @@
-author: "Dunn"
-delete-after: True
-changes:
-  - rscadd: "Digestion pain preference now works as a general filter, setting it off should disable overhearing digestion pain noises in general"
-  - qol: "Digestion pain noises try to keep themselves much more quiet, no longer ignoring walls for noise generation and having more limited range. They can be extra quiet to limit observers if vore privacy preferences for either prey or pred are set to subtle."

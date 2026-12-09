@@ -1,5 +1,0 @@
-author: "SomeDeviant"
-delete-after: True
-changes:
-  - rscadd: "Added new AP Sync 12.3.26 to 12.9.26"
-  - rscadd: "Added Hiding Spot Vore Player allowance"

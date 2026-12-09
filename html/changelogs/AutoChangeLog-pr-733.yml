@@ -1,8 +1,0 @@
-author: "Randroid001"
-delete-after: True
-changes:
-  - bugfix: "Venison Loins and Prime Cuts are once again available in the Stockpile!"
-  - balance: "Venison Loins and Prime Cuts are more expensive and less readily supplied than normal Venison/Ribs now."
-  - balance: "Venison Loins and Prime Cuts count as Game Meat, and are affected by blockades in hunting regions."
-  - code_imp: "Minor back-end organization of the Modular OV folder to allow future Stockpile additions more easily."
-  - code_imp: "Added a Modular OV Defines section to the DMI to allow for easier future organization."
