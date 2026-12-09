@@ -24,7 +24,11 @@
 
 	if(!turf_source)
 		return
-
+	//OV add
+	var/vorepain_toggle = FALSE
+	if(isbelly(source.loc))
+		vorepain_toggle = TRUE
+	//OV end
 	//allocate a channel if necessary now so its the same for everyone
 	channel = channel || SSsounds.random_available_channel()
 
@@ -94,6 +98,10 @@
 
 			if(pref_toggle && isnum(pref_toggle))	//We check for its absence, mostly because the default state of relevant prefs here is "ON" rather than off. //OV Edit
 				if(!(M.client?.prefs?.toggles & pref_toggle))
+					continue
+
+			if(vorepain_toggle) //OV add: I don't like needing to add our own special argument either but-
+				if(!M.digest_pain)
 					continue
 
 			var/is_muffled = (M in muffled_listeners)
