@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { DawnForecast } from '../common/DawnForecast';
-import { formatMammon, formatMammon } from '../common/format';
+import { formatMammon } from '../common/format';
 import { MarketBand } from '../common/MarketBand';
 import { MinutesLeft } from '../common/MinutesLeft';
 import {
