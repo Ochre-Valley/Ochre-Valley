@@ -76,3 +76,27 @@ Title: human_hair.dmi
 Icon: hair_drillandbun
 Creator / Copyright: FeyDayDay (Creator) and FerroFop (Commissioner), Created for Ochre Valley
 License: CC BY-SA 3.0
+
+Folder: modular_ochrevalley\icons\mob\tails\tails.dmi
+Title: tails.dmi
+Icon: fuzzy, centipede, earwig, spider, spider_scarred, spider_spotted, spider_tipped, spider_contour, spider_underbelly, wasp_thread, wasp_stingerless, wasp_stinger
+Creator / Copyright: Sweettoothart, Created for Bubberstation, Reshaded for Roguetown
+License: CC BY-SA 3.0
+
+Folder: modular_ochrevalley\icons\mob\sprite_accessory\wings.dmi
+Title: wings.dmi
+Icon: mantis, spider
+Creator / Copyright: Sweettoothart (Spider) and Jinshee (Mantis), Created for Bubberstation, Reshaded for Roguetown
+License: CC BY-SA 3.0
+
+Folder: modular_ochrevalley\icons\mob\sprite_accessory\snouts\snouts.dmi
+Title: snouts.dmi
+Icon: mandibles
+Creator / Copyright: iskawhiskers, Created for NovaSector
+License: CC BY-SA 3.0
+
+Folder: modular_ochrevalley\icons\mob\sprite_accessory\ears\ears.dmi
+Title: ears.dmi
+Icon: floppy
+Creator / Copyright: iskawhiskers, Created for NovaSector
+License: CC BY-SA 3.0

@@ -48,3 +48,7 @@
 	name = "Raptor Beak, Large"
 	color_keys = 1
 	color_key_names = list("Beak")
+
+/datum/sprite_accessory/snout/ochre/mandibles
+	icon_state = "mandibles"
+	name = "Mandibles"
