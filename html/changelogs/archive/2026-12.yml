@@ -212,3 +212,12 @@
         Revert unatomized changes of blood volume regeneration +10 being applied
         below 224 instead of 122 blood volume. NPC and PC should stop standing up way
         more often while supposedly bleeding out.
+2026-12-08:
+  Myrrin:
+    - bugfix: Constructs not being able to use Amythortz.
+    - bugfix: People not being able to bathe with Manabloom Soap, only consume it.
+    - rscadd: Valorian Maid Apron to the loadout menu.
+  SatinIsle:
+    - rscadd: Added new mage legendary mobs
+    - rscadd: Enabled Umbramancy and Aeromancy NPCs.
+    - bugfix: fixed legendary mobs
