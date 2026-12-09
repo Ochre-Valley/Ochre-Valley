@@ -261,6 +261,7 @@
 #include "modular_causticcove\code\__DEFINES\vore_defines.dm"
 #include "modular_causticcove\code\__DEFINES\vore_liquid_defines.dm"
 #include "modular_causticcove\code\__DEFINES\vore_prefs.dm"
+#include "modular_ochrevalley\code\__DEFINES\trade_goods.dm"
 #include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
 //Ochre Modular Defines End
 
@@ -4244,8 +4245,9 @@
 #include "modular_ochrevalley\code\modules\remote_sanctuaries\remote_sanctuaries.dm"
 #include "modular_ochrevalley\code\modules\remote_sanctuaries\sanctuary_data.dm"
 #include "modular_ochrevalley\code\modules\rogueclothes\neck.dm"
-#include "modular_ochrevalley\code\modules\roguetown\stockpile_venisoncuts.dm"
+#include "modular_ochrevalley\code\modules\roguetown\roguestock\stockpile_venisoncuts.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguecrafting\engineering.dm"
+#include "modular_ochrevalley\code\modules\roguetown\roguestock\trade_goods\food_venisoncuts.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguecrafting\roguestructure.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguecrafting\alchemy\alch_cauldron_recipes.dm"
 #include "modular_ochrevalley\code\modules\spells\spell_types\wizard\aeromancy\aeromancy_npc.dm"
