@@ -263,6 +263,7 @@
 	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK
+	flags_inv = HIDEBOOB //OV ADD
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/donator
 	name = "cropped haubergeon"

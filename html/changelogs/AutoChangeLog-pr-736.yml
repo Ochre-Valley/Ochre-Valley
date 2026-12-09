@@ -1,0 +1,7 @@
+author: "Jinshee"
+delete-after: True
+changes:
+  - rscadd: "Added new tails: fuzzy, centipede, earwig, spider, spider_scarred, spider_spotted, spider_tipped, spider_contour, spider_underbelly, wasp_thread, wasp_stingerless, and wasp_stinger"
+  - rscadd: "Added new wings: mantis and spider"
+  - rscadd: "Added new snout: mandibles"
+  - rscadd: "Added new ears: floppy"

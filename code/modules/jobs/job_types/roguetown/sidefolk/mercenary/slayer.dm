@@ -93,7 +93,7 @@
 	repairmsg_continue = "The thick skin cover starts to bulge and repair tears"
 
 /obj/item/clothing/suit/roguetown/armor/manual/pushups/slayer/obj_destruction()
-	visible_message(span_bloody("The dwarf flinches from the blow!"), vision_distance = 3) // visual que for breaking
+	visible_message(span_bloody("They flinch from the blow!"), vision_distance = 3) //OV EDIT - visual que for breaking
 
 //Slayer skin equates to a light maille hauberk layering over chest, limbs, and head (Not neck, ears, face), that regens via pushups.
 
