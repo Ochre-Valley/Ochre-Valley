@@ -1,287 +1,351 @@
 2026-12-01:
   BobProductive:
-  - rscadd: Adds an engineering recipe for climbing gear
+    - rscadd: Adds an engineering recipe for climbing gear
   JustSomeGal:
-  - rscadd: Inquisition ears now must be in-hand to be toggled on/off and send a message
-      to all in sight similar to SCOMstones
+    - rscadd:
+        Inquisition ears now must be in-hand to be toggled on/off and send a message
+        to all in sight similar to SCOMstones
   KatTheFox:
-  - bugfix: Bishop can now cast all their spells, regardless of what amulet type they're
-      wearing.
-  - rscadd: Reworked the entire Painted Path miracleset.
-  - rscadd: Added several new Painter rituals.
-  - balance: Maris are now slightly less bad. Still worse than templar-monks proper,
-      but they should be better at defending the painters now.
-  - bugfix: Fixed SSMapping antag retainer tracking.
-  - bugfix: Fixed a runtime involving dropdel arrows.
-  - bugfix: Fixed a runtime involving resetting spell cooldowns.
-  - bugfix: Fixed a runtime involving simplemobs trying to climb walls.
-  - bugfix: Moving between different types of water - for example, different directions
-      of flowing water or deep/shallow variants of water - will no longer splash loudly.
-  - bugfix: Arc mode swapping altmodes can now turn arc mode off, not just on. This
-      means wyrmfire works properly again, mostly.
+    - bugfix:
+        Bishop can now cast all their spells, regardless of what amulet type they're
+        wearing.
+    - rscadd: Reworked the entire Painted Path miracleset.
+    - rscadd: Added several new Painter rituals.
+    - balance:
+        Maris are now slightly less bad. Still worse than templar-monks proper,
+        but they should be better at defending the painters now.
+    - bugfix: Fixed SSMapping antag retainer tracking.
+    - bugfix: Fixed a runtime involving dropdel arrows.
+    - bugfix: Fixed a runtime involving resetting spell cooldowns.
+    - bugfix: Fixed a runtime involving simplemobs trying to climb walls.
+    - bugfix:
+        Moving between different types of water - for example, different directions
+        of flowing water or deep/shallow variants of water - will no longer splash loudly.
+    - bugfix:
+        Arc mode swapping altmodes can now turn arc mode off, not just on. This
+        means wyrmfire works properly again, mostly.
   NickBelmont:
-  - rscadd: 'New major aspect: Umbramancy'
-  - server: Ochrebot now fetches the date and any holidays for the week on roundstart
-  - rscadd: Conjure Servant spell, with associated scroll and loadout scroll
-  - bugfix: Keep tailwind from being used while grabbed
+    - rscadd: "New major aspect: Umbramancy"
+    - server: Ochrebot now fetches the date and any holidays for the week on roundstart
+    - rscadd: Conjure Servant spell, with associated scroll and loadout scroll
+    - bugfix: Keep tailwind from being used while grabbed
   Quinalion:
-  - bugfix: Jumps target the selected tile instead of the object clicked.
-  - sound: Jumps use a surface-appropriate landing sound on wooden tables, rails and
-      pipes.
-  - rscadd: Wielded scythes can reap multiple nearby crops with the Reap intent.
+    - bugfix: Jumps target the selected tile instead of the object clicked.
+    - sound:
+        Jumps use a surface-appropriate landing sound on wooden tables, rails and
+        pipes.
+    - rscadd: Wielded scythes can reap multiple nearby crops with the Reap intent.
   Rinne:
-  - bugfix: Fixed wolf whistling being broken on female voicepacks
+    - bugfix: Fixed wolf whistling being broken on female voicepacks
   Ryan180602:
-  - rscadd: You can use multiple languages in writing using `,languageprefix(text)`.
+    - rscadd: You can use multiple languages in writing using `,languageprefix(text)`.
   SatinIsle:
-  - admin: Adds an admin resize button to the player effects panel (under admin).
-      This button allows admins to resize people beyond the normal 0.25 to 2.0 limits
-      whilst also applying the proper size cats.
+    - admin:
+        Adds an admin resize button to the player effects panel (under admin).
+        This button allows admins to resize people beyond the normal 0.25 to 2.0 limits
+        whilst also applying the proper size cats.
   SomeDeviant:
-  - rscadd: Added new AP Sync 11.24.26
+    - rscadd: Added new AP Sync 11.24.26
   TankTheBirb:
-  - bugfix: witches had a typo in their arcana skill
+    - bugfix: witches had a typo in their arcana skill
   Voidastra:
-  - rscadd: hypnotic command spell
-  - rscadd: hypnotic command loadout item
-  - rscadd: ' hypnotic command verb to disable all interactions with it'
+    - rscadd: hypnotic command spell
+    - rscadd: hypnotic command loadout item
+    - rscadd: " hypnotic command verb to disable all interactions with it"
   WeNeedMorePhoron:
-  - rscadd: Feinting someone channelling a yellow / red spell guarantee a vulnerable
-      + cancel. This also applies to ferramantic / telegraphed strikes like Macebearer
-      or Ferramantic attacks.
-  - rscadd: Ashes now give a 30 seconds gated message in chat if you scatter them.
-      Eggs also have their message gated. Also changed the grammar of the sentences.
-  - rscadd: Fortune now improves chances of getting good fishes while fishing
-  - rscadd: Restored statpanel's stat explanation made by reen
-  - rscadd: You get a parcel flavored screen alert instead of a letter flavored alert
-      when you receive an estate sack from your estates, preventing you from mistakenly
-      thinking you're popular with the ladies
-  - rscadd: Optimized estates package sending.
-  - rscadd: Food no longer rot inside master of mails.
+    - rscadd:
+        Feinting someone channelling a yellow / red spell guarantee a vulnerable
+        + cancel. This also applies to ferramantic / telegraphed strikes like Macebearer
+        or Ferramantic attacks.
+    - rscadd:
+        Ashes now give a 30 seconds gated message in chat if you scatter them.
+        Eggs also have their message gated. Also changed the grammar of the sentences.
+    - rscadd: Fortune now improves chances of getting good fishes while fishing
+    - rscadd: Restored statpanel's stat explanation made by reen
+    - rscadd:
+        You get a parcel flavored screen alert instead of a letter flavored alert
+        when you receive an estate sack from your estates, preventing you from mistakenly
+        thinking you're popular with the ladies
+    - rscadd: Optimized estates package sending.
+    - rscadd: Food no longer rot inside master of mails.
   awwlie:
-  - rscadd: estoc now has the piercing_lunge as its special
-  - bugfix: fixed up the intent icon_states of the estoc and created a new "thrust"
-      icon.
+    - rscadd: estoc now has the piercing_lunge as its special
+    - bugfix:
+        fixed up the intent icon_states of the estoc and created a new "thrust"
+        icon.
   changelingonberry:
-  - bugfix: Inquisitor gets their missing novice holy skill
+    - bugfix: Inquisitor gets their missing novice holy skill
   dopamiin0:
-  - bugfix: gives a donator access to their item
-  - rscadd: lets them wear it where they want to
+    - bugfix: gives a donator access to their item
+    - rscadd: lets them wear it where they want to
   radarseas:
-  - bugfix: Psytomb entry monks can actually cast now
-  - balance: Psytomb entry monks have no starves anymore or melee-caster AI to fix
-      them making a hundred footstep noises while casting or breaking stuff. The Naledian
-      monks inside that cast and teleport are unchanged.
-  - rscadd: Added and adjusted the end-of-round scores + stats a bit. Most notably
-      god scores are a lot more evened out and lore-accurate to a degree.
-  - rscadd: Added one extra say line to the Xylix's fortune. Because I can.
-  - bugfix: Zizo no longer misleadingly lies about lux extractions being clergy killed
+    - bugfix: Psytomb entry monks can actually cast now
+    - balance:
+        Psytomb entry monks have no starves anymore or melee-caster AI to fix
+        them making a hundred footstep noises while casting or breaking stuff. The Naledian
+        monks inside that cast and teleport are unchanged.
+    - rscadd:
+        Added and adjusted the end-of-round scores + stats a bit. Most notably
+        god scores are a lot more evened out and lore-accurate to a degree.
+    - rscadd: Added one extra say line to the Xylix's fortune. Because I can.
+    - bugfix: Zizo no longer misleadingly lies about lux extractions being clergy killed
 2026-12-02:
   Dunn:
-  - qol: Pityweight system for map votes. Less played maps get an increasing bonus
-      to votes for them, recently played maps suffer a malus to votes for them until
-      they haven't been played in a bit.
+    - qol:
+        Pityweight system for map votes. Less played maps get an increasing bonus
+        to votes for them, recently played maps suffer a malus to votes for them until
+        they haven't been played in a bit.
   FreeStylaLT:
-  - qol: Slowdown status effect tweaked to be less overt.
+    - qol: Slowdown status effect tweaked to be less overt.
   Obengrad:
-  - rscadd: Added the goat/satyr type taur legs to tieflings.
+    - rscadd: Added the goat/satyr type taur legs to tieflings.
   Ollanius:
-  - bugfix: Some minor bits of grammar and capitalization.
-  - refactor: Donator_modkit, donator_fluff_items, enchanting_examples and loadout_donator.dm
-      are now cleaned up. Most now have their modkits and items organized by CKEYs
-      and-or universality, while others had some stuff swapped around.
-  - code_imp: Small note - need to remove Zoe's shovel and Waziac's woaden armor from
-      the shovel.dm + helmet/plate.dms, as a copy's now properly relocated to the
-      donator-specific .dms. Will do in a follow-up PR to avoid explosions, should
-      be good otherwise.
-  - rscadd: Leafed cloaks. (Currently?) CKEY_locked, with the unique ability to change
-      its sprite based on the current server-selected season. RMB to pull down the
-      matching hood.
-  - rscadd: Decorated crossbows. Similarly CKEY-locked. Uses presprited 'bolted' icons
-      as an experiment, to see if this'd look better than the current overlay-specific
-      system we use.
-  - qol: Woad-Blessed morphing elixirs now work with actual Woad Elven armor, inheriting
-      the unique armor values they provide.
-  - qol: Adds more detailed information (in //-preceded comments) to donator-related
-      .dms, to help better guide along newer contributors.
-  - bugfix: Koruu's unique swords should now render, courtesy of some small codetweaks
-      plus restoring a missing wielded sprite.
+    - bugfix: Some minor bits of grammar and capitalization.
+    - refactor:
+        Donator_modkit, donator_fluff_items, enchanting_examples and loadout_donator.dm
+        are now cleaned up. Most now have their modkits and items organized by CKEYs
+        and-or universality, while others had some stuff swapped around.
+    - code_imp:
+        Small note - need to remove Zoe's shovel and Waziac's woaden armor from
+        the shovel.dm + helmet/plate.dms, as a copy's now properly relocated to the
+        donator-specific .dms. Will do in a follow-up PR to avoid explosions, should
+        be good otherwise.
+    - rscadd:
+        Leafed cloaks. (Currently?) CKEY_locked, with the unique ability to change
+        its sprite based on the current server-selected season. RMB to pull down the
+        matching hood.
+    - rscadd:
+        Decorated crossbows. Similarly CKEY-locked. Uses presprited 'bolted' icons
+        as an experiment, to see if this'd look better than the current overlay-specific
+        system we use.
+    - qol:
+        Woad-Blessed morphing elixirs now work with actual Woad Elven armor, inheriting
+        the unique armor values they provide.
+    - qol:
+        Adds more detailed information (in //-preceded comments) to donator-related
+        .dms, to help better guide along newer contributors.
+    - bugfix:
+        Koruu's unique swords should now render, courtesy of some small codetweaks
+        plus restoring a missing wielded sprite.
   Randroid001:
-  - rscadd: Smothered Raspberries, crafted using sugar and raspberries on a table
-  - rscadd: Jellytallow, a Raspberry equivalent to Jamtallow made by frying Smothered
-      Raspberries in tallow
-  - rscadd: Jellytallowed foods, such as toast, bookbread, and buns of all varieties
-      (Normal, Psy, Z, Cross and Deca)
+    - rscadd: Smothered Raspberries, crafted using sugar and raspberries on a table
+    - rscadd:
+        Jellytallow, a Raspberry equivalent to Jamtallow made by frying Smothered
+        Raspberries in tallow
+    - rscadd:
+        Jellytallowed foods, such as toast, bookbread, and buns of all varieties
+        (Normal, Psy, Z, Cross and Deca)
   SatinIsle:
-  - qol: When you put clothing in a skin armour's cosmetic slot, it now inherits the
-      visual coverage (hiding breasts, belly, etc) of the item you layer over it.
-      When removing said clothing, it reverts back to null.
+    - qol:
+        When you put clothing in a skin armour's cosmetic slot, it now inherits the
+        visual coverage (hiding breasts, belly, etc) of the item you layer over it.
+        When removing said clothing, it reverts back to null.
   TeleTubby2:
-  - rscadd: anyone held in hand with a client can now be shaken upside down via new
-      intent, this causes any gold stack on their person to drop one gold each
+    - rscadd:
+        anyone held in hand with a client can now be shaken upside down via new
+        intent, this causes any gold stack on their person to drop one gold each
   Voidastra:
-  - balance: hypnotic command set to 0 budget in loadout
-  - balance: conjure servant set to 0 budget in loadout
+    - balance: hypnotic command set to 0 budget in loadout
+    - balance: conjure servant set to 0 budget in loadout
   WeNeedMorePhoron:
-  - rscadd: Change Commisions issuance to check for roles instead of keys again, and
-      also make it clear only Steward, GD and Regent can access the treasury part
-      and everyone else can only use burgher pledge
-  - rscadd: Reverted telegraphed strikes being guaranteed feint since it already slow
-      you down and lower your parry / dodge.
-  - rscdel: You may now select spells that are on cooldown. Made the combat guide
-      + feint text clearer that you can feint a spell that is being CHARGED.
+    - rscadd:
+        Change Commisions issuance to check for roles instead of keys again, and
+        also make it clear only Steward, GD and Regent can access the treasury part
+        and everyone else can only use burgher pledge
+    - rscadd:
+        Reverted telegraphed strikes being guaranteed feint since it already slow
+        you down and lower your parry / dodge.
+    - rscdel:
+        You may now select spells that are on cooldown. Made the combat guide
+        + feint text clearer that you can feint a spell that is being CHARGED.
   mumblemancer:
-  - image: new hud icons for rebels
-  - image: new rune icons for rune ward
-  - code_imp: redid how curses apply stat reductions, making them more functional!
-  - balance: adjusted some of the numbers for stat-related curses
+    - image: new hud icons for rebels
+    - image: new rune icons for rune ward
+    - code_imp: redid how curses apply stat reductions, making them more functional!
+    - balance: adjusted some of the numbers for stat-related curses
   pontifexminimus2:
-  - rscadd: More lore to drinks.
+    - rscadd: More lore to drinks.
   radarseas:
-  - code_imp: the Psyvault once again is only staffed by hooded monks instead of Naledian
-      warscholars. The sovl of PSYDON, is back. ENDURE with it.
-  - rscdel: non-guardian Psyvault staff no longer use any aggro lines, making them
-      mute outside of spellcasting (necessary for the mobs to function)
+    - code_imp:
+        the Psyvault once again is only staffed by hooded monks instead of Naledian
+        warscholars. The sovl of PSYDON, is back. ENDURE with it.
+    - rscdel:
+        non-guardian Psyvault staff no longer use any aggro lines, making them
+        mute outside of spellcasting (necessary for the mobs to function)
   theXDkidoflol:
-  - qol: You now speak softly instead of shouting when using inanimate TF runes.
+    - qol: You now speak softly instead of shouting when using inanimate TF runes.
 2026-12-04:
   Ryumi:
-  - balance: Gnoll invisibility now lasts 2 minutes, but its cooldown has been raised
-      to 3.
-  - balance: 'Gnolls have "quiet" jump emotes. In other words: The gnoll will hear
-      their own jumps, but nobody around them will except for those who are on the
-      same tile as them.'
-  - balance: All gnolls now have master sneaking.
-  - bugfix: Gnoll invisibility restriction mechanics now only care if the gnoll is
-      invisible. Area restrictions triggering while the gnoll is just sneaking was
-      unintended behavior.
+    - balance:
+        Gnoll invisibility now lasts 2 minutes, but its cooldown has been raised
+        to 3.
+    - balance:
+        'Gnolls have "quiet" jump emotes. In other words: The gnoll will hear
+        their own jumps, but nobody around them will except for those who are on the
+        same tile as them.'
+    - balance: All gnolls now have master sneaking.
+    - bugfix:
+        Gnoll invisibility restriction mechanics now only care if the gnoll is
+        invisible. Area restrictions triggering while the gnoll is just sneaking was
+        unintended behavior.
 2026-12-06:
   Dunn:
-  - qol: Sending stones now show a say indicator over the user's head when they're
-      busy typing in a message.
+    - qol:
+        Sending stones now show a say indicator over the user's head when they're
+        busy typing in a message.
 2026-12-07:
   Ollanius:
-  - bugfix: Should allow VIsored Burgonets to be repaired.
+    - bugfix: Should allow VIsored Burgonets to be repaired.
   WeNeedMorePhoron:
-  - rscdel: Removed divine blast
-  - rscadd: All missionaries regain Divine Bolt again, using the old-ish balance where
-      it is a shittier Arcyne Bolt at 25 damage
-  - balance: Divine Bolt will now refunds 75% devotion when you hit a NPC. This is
-      explicitly stated to be an OOC thing and not supposed to be mentioned in RP.
-  - balance: Remove the massive buff infestation got for PVE
-  - balance: Remove the 4x - 5x damage increase that Pestilent Blade's Pestilent Plague
-      gave vs NPC
-  - rscadd: Revert unatomized changes of blood volume regeneration +10 being applied
-      below 224 instead of 122 blood volume. NPC and PC should stop standing up way
-      more often while supposedly bleeding out.
+    - rscdel: Removed divine blast
+    - rscadd:
+        All missionaries regain Divine Bolt again, using the old-ish balance where
+        it is a shittier Arcyne Bolt at 25 damage
+    - balance:
+        Divine Bolt will now refunds 75% devotion when you hit a NPC. This is
+        explicitly stated to be an OOC thing and not supposed to be mentioned in RP.
+    - balance: Remove the massive buff infestation got for PVE
+    - balance:
+        Remove the 4x - 5x damage increase that Pestilent Blade's Pestilent Plague
+        gave vs NPC
+    - rscadd:
+        Revert unatomized changes of blood volume regeneration +10 being applied
+        below 224 instead of 122 blood volume. NPC and PC should stop standing up way
+        more often while supposedly bleeding out.
 2026-12-08:
   BobProductive:
-  - qol: Changed and clarified climbing gear's mechanics tab
+    - qol: Changed and clarified climbing gear's mechanics tab
   Myrrin:
-  - bugfix: Constructs not being able to use Amythortz.
-  - bugfix: People not being able to bathe with Manabloom Soap, only consume it.
-  - rscadd: Valorian Maid Apron to the loadout menu.
+    - bugfix: Constructs not being able to use Amythortz.
+    - bugfix: People not being able to bathe with Manabloom Soap, only consume it.
+    - rscadd: Valorian Maid Apron to the loadout menu.
   Ryan180602:
-  - rscadd: rossan shield/woadblade donor item resprites by dakken
+    - rscadd: rossan shield/woadblade donor item resprites by dakken
   SatinIsle:
-  - rscadd: Added new mage legendary mobs
-  - rscadd: Enabled Umbramancy and Aeromancy NPCs.
-  - bugfix: fixed legendary mobs
+    - rscadd: Added new mage legendary mobs
+    - rscadd: Enabled Umbramancy and Aeromancy NPCs.
+    - bugfix: fixed legendary mobs
   WeNeedMorePhoron:
-  - rscadd: Agency in ATC allows you to access export license. Export license can
-      be toggled on and off.
-  - rscadd: NPCs will now attempt to dodge out of the wave of projectiles and telegraphed
-      strikes. Their ability to do so is based on the charging time and the speed
-      of a projectile. Things like arrows and crossbow bolts are far less easy to
-      dodge. They will also attempt to proactively strafe.
-  - rscadd: Substantially refactored and redid how NPC voicelines are done so that
-      they appear more intelligent and they will speak out their action. Did I mention
-      they'll call out where they're hitting to make baiting extremely easy.
-  - rscadd: Added NPC tactics level which determine how smartly a NPC fight, independent
-      of their stats now.
-  - rscadd: Migrated over 100+ classes multiple input into a singular choice modal.
-      Most of these modals are mandatory and will reopen on close
-  - rscadd: Moved class preview to a new TGUI based interface with much better and
-      prettier formatting, which also support the newly migrated classes.
-  - rscadd: Changed motto in class selection to match the new lore for Bloak
-  - bugfix: Fixed an issue with vampire lord double counting, and lich improperly
-      removing your old class selection leading to case where you can get miracles
-      as say, a rounstart miracles class or fail to free up job slot
-  - rscadd: Animals are now classified as tiny -> small -> human-sized -> large ->
-      massive. Kicking simple animals in circumstances that knock down human will
-      stun them, according to their size and characteristics, just like normal human.
-  - rscadd: ' Being stunned now have a status effect icon'
-  - rscadd: Blockades now work on a two waves system, and you can call the second
-      wave early. Intermission is 2 minutes from 3 minutes.
-  - rscadd: Finishing a Blockade gives +1 Triumph to every online Steward and Clerk.
-      Triumphs for beating it goes from 1 to 3.
-  - rscadd: Incursion & Perilous reworked to work like the new blockade
-  - rscadd: Notorious healing now respects DNR and also heal to the point of recovery.
-      Changed some flavor texts.
-  - rscadd: Reflavored Veteran contracts as proclamation, and put in the IC fiction
-      of proclaiming you're hunting your enemies openly. This should make it easier
-      to talk about it in a non-gamey way. They also show how much rewards / threats
-      you will get OOCly.
-  - rscadd: Proclaiming a contract will also multiply the amount of threats cleared.
-  - rscadd: Towner contracts may select regions
-  - rscadd: Ending a contract unilaterally with a Merc no longer prevents them from
-      being rehired.
+    - rscadd:
+        Agency in ATC allows you to access export license. Export license can
+        be toggled on and off.
+    - rscadd:
+        NPCs will now attempt to dodge out of the wave of projectiles and telegraphed
+        strikes. Their ability to do so is based on the charging time and the speed
+        of a projectile. Things like arrows and crossbow bolts are far less easy to
+        dodge. They will also attempt to proactively strafe.
+    - rscadd:
+        Substantially refactored and redid how NPC voicelines are done so that
+        they appear more intelligent and they will speak out their action. Did I mention
+        they'll call out where they're hitting to make baiting extremely easy.
+    - rscadd:
+        Added NPC tactics level which determine how smartly a NPC fight, independent
+        of their stats now.
+    - rscadd:
+        Migrated over 100+ classes multiple input into a singular choice modal.
+        Most of these modals are mandatory and will reopen on close
+    - rscadd:
+        Moved class preview to a new TGUI based interface with much better and
+        prettier formatting, which also support the newly migrated classes.
+    - rscadd: Changed motto in class selection to match the new lore for Bloak
+    - bugfix:
+        Fixed an issue with vampire lord double counting, and lich improperly
+        removing your old class selection leading to case where you can get miracles
+        as say, a rounstart miracles class or fail to free up job slot
+    - rscadd:
+        Animals are now classified as tiny -> small -> human-sized -> large ->
+        massive. Kicking simple animals in circumstances that knock down human will
+        stun them, according to their size and characteristics, just like normal human.
+    - rscadd: " Being stunned now have a status effect icon"
+    - rscadd:
+        Blockades now work on a two waves system, and you can call the second
+        wave early. Intermission is 2 minutes from 3 minutes.
+    - rscadd:
+        Finishing a Blockade gives +1 Triumph to every online Steward and Clerk.
+        Triumphs for beating it goes from 1 to 3.
+    - rscadd: Incursion & Perilous reworked to work like the new blockade
+    - rscadd:
+        Notorious healing now respects DNR and also heal to the point of recovery.
+        Changed some flavor texts.
+    - rscadd:
+        Reflavored Veteran contracts as proclamation, and put in the IC fiction
+        of proclaiming you're hunting your enemies openly. This should make it easier
+        to talk about it in a non-gamey way. They also show how much rewards / threats
+        you will get OOCly.
+    - rscadd: Proclaiming a contract will also multiply the amount of threats cleared.
+    - rscadd: Towner contracts may select regions
+    - rscadd:
+        Ending a contract unilaterally with a Merc no longer prevents them from
+        being rehired.
   radarseas:
-  - rscadd: Added Cmode tracks to custom music that aren't added but used on some
-      classes + Some flavour text to most tracks.
-  - bugfix: Hotfixes disguised Matthios amulet
+    - rscadd:
+        Added Cmode tracks to custom music that aren't added but used on some
+        classes + Some flavour text to most tracks.
+    - bugfix: Hotfixes disguised Matthios amulet
 2026-12-09:
   Dunn:
-  - rscadd: Digestion pain preference now works as a general filter, setting it off
-      should disable overhearing digestion pain noises in general
-  - qol: Digestion pain noises try to keep themselves much more quiet, no longer ignoring
-      walls for noise generation and having more limited range. They can be extra
-      quiet to limit observers if vore privacy preferences for either prey or pred
-      are set to subtle.
+    - rscadd:
+        Digestion pain preference now works as a general filter, setting it off
+        should disable overhearing digestion pain noises in general
+    - qol:
+        Digestion pain noises try to keep themselves much more quiet, no longer ignoring
+        walls for noise generation and having more limited range. They can be extra
+        quiet to limit observers if vore privacy preferences for either prey or pred
+        are set to subtle.
   DunnBunV:
-  - qol: Snores no longer play from prey that are disconnected while within a predator
+    - qol: Snores no longer play from prey that are disconnected while within a predator
   Jinshee:
-  - rscadd: 'Added new tails: fuzzy, centipede, earwig, spider, spider_scarred, spider_spotted,
-      spider_tipped, spider_contour, spider_underbelly, wasp_thread, wasp_stingerless,
-      and wasp_stinger'
-  - rscadd: 'Added new wings: mantis and spider'
-  - rscadd: 'Added new snout: mandibles'
-  - rscadd: 'Added new ears: floppy'
+    - rscadd:
+        "Added new tails: fuzzy, centipede, earwig, spider, spider_scarred, spider_spotted,
+        spider_tipped, spider_contour, spider_underbelly, wasp_thread, wasp_stingerless,
+        and wasp_stinger"
+    - rscadd: "Added new wings: mantis and spider"
+    - rscadd: "Added new snout: mandibles"
+    - rscadd: "Added new ears: floppy"
   NickBelmont:
-  - bugfix: Issue where umbral fount not being placable on dense turfs would apply
-      to spells without its same issues
+    - bugfix:
+        Issue where umbral fount not being placable on dense turfs would apply
+        to spells without its same issues
   OrbisAnima:
-  - rscadd: Makes pickaxes able to be held in the back slot.
+    - rscadd: Makes pickaxes able to be held in the back slot.
   Randroid001:
-  - bugfix: Venison Loins and Prime Cuts are once again available in the Stockpile!
-  - balance: Venison Loins and Prime Cuts are more expensive and less readily supplied
-      than normal Venison/Ribs now.
-  - balance: Venison Loins and Prime Cuts count as Game Meat, and are affected by
-      blockades in hunting regions.
-  - code_imp: Minor back-end organization of the Modular OV folder to allow future
-      Stockpile additions more easily.
-  - code_imp: Added a Modular OV Defines section to the DMI to allow for easier future
-      organization.
+    - bugfix: Venison Loins and Prime Cuts are once again available in the Stockpile!
+    - balance:
+        Venison Loins and Prime Cuts are more expensive and less readily supplied
+        than normal Venison/Ribs now.
+    - balance:
+        Venison Loins and Prime Cuts count as Game Meat, and are affected by
+        blockades in hunting regions.
+    - code_imp:
+        Minor back-end organization of the Modular OV folder to allow future
+        Stockpile additions more easily.
+    - code_imp:
+        Added a Modular OV Defines section to the DMI to allow for easier future
+        organization.
   Ryan180602:
-  - bugfix: rossan shield sprite
-  - rscadd: special knuckledusters for ravox church monks
+    - bugfix: rossan shield sprite
+    - rscadd: special knuckledusters for ravox church monks
   SatinIsle:
-  - bugfix: Fixes a mistake that applied armour layering changes to all armour rather
-      than just skin armour.
-  - bugfix: Fixed gold maillekini not hiding breasts
+    - bugfix:
+        Fixes a mistake that applied armour layering changes to all armour rather
+        than just skin armour.
+    - bugfix: Fixed gold maillekini not hiding breasts
   ShadowLarkens:
-  - bugfix: Human rendering should be slightly faster. Please report any sprite oddities.
+    - bugfix: Human rendering should be slightly faster. Please report any sprite oddities.
   SomeDeviant:
-  - rscadd: Added new AP Sync 12.3.26 to 12.9.26
-  - rscadd: Added Hiding Spot Vore Player allowance
+    - rscadd: Added new AP Sync 12.3.26 to 12.9.26
+    - rscadd: Added Hiding Spot Vore Player allowance
   Stutternov:
-  - rscadd: Planks added to stockpile and export economy.
-  - rscadd: Add plank-created alternative of sticks, wood dowels. Can be used as sticks
-      in crafting, and are required in refined crafts.
-  - balance: Logs replaced on some crafting recipes with planks. (Carts, fancy/reinforced
-      turf tiles, good-quality furniture, etc)
+    - rscadd: Planks added to stockpile and export economy.
+    - rscadd:
+        Add plank-created alternative of sticks, wood dowels. Can be used as sticks
+        in crafting, and are required in refined crafts.
+    - balance:
+        Logs replaced on some crafting recipes with planks. (Carts, fancy/reinforced
+        turf tiles, good-quality furniture, etc)
   Voidastra:
-  - rscadd: Added new drop down, Full Description, to every Miracle and a mechanical
-      description for said Miracles
-  - rscadd: Added new entries to Encyclopedia to include Rituals
-  - rscdel: Removed old text in the Miracle spell itself and added it to Full description
+    - rscadd:
+        Added new drop down, Full Description, to every Miracle and a mechanical
+        description for said Miracles
+    - rscadd: Added new entries to Encyclopedia to include Rituals
+    - rscdel: Removed old text in the Miracle spell itself and added it to Full description

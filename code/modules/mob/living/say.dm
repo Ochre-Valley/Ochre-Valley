@@ -271,7 +271,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/atom/movable/message_origin = get_message_origin()
 	if(!message_origin)
 		message_origin = src
-	if(!petrified_speech && D.flags & SIGNLANG)
+	if(!petrified_speech && D?.flags & SIGNLANG)
 		send_speech_sign(message, message_range, message_origin, bubble_type, spans, language, message_mode, original_message)
 	//OV Edit End
 	else
@@ -504,7 +504,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 				continue
 			if(get_dist(potential_listener, src) > message_range) //they're out of range of normal hearing
 				continue // don't check ghostwhisper prefs here, those are for admins
-			if(!is_in_zweb(src.z,potential_listener.z))
+			var/turf/potential_listener_turf = get_turf(potential_listener)
+			if(!is_in_zweb(speaker_turf.z,potential_listener_turf.z))
 				continue
 			listening |= potential_listener
 	// show to admins with ghostears/ghostwhisper on
@@ -517,7 +518,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(get_dist(observer, src) > message_range) //they're out of range of normal hearing
 			if(eavesdropping_modes[message_mode] && !(admin.prefs.chat_toggles & CHAT_GHOSTWHISPER)) //they're whispering and we have hearing whispers at any range off
 				continue
-		if(!is_in_zweb(src.z,observer.z))
+		var/turf/observer_turf = get_turf(observer)
+		if(!is_in_zweb(speaker_turf.z,observer_turf.z))
 			continue
 		listening |= observer
 		admin_listeners[observer] = TRUE
@@ -545,7 +547,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		if(istype(AM, /obj/item/listeningdevice)) // Very evil snowflake code.
 			hearall = TRUE
 		listener_has_ceiling = listener_ceiling && !istransparentturf(listener_ceiling)
-		if(!hearall && !Zs_too && !admin_listeners[AM] && AM.z != src.z)
+		if(!hearall && !Zs_too && !admin_listeners[AM] && speaker_turf.z != listener_turf.z)
 			//OV EDIT START
 			if(!istype(loc, /obj/belly) && !istype(loc, /obj/item/holder/micro) && !istype(AM.loc, /obj/belly) && !istype(AM.loc, /obj/item/holder/micro)) //can't use isbelly because its defined badly here
 				if(listener_turf.z != speaker_turf.z)
