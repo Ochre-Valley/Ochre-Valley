@@ -166,8 +166,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
-	update_body()
 	regenerate_icons()
 
 /datum/outfit/job/roguetown/conjured_goblin/pre_equip(mob/living/carbon/human/H, visualsOnly)

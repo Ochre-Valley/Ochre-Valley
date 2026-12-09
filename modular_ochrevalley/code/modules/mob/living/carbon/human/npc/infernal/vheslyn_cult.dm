@@ -52,8 +52,6 @@ GLOBAL_LIST_INIT(vheslyn_cult_aggro, world.file2list("modular_ochrevalley/string
 		real_name = pick(world.file2list("strings/names/first_female.txt"))
 	else
 		real_name = pick(world.file2list("strings/names/first_male.txt"))
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body
 
 /datum/outfit/job/roguetown/human/northern/infernal_cultist/pre_equip(mob/living/carbon/human/H)

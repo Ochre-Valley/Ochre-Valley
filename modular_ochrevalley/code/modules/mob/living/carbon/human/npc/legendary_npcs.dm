@@ -102,8 +102,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/human/vikingf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/human/vikingm.txt"))
-	update_hair()
-	update_body()
 
 //ORC
 /mob/living/carbon/human/species/orc/orc_legendary
@@ -181,8 +179,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/other/halforcf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/other/halforcm.txt"))
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/orc_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
@@ -283,9 +279,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/human/vikingm.txt"))
 
 	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/natural_armor/dense(src)
-
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/wildman_legendary
 	pants = /obj/item/clothing/under/roguetown/loincloth
@@ -391,9 +384,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	if(organ_eyes)
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
-
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/psydonite_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/psythorns
@@ -508,9 +498,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	if(organ_eyes)
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
-
-	update_hair()
-	update_body()
 
 /datum/npc_loadout/armor/bogbun_legendary
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
