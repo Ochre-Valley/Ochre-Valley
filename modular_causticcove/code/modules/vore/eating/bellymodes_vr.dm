@@ -192,18 +192,18 @@
 				L.Stun(5)
 
 			//Thickbelly flag
-			if((mode_flags & DM_FLAG_THICKBELLY) && !L.muffled) //Caustic - This likely should function like a gag?
-				L.muffled = TRUE
+			// if((mode_flags & DM_FLAG_THICKBELLY) && !L.muffled) //Caustic - This likely should function like a gag?
+			// 	L.muffled = TRUE
 			//Fix muffled sometimes being sticky.
-			else if(!(mode_flags & DM_FLAG_THICKBELLY) && L.muffled)
-				L.muffled = FALSE
+			// else if(!(mode_flags & DM_FLAG_THICKBELLY) && L.muffled)
+			// 	L.muffled = FALSE
 
 			//Force psay
-			if((mode_flags & DM_FLAG_FORCEPSAY) && !L.forced_psay && L.absorbed) //Caustic - This might be 'private say' in any case of PSAY, so subtle 'says'
-				L.forced_psay = TRUE
+			// if((mode_flags & DM_FLAG_FORCEPSAY) && !L.forced_psay && L.absorbed) //Caustic - This might be 'private say' in any case of PSAY, so subtle 'says'
+			// 	L.forced_psay = TRUE
 			//Fix forcepsay sometimes being sticky.
-			else if(!(mode_flags & DM_FLAG_FORCEPSAY) && L.forced_psay)
-				L.forced_psay = FALSE
+			// else if(!(mode_flags & DM_FLAG_FORCEPSAY) && L.forced_psay)
+			// 	L.forced_psay = FALSE
 
 			// Wet flag
 			//if(mode_flags & DM_FLAG_WETTENS)
@@ -397,6 +397,14 @@
 		owner.updateVRPanel()
 	if(isanimal(owner))
 		owner.update_icon()
+
+/obj/belly/proc/send_partial_ui_data(list/data, prey_too = FALSE)
+	if(prey_too)
+		for(var/mob/living/M in belly_surrounding) //Changed to belly_surrounding from contents so updates happen for indirect viewers too
+			M.vorePanel?.send_partial_ui_data(data)
+	if(owner.vore_selected == src)
+		owner.vorePanel?.send_partial_ui_data(data)
+
 
 //OV edit
 /obj/belly/proc/steal_mana(mob/living/L)

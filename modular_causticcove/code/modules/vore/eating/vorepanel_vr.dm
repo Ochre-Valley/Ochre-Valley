@@ -80,6 +80,10 @@
 /datum/vore_look/ui_state(mob/user)
 	return GLOB.tgui_vorepanel_state
 
+/datum/vore_look/proc/send_partial_ui_data(list/data)
+	for(var/datum/tgui/ui in open_uis)
+		ui.send_update(data)
+
 /datum/vore_look/var/static/list/nom_icons
 /datum/vore_look/proc/cached_nom_icon(atom/target)
 	LAZYINITLIST(nom_icons)
@@ -117,6 +121,7 @@
 	)
 	data["min_belly_name"] = BELLIES_NAME_MIN
 	data["max_belly_name"] = BELLIES_NAME_MAX
+	data["max_egg_cycles"] = 10
 
 	return data
 
@@ -159,6 +164,10 @@
 
 			// Selected belly data. TODO, split this into sub data per tab, we don't need all of this at once, ever!
 			data["selected"] = get_selected_data(host)
+
+			// has to be a root data element for partial updates
+			var/obj/belly/selected = host.vore_selected
+			data["partial_selected_egg_cycles"] = selected?.egg_cycles
 
 		if(VORE_INSIDE_TAB)
 			// Content Data
@@ -668,7 +677,7 @@
 			var/belly_choice = params["attribute"]
 			if(!(belly_choice in host.vore_icon_bellies))
 				return FALSE
-			var/newcolor =  input(ui.user, "Choose a color.", host.vore_sprite_color[belly_choice]) as color|null 
+			var/newcolor =  input(ui.user, "Choose a color.", host.vore_sprite_color[belly_choice]) as color|null
 			if(!newcolor)
 				return FALSE
 			host.vore_sprite_color[belly_choice] = newcolor
@@ -830,7 +839,7 @@
 			to_chat(M,span_warning("[host] begins to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
 			to_chat(OB.owner,span_warning("Someone inside you is eating someone else!"))
 
-			sleep(TB.nonhuman_prey_swallow_time) //Can't do after, in a stomach, weird things abound.
+			sleep(NONHUMAN_PREY_SWALLOW_TIME) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
 				to_chat(user,span_warning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
 				to_chat(M,span_warning("[host] manages to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
@@ -988,23 +997,6 @@
 				to_chat(target,span_warning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			return TRUE
-		
-		/*if("Transform")
-			if(host.stat)
-				to_chat(user,span_warning("You can't do that in your state!"))
-				return TRUE
-
-			var/mob/living/carbon/human/H = target
-			if(!istype(H))
-				return FALSE
-
-			if(!H.allow_spontaneous_tf)
-				to_chat(user,span_warning("Your target can't be transformed!"))
-				return FALSE
-
-			var/datum/tgui_module/appearance_changer/vore/V = new(host, H)
-			V.ui_interact(user)
-			return TRUE*/
 
 		if("Reform")
 			if(host.stat)
@@ -1110,6 +1102,7 @@
 				process_options += "Absorb"
 
 			process_options += "Knockout" //Can't think of any mechanical prefs that would restrict this. Even if they are already asleep, you may want to make it permanent.
+			process_options += "Encase in Egg" // 🥚
 
 			if(process_options.len)
 				process_options += "Cancel"
@@ -1136,6 +1129,8 @@
 					return b.instant_absorb(user, ourtarget)
 				if("Knockout")
 					return b.instant_knockout(user, ourtarget)
+				if("Encase in Egg")
+					return b.instant_egg(user, ourtarget)
 				if("Cancel")
 					return FALSE
 		if("Health Check")
