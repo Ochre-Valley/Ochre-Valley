@@ -1644,8 +1644,7 @@
 	petrification_debug("refresh_icons start: owner=[key_name(human_owner)] override=[petrification_debug_value(petrified_color_override)] old_key=[petrification_debug_value(human_owner.icon_render_key)] body_overlay_len=[petrification_debug_len(human_owner.overlays_standing[BODYPARTS_LAYER])]")
 	petrification_debug_human_state("refresh-before", human_owner)
 	human_owner.icon_render_key = null
-	human_owner.rebuild_obscured_flags()
-	human_owner.update_body_parts(TRUE, petrified_color_override)
+	human_owner.update_body(TRUE, petrified_color_override)
 	human_owner.update_damage_overlays()
 	human_owner.update_transform()
 	petrification_debug("refresh_icons end: owner=[key_name(human_owner)] new_key=[petrification_debug_value(human_owner.icon_render_key)] body_overlay_len=[petrification_debug_len(human_owner.overlays_standing[BODYPARTS_LAYER])]")
@@ -1657,7 +1656,6 @@
 		return
 	var/petrified_color_override = sanitize_hexcolor(petrified.material_color, 6, TRUE, PETRIFICATION_DEFAULT_COLOR)
 	icon_render_key = null
-	rebuild_obscured_flags()
 	update_inv_wear_id()
 	update_inv_gloves()
 	update_inv_shoes()
@@ -1675,7 +1673,7 @@
 	update_inv_hands()
 	update_inv_handcuffed()
 	update_inv_legcuffed()
-	update_body_parts(TRUE, petrified_color_override)
+	update_body(TRUE, petrified_color_override)
 	update_damage_overlays()
 	update_transform()
 	if(loc)

@@ -1,7 +1,7 @@
 //! Module for rendering the base naked body of a human.
 
 /// Core function for rendering the body, based on all of our bodyparts layering together.
-/mob/living/carbon/human/update_body_parts(force_redraw = FALSE, petrified_color_override = null)
+/mob/living/carbon/human/update_body_parts(force_redraw = FALSE, petrified_color_override = null) //OV EDIT START
 	var/petrified_render_color
 	var/datum/status_effect/petrified/petrified_status_active = IsPetrified()
 	if(!isnull(petrified_color_override))
@@ -11,8 +11,6 @@
 	if(petrified_render_color)
 		petrification_debug("update_body_parts renderer-tint bypassed: owner=[key_name(src)] requested_render_color=[petrification_debug_value(petrified_render_color)]")
 		petrified_render_color = null
-	if(petrified_status_active || petrified_render_color)
-		petrification_debug("update_body_parts start: owner=[key_name(src)] redraw=[force_redraw] override=[petrification_debug_value(petrified_color_override)] status=[petrified_status_active] render_color=[petrification_debug_value(petrified_render_color)] old_key=[petrification_debug_value(icon_render_key)] bodyparts=[petrification_debug_len(bodyparts)]")
 	//OV Edit End
 
 	// TODO: These should use a cancellable signal
@@ -30,14 +28,8 @@
 	//OV Add Start
 	if(petrified_render_color && !petrified_status_active)
 		icon_render_key += "-petrified-[petrified_render_color]"
-	if(petrified_status_active || petrified_render_color)
-		petrification_debug("update_body_parts key: owner=[key_name(src)] old_key=[petrification_debug_value(oldkey)] new_key=[petrification_debug_value(icon_render_key)] redraw=[force_redraw]")
 	//OV Add End
 	if(oldkey == icon_render_key && !force_redraw)
-		//OV Add Start
-		if(petrified_status_active || petrified_render_color)
-			petrification_debug("update_body_parts return-same-key: owner=[key_name(src)] key=[petrification_debug_value(icon_render_key)]")
-		//OV Add End
 		return
 
 	// TODO: Again, signal
@@ -52,22 +44,12 @@
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		//OV Add Start
 		BP.petrification_render_color = petrified_render_color
-		if(petrified_status_active || petrified_render_color)
-			petrification_debug("update_body_parts update_limb-before: owner=[key_name(src)] [petrification_debug_bodypart_summary(BP)]")
 		//OV Add End
 		BP.update_limb()
-		//OV Add Start
-		if(petrified_status_active || petrified_render_color)
-			petrification_debug("update_body_parts update_limb-after: owner=[key_name(src)] [petrification_debug_bodypart_summary(BP)]")
-		//OV Add End
 
 	// We may have cached this render_key's state before, so we can reload from that saved state.
 	if(!force_redraw)
 		if(limb_icon_cache[icon_render_key])
-			//OV Add Start
-			if(petrified_status_active || petrified_render_color)
-				petrification_debug("update_body_parts cache-hit: owner=[key_name(src)] key=[petrification_debug_value(icon_render_key)] cache_len=[petrification_debug_len(limb_icon_cache[icon_render_key])]")
-			//OV Add End
 			load_limb_from_cache()
 			return
 
@@ -93,10 +75,6 @@
 			new_limbs += BP.get_limb_icon(hideaux = hideaux)
 		else
 			new_limbs += BP.get_limb_icon()
-		//OV Add Start
-		if(petrified_status_active || petrified_render_color)
-			petrification_debug("update_body_parts generated-bodypart: owner=[key_name(src)] zone=[BP.body_zone] new_limbs_len=[petrification_debug_len(new_limbs)]")
-		//OV Add End
 
 	// TODO: This should either be a species helper, or part of limb icon code with special ooze limbs.
 	if(isooze(src))
@@ -109,17 +87,8 @@
 		if(!color_shift?.shifting)
 			limb_icon_cache[icon_render_key] = new_limbs
 
-		//OV Add Start
-		if(petrified_status_active || petrified_render_color)
-			petrification_debug("update_body_parts cache-store: owner=[key_name(src)] key=[petrification_debug_value(icon_render_key)] new_limbs=[petrification_debug_len(new_limbs)]")
-		//OV Add End
-
 	apply_overlay(BODYPARTS_LAYER)
 	update_damage_overlays()
-	//OV Add Start
-	if(petrified_status_active || petrified_render_color)
-		petrification_debug("update_body_parts end: owner=[key_name(src)] key=[petrification_debug_value(icon_render_key)] overlay_len=[petrification_debug_len(overlays_standing[BODYPARTS_LAYER])] new_limbs=[petrification_debug_len(new_limbs)]")
-	// OV Add End
 
 // Produces a render caching key based on the human's limb state
 /mob/living/carbon/human/generate_icon_render_key()

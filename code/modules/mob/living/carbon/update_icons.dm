@@ -428,7 +428,7 @@
 	. = list()
 
 
-/mob/living/carbon/update_body(redraw = FALSE)
+/mob/living/carbon/update_body(redraw = FALSE, petrified_color_override = null)
 	update_body_parts(redraw)
 
 /mob/living/carbon/proc/update_body_parts(redraw = FALSE)
