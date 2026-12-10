@@ -47,7 +47,6 @@
 	beltl = /obj/item/storage/magebag/witch
 	pants = /obj/item/clothing/under/roguetown/trou
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
-	neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god. which unfortunately gives it to old magick but the new system wasn't really intended to work like this
 
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
@@ -83,6 +82,7 @@
 			D.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WITCH, devotion_limit = CLERIC_REQ_2)
 			D.max_devotion *= 0.5
 			backr = /obj/item/rogueweapon/woodstaff/quarterstaff // OV Edit - godsblood gets a poking stick to go with their new staff skill
+			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
 			if (istype (H.patron, /datum/patron/inhumen/zizo))
 				if(H.mind)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
@@ -98,6 +98,7 @@
 			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV EDIT - now handled in the parent class
 			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE) OV edit - now handled in the parent class
 			backr = choose_implement(H, "lesser") // OV Edit - give mystagogues the choice of a magic staff because the qstaff impairs their magic
+			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5))
 			if (H.age == AGE_OLD)
@@ -145,13 +146,13 @@
 			"backpack_contents" = list(
 				/obj/item/trans_table_upgrade = 1
 			),
-			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the main class
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the switch case thing
 		),
 		"Mystagogue" = list(
 			"skills" = list(
 				/datum/skill/magic/holy = SKILL_LEVEL_NOVICE, //OV edit - modernization, moves class specific skill adjustments out of the mind setup procs
 			),
-			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc main class
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the switch case thing
 			"backpack_contents" = list(
 				/obj/item/rogueweapon/spellbook = 1,
 				/obj/item/chalk = 1,
