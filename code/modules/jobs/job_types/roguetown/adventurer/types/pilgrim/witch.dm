@@ -33,6 +33,8 @@
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
 
+	extra_context = "This class has access to three subclasses. Old magick, a full mage with no access to miracles. Godsblood, a T2 miracle caster with no access to magick. And Mystagogue, a hybrid miracle-magick caster with T1 miracles, a poke spell, lesser miracle + blood transfer, a minor aspect, and utilities." //OV Edit - Added the extra context because oh boy does this class need it
+
 /datum/outfit/job/roguetown/adventurer/witch/pre_equip(mob/living/carbon/human/H)
 	..()
 	head = /obj/item/clothing/head/roguetown/witchhat
@@ -45,6 +47,7 @@
 	beltl = /obj/item/storage/magebag/witch
 	pants = /obj/item/clothing/under/roguetown/trou
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
+	neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god. which unfortunately gives it to old magick but the new system wasn't really intended to work like this
 
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
@@ -67,8 +70,8 @@
 
 	switch(answers["Witch Type"])
 		if("Old Magick")
-			ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
+			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV Edit - Now handled in main class
+			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Now handled in main class
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
 			if (H.age == AGE_OLD)
@@ -76,9 +79,10 @@
 		if("Godsblood")
 			//miracle witch: capped at t2 miracles. cannot pray to regain devo, but has high innate regen because of it (2 instead of 1 from major)
 			var/datum/devotion/D = new /datum/devotion/(H, H.patron)
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_APPRENTICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Moved to the new setup datum stuff
 			D.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WITCH, devotion_limit = CLERIC_REQ_2)
 			D.max_devotion *= 0.5
+			backr = /obj/item/rogueweapon/woodstaff/quarterstaff // OV Edit - godsblood gets a poking stick to go with their new staff skill
 			if (istype (H.patron, /datum/patron/inhumen/zizo))
 				if(H.mind)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
@@ -88,11 +92,12 @@
 		if("Mystagogue")
 			// hybrid arcane/holy witch with t1 arcane and t1 miracles
 			var/datum/devotion/D = new /datum/devotion/(H, H.patron)
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE) OV Edit - moved to new setup datum stuff
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1)
 			D.max_devotion *= 0.5
 			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV EDIT - now handled in the parent class
 			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE) OV edit - now handled in the parent class
+			backr = choose_implement(H, "lesser") // OV Edit - give mystagogues the choice of a magic staff because the qstaff impairs their magic
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5))
 			if (H.age == AGE_OLD)
@@ -125,7 +130,7 @@
 		"Old Magick" = list(
 			"skills" = list(
 				/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
-				/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN,
+				// /datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, OV Edit - moved to the parent class. Not like this was giving them expert or anything but its redundant with our changes
 			),
 			"backpack_contents" = list(
 				/obj/item/rogueweapon/spellbook = 1,
@@ -134,10 +139,19 @@
 			),
 		),
 		"Godsblood" = list(
-			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
+			"skills" = list(
+				/datum/skill/magic/holy = SKILL_LEVEL_APPRENTICE, //OV edit - modernization, moves class specific skill adjustments out of the mind setup procs
+			),
+			"backpack_contents" = list(
+				/obj/item/trans_table_upgrade = 1
+			),
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the main class
 		),
 		"Mystagogue" = list(
-			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
+			"skills" = list(
+				/datum/skill/magic/holy = SKILL_LEVEL_NOVICE, //OV edit - modernization, moves class specific skill adjustments out of the mind setup procs
+			),
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc main class
 			"backpack_contents" = list(
 				/obj/item/rogueweapon/spellbook = 1,
 				/obj/item/chalk = 1,
