@@ -62,13 +62,7 @@ const estimateHeight = (question: Question) => {
 
 export const ChoicesInputModal = () => {
   const { act, data } = useBackend<Data>();
-  const {
-    title,
-    message,
-    questions = [],
-    answers = {},
-    errors = {},
-  } = data;
+  const { title, message, questions = [], answers = {}, errors = {} } = data;
 
   const [texts, setTexts] = useState<Record<string, string>>(() =>
     Object.fromEntries(
@@ -118,7 +112,9 @@ export const ChoicesInputModal = () => {
               </div>
               <div style={{ flex: 1 }}>
                 {!!question.desc && (
-                  <div style={{ ...noteStyle, marginTop: 0, marginBottom: '3px' }}>
+                  <div
+                    style={{ ...noteStyle, marginTop: 0, marginBottom: '3px' }}
+                  >
                     {question.desc}
                   </div>
                 )}

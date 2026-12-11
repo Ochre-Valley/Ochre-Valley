@@ -441,7 +441,6 @@ export const TownerPostingPanel = () => {
           </div>
         </>
       )}
-
     </div>
   );
 };

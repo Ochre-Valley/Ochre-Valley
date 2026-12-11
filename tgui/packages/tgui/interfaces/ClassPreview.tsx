@@ -3,6 +3,7 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeText } from '../sanitize';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -24,6 +25,7 @@ import {
 type Stat = { name: string; value: number };
 type Skill = { name: string; rank: number; level: string; combat: boolean };
 type Trait = { name: string; desc: string | null };
+type Spell = { name: string; desc: string | null };
 type ChoiceOption = { name: string; summary: string | null };
 type Choice = { name: string; desc: string | null; options: ChoiceOption[] };
 
@@ -56,7 +58,7 @@ type ClassEntry = {
   traits: Trait[];
   skills: Skill[];
   languages: string[];
-  spells: string[];
+  spells: Spell[];
   virtues: string[];
   stashed_items: string[];
   aspects: Aspects | null;
@@ -168,7 +170,11 @@ const Block = (props: { label: string; children: ReactNode }) => (
   </>
 );
 
-const StatLine = (props: { stats: Stat[]; limits?: boolean; end?: boolean }) => (
+const StatLine = (props: {
+  stats: Stat[];
+  limits?: boolean;
+  end?: boolean;
+}) => (
   <div
     style={{
       display: 'flex',
@@ -222,7 +228,9 @@ const Header = (props: {
       </div>
       <div style={{ marginLeft: 'auto', paddingTop: '4px' }}>
         {props.stats.length > 0 && <StatLine stats={props.stats} end />}
-        {props.limits.length > 0 && <StatLine stats={props.limits} limits end />}
+        {props.limits.length > 0 && (
+          <StatLine stats={props.limits} limits end />
+        )}
       </div>
     </div>
     {!!props.tutorial && (
@@ -279,6 +287,29 @@ const TraitList = (props: { traits: Trait[] }) => (
     ))}
   </>
 );
+
+const SpellRow = (props: { spell: Spell }) => {
+  const { spell } = props;
+  const [open, setOpen] = useState(false);
+  if (!spell.desc) {
+    return <div>{spell.name}</div>;
+  }
+  return (
+    <div>
+      <div style={{ cursor: 'pointer' }} onClick={() => setOpen(!open)}>
+        {spell.name}{' '}
+        <span style={{ color: INK_FAINT }}>{open ? '▾' : '▸'}</span>
+      </div>
+      {open && (
+        <div
+          style={{ ...noteStyle, paddingLeft: '10px' }}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
+          dangerouslySetInnerHTML={{ __html: sanitizeText(spell.desc) }}
+        />
+      )}
+    </div>
+  );
+};
 
 const ChoiceList = (props: { choices: Choice[] }) => (
   <>
@@ -410,8 +441,16 @@ const ClassPage = (props: { entry: ClassEntry; job: JobEntry | null }) => {
       </Block>,
     );
   }
+  if (entry.spells.length > 0) {
+    blocks.push(
+      <Block key="spells" label="Spells">
+        {entry.spells.map((spell) => (
+          <SpellRow key={spell.name} spell={spell} />
+        ))}
+      </Block>,
+    );
+  }
   const lists: [string, string[]][] = [
-    ['Spells', entry.spells],
     ['Virtues', entry.virtues],
     ['Languages', entry.languages],
     ['Stashed', entry.stashed_items],

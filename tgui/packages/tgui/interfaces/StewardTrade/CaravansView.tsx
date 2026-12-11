@@ -148,14 +148,8 @@ export const CaravansView = (props: { data: Data }) => {
     });
   }, [requestRef, offerRef, tributeId]);
 
-  const {
-    fleet,
-    home,
-    rented,
-    trips,
-    remembered_left,
-    remembered_minutes,
-  } = data.caravans;
+  const { fleet, home, rented, trips, remembered_left, remembered_minutes } =
+    data.caravans;
   const goodName: Namer = (id) => data.good_catalog[id]?.name ?? id;
   const regionName: Namer = (id) => data.region_catalog[id]?.name ?? id;
   const sequestered = !!data.sequestration?.active;

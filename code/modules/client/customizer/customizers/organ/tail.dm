@@ -81,6 +81,9 @@
 		/datum/sprite_accessory/tail/lizard/dtiger,
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		)
 
 /datum/customizer/organ/tail/axian
@@ -110,6 +113,7 @@
 		/datum/sprite_accessory/tail/tiefling/spear,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
@@ -118,7 +122,7 @@
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
 		/datum/sprite_accessory/tail/murid_dormouse,
-		/datum/sprite_accessory/tail/guilmon
+		/datum/sprite_accessory/tail/guilmon,
 		)
 
 /datum/customizer/organ/tail/demihuman
@@ -216,10 +220,11 @@
 		/datum/sprite_accessory/tail/zorzor,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
+		/datum/sprite_accessory/tail/large_tails/flagtail,
 		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
-		/datum/sprite_accessory/tail/large_tails/flagtail,
 		/datum/sprite_accessory/tail/fuzzy, // OV Add
 		/datum/sprite_accessory/tail/centipede, // OV Add
 		/datum/sprite_accessory/tail/earwig, // OV Add
@@ -348,6 +353,7 @@
 		/datum/sprite_accessory/tail/zorzor,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
 		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
@@ -426,6 +432,9 @@
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
 		/datum/sprite_accessory/tail/rattlesnake,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/lynx,
 		/datum/sprite_accessory/tail/fuzzy, // OV Add
 		/datum/sprite_accessory/tail/centipede, // OV Add
@@ -608,6 +617,9 @@
 		/datum/sprite_accessory/tail/lizard/dtiger,
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/rattlesnake,
 		/datum/sprite_accessory/tail/lynx,
 		/datum/sprite_accessory/tail/fuzzy, // OV Add

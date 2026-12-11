@@ -237,10 +237,14 @@
 
 	var/atom/drop_location = owner.drop_location()
 	var/mob/living/carbon/was_owner = owner
+	if(was_owner.mind || was_owner.last_mind || was_owner.ckey)
+		from_player = TRUE
+
 	// OV Edit Start
 	if(!original_owner)
 		original_owner = was_owner
 	// OV Edit End
+
 	update_limb(dropping_limb = TRUE)
 
 	if(length(wounds))

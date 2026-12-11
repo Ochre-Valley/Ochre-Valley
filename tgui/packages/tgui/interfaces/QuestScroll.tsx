@@ -137,7 +137,9 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {hasBlockadeTimer && !!data.blockade_can_call_wave && (
         <div style={marginaliaLine}>
-          <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
+          <Button onClick={() => act('call_wave')}>
+            Provoke the next group of enemies
+          </Button>
         </div>
       )}
       {hasHuntTimer && (
