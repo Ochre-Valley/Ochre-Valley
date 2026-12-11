@@ -1,27 +1,27 @@
 GLOBAL_LIST_INIT(gurgled_overlays, list(
-								"green" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "green"),
-								"white" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "white"),
-								"black" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "black"),
-								"grey" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "grey"),
-								"yellow" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "yellow"),
-								"red" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "red"),
-								"blue" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "blue"),
-								"orange" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "orange"),
-								"purple" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "purple"),
-								"lime" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "lime"),
-								"brown" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "brown"),
-								"darkred" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "darkred"),
-								"cyan" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "cyan"),
-								"beige" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "beige"),
-								"pink" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "pink")
-								))
+	"green" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "green"),
+	"white" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "white"),
+	"black" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "black"),
+	"grey" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "grey"),
+	"yellow" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "yellow"),
+	"red" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "red"),
+	"blue" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "blue"),
+	"orange" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "orange"),
+	"purple" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "purple"),
+	"lime" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "lime"),
+	"brown" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "brown"),
+	"darkred" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "darkred"),
+	"cyan" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "cyan"),
+	"beige" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "beige"),
+	"pink" = icon('modular_causticcove/icons/effects/sludgeoverlay_vr.dmi', icon_state = "pink")
+))
 
 /obj/item/proc/gurgle_contaminate(atom/movable/item_storage = null, contamination_flavor = "Generic", contamination_color = "green")
 	if(!can_gurgle())
 		return FALSE
 
 	if(gurgled && !(gurgled_color == contamination_color))
-		wash_atom(src,CLEAN_STRONG)
+		wash_atom(src, CLEAN_STRONG)
 
 	if(!gurgled)
 		gurgled = TRUE
@@ -32,14 +32,6 @@ GLOBAL_LIST_INIT(gurgled_overlays, list(
 		if(!isbelly(src.loc)) //Moved non-worn overlay stuff to belly_obj_vr.dm Exited proc. No need to add overlays to things that won't make it out.
 			src.LoadComponent(/datum/component/decal/contamination, _color=gurgleflavor, _flavor=contamination_flavor)
 
-		//add_overlay(GLOB.gurgled_overlays[gurgled_color]) //Caustic TODO - Change this from an Overlay to a Decal like Blood is. /datum/component/decal/blood This might be why it doesn't work?
-
-		//cleanname = src.name
-		//cleandesc = src.desc
-		//name = "[gurgleflavor] [cleanname]"
-		//desc = "[cleandesc] It seems to be covered in ominously foul residue and needs a wash."
-//		for(var/obj/item/O in contents)			//Yeah, no. This contaminates stuff that should never be contaminated in places that should not be reached. Handle it for specific cases instead.
-//			O.gurgle_contaminate(item_storage, contamination_flavor, contamination_color)
 		return TRUE
 
 /obj/item/proc/can_gurgle() //Caustic - Perhaps an item blacklist to prevent it from getting contaminated here?
@@ -56,7 +48,7 @@ GLOBAL_LIST_INIT(gurgled_overlays, list(
 /obj/item/reagent_containers/food/gurgle_contaminate(var/atom/movable/item_storage = null)
 	return FALSE
 
-/obj/item/storage/vore_egg/gurgle_contaminate(var/atom/movable/item_storage = null)
+/obj/item/vore_egg/gurgle_contaminate(var/atom/movable/item_storage = null)
 	return FALSE
 
 /obj/item/holder/gurgle_contaminate(var/atom/movable/item_storage = null)
