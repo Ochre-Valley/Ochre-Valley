@@ -35,7 +35,7 @@
 /datum/sex_action/sex/other/thighsmother/get_finish_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)
 	var/do_subtle = sex_session.doing_subtly
-	REMOVE_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
+	REMOVE_TRAIT(target, TRAIT_MUTE, TRAIT_GENERIC)
 	REMOVE_TRAIT(target, TRAIT_SPELLCOCKBLOCK, TRAIT_GENERIC)
 	return span_warning("[user] [do_subtle ? "subtly " : ""]pulls [target]'s head out from inbetween [user.p_their()] thighs.")
 
