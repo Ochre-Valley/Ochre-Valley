@@ -13,7 +13,7 @@
 	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
-	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE, TRAIT_LEYLINE_ATTUNEMENT) //OV EDIT - added Arcyne so that all witches can do transmutation rather than just the two magick ones. Also added small amount of utility magic to Godsblood--equivalent to having the arcyne potential virtue, and leyline attunement so all the witches can do enchanting, in theory.
+	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE, TRAIT_LEYLINE_ATTUNEMENT) //OV EDIT - added Leyline Attunement so that all witches can do transmutation rather than just the two magick ones. Also added small amount of utility magic to Godsblood--equivalent to having the arcyne potential virtue, and leyline attunement so all the witches can do enchanting, in theory.
 	townie_contract_gate_exempt = TRUE
 	subclass_stats = list(
 		STATKEY_INT = 3,
