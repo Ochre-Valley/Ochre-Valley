@@ -784,7 +784,7 @@
 								GLOB.cursedsamples += ", [I.paired.subject.mind]"
 							else
 								GLOB.cursedsamples += "[I.paired.subject.mind]"
-					else if (second_fp_chance && prob(mistake/((HAS_TRAIT(I.paired.subject, TRAIT_VAMP_BITTEN) || I.paired.subject.has_flaw(/datum/charflaw/sullied) || HAS_TRAIT(I.paired.subject, TRAIT_LYFE_DRINK)) ? 2 : 4))) //OV EDIT- add hemovores to mistake chance
+					else if (second_fp_chance && prob(mistake/((HAS_TRAIT(I.paired.subject, TRAIT_VAMP_BITTEN) || I.paired.subject.has_flaw(/datum/charflaw/sullied) || I.paired.subject.has_flaw(/datum/charflaw/sullied)	|| HAS_TRAIT(I.paired.subject, TRAIT_LYFE_DRINK)) ? 2 : 4))) //OV EDIT- add hemovores to mistake chance
 						if(HAS_TRAIT(I.paired.subject.mind, TRAIT_CBLOOD))
 							stopfarming = TRUE
 						if(!stopfarming)
