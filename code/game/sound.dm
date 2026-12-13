@@ -482,6 +482,15 @@
 							'sound/items/jinglebell3.ogg',
 							'sound/items/jinglebell4.ogg',
 							)
+			//OV Edit
+			if(SFX_COWBELL)
+				soundin = pick(
+							'modular_ochrevalley/sounds/cowbell/cowbell 1.ogg',
+							'modular_ochrevalley/sounds/cowbell/cowbell 2.ogg',
+							'modular_ochrevalley/sounds/cowbell/cowbell 3.ogg',
+							'modular_ochrevalley/sounds/cowbell/cowbell 4.ogg',
+							)
+			//OV Edit end
 			if(SFX_WOOD_ARMOR)
 				soundin = pick(
 							'sound/foley/footsteps/armor/woodarmor (1).ogg',

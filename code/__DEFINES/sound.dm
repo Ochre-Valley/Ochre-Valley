@@ -195,6 +195,7 @@
 #define SFX_PLATE_STEP	"plate_step"
 #define SFX_PLATE_COAT_STEP "plate_coat_step"
 #define SFX_JINGLE_BELLS "jingle_bells"
+#define SFX_COWBELL "cowbell" //OV Edit
 #define SFX_WOOD_ARMOR "wood_armor"
 #define SFX_HEELS	"heels"
 #define SFX_TRICK "trick"

@@ -8,5 +8,5 @@
 
 /obj/item/clothing/neck/roguetown/collar/cow_collar/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_COWBELL)
 
