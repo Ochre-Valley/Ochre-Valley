@@ -324,3 +324,4 @@ GLOBAL_LIST_INIT(dendor_touched_animals, list(
 
 /datum/charflaw/feyblood/on_mob_creation(mob/user)
 	ADD_TRAIT(user, TRAIT_LESSER_FAE, TRAIT_GENERIC)
+	ADD_TRAIT(user, TRAIT_IRON_WEAK, TRAIT_GENERIC)
