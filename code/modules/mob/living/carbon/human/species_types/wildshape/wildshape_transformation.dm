@@ -45,9 +45,7 @@
 	icon = null
 	var/oldinv = invisibility
 	invisibility = INVISIBILITY_MAXIMUM
-	cmode = FALSE
-	if(client)
-		SSdroning.play_area_sound(get_area(src), client)
+	set_cmode(FALSE)
 
 	var/mob/living/carbon/human/species/wildshape/W = new shapepath(loc) //We crate a new mob for the wildshaping player to inhabit
 
@@ -57,7 +55,14 @@
 	W.stored_mob = src
 	W.cmode_music = 'sound/music/cmode/garrison/combat_warden.ogg'
 	playsound(W.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
-	//W.spawn_gibs(FALSE) //Caustic Edit - Turned off the gibs on Wildshaping
+	if (W.dna.species?.gibs_on_shapeshift)
+		playsound(W.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
+		W.spawn_gibs(FALSE)
+	if (TRAIT_DODGEEXPERT in W.dna.species?.inherent_traits)
+		W.d_intent = INTENT_DODGE
+	else
+		W.d_intent = INTENT_PARRY
+	playsound(W.loc, 'sound/body/shapeshift-start.ogg', 100, FALSE, 3)
 	src.forceMove(W)
 	// re-equip our stored neck and ring items, if we have them
 	if (stored_ring)
