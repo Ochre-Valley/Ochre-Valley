@@ -66,7 +66,7 @@
 	if(!.)
 		return
 	orb_visuals = list()
-	RegisterSignals(owner, list(COMSIG_MOB_ITEM_BEING_ATTACKED, COMSIG_MOB_ATTACKED_BY_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_WAS_ATTACKED), PROC_REF(on_struck))
+	RegisterSignals(owner, list(COMSIG_MOB_ITEM_BEING_ATTACKED, COMSIG_MOB_ATTACKED_BY_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_WAS_ATTACKED, COMSIG_ATOM_ATTACK_ANIMAL), PROC_REF(on_struck))
 	for(var/i in 1 to orbs)
 		var/obj/effect/aqueous_barrier_orb/orb = new()
 		orb_visuals += orb
@@ -109,7 +109,7 @@
 		owner.remove_status_effect(/datum/status_effect/buff/aqueous_barrier)
 
 /datum/status_effect/buff/aqueous_barrier/on_remove()
-	UnregisterSignal(owner, list(COMSIG_MOB_ITEM_BEING_ATTACKED, COMSIG_MOB_ATTACKED_BY_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_WAS_ATTACKED))
+	UnregisterSignal(owner, list(COMSIG_MOB_ITEM_BEING_ATTACKED, COMSIG_MOB_ATTACKED_BY_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_WAS_ATTACKED, COMSIG_ATOM_ATTACK_ANIMAL))
 	for(var/obj/effect/orb in orb_visuals)
 		if(owner)
 			owner.vis_contents -= orb
