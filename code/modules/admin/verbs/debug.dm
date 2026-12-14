@@ -750,13 +750,15 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 			advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
 				actual_outfit = advclass_datum.outfit
-
+	//OV Delete: Do this later!
+	/*
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
 		H.equipOutfit(actual_outfit)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
-
+	*/
+	//OV Delete End
 	// Find the corresponding job datum to apply stats/skills (only for regular jobs)
 	var/datum/job/job_datum = null
 	if(!is_migrant)
@@ -825,6 +827,13 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		if(H.dna.species.name in list("Metal Construct"))
 			H.adjust_skillrank(/datum/skill/craft/engineering, 2, TRUE)
 
+	//OV Edit: Now we do it
+	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
+	if(actual_outfit)
+		H.equipOutfit(actual_outfit)
+	else
+		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
+	//OV Edit end
 	// Call after_spawn if job exists (latejoin=TRUE to skip spawn protection and ready-up bonuses)
 	if(job_datum && hascall(job_datum, "after_spawn"))
 		H.islatejoin = TRUE	// Mark as latejoin to prevent ready-up bonuses
