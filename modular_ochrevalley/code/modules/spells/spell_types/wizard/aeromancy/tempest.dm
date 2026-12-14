@@ -61,7 +61,7 @@
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H))
 		return FALSE
-	if(tempest_mode == TEMPEST_MODE_DOWNDRAFT)
+	if(current_mode == 2)
 		var/turf/target = get_turf(cast_on)
 		if(!target)
 			return FALSE
