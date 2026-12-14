@@ -715,8 +715,6 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 				actual_outfit = advclass_datum.outfit
 	//OV Delete: Do this later!
 	/*
-				outfit_advclass = advclass_datum
-
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
 		var/datum/outfit/outfit_instance = new actual_outfit()
@@ -797,7 +795,9 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	//OV Edit: Now we do it
 	// Equip the outfit if available - equipOutfit handles pre_equip and post_equip internally
 	if(actual_outfit)
-		H.equipOutfit(actual_outfit)
+		var/datum/outfit/outfit_instance = new actual_outfit()
+		outfit_instance.advclass = outfit_advclass
+		H.equipOutfit(outfit_instance)
 	else
 		to_chat(usr, span_warning("No outfit available for this [is_migrant ? "migrant role" : "job"]."))
 	//OV Edit end
