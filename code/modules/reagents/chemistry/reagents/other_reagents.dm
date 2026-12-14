@@ -2,6 +2,7 @@
 	data = list("donor"=null,"blood_DNA"=null,"blood_type"=null,"resistances"=null,"trace_chem"=null,"mind"=null,"ckey"=null,"gender"=null,"real_name"=null,"cloneable"=null,"factions"=null,"quirks"=null)
 	name = "blood"
 	color = BLOOD_COLOR_RED
+	description = "...Should this be in a glass? This is just blood."//OV Edit
 	metabolization_rate = 5 //fast rate so it disappears fast.
 	taste_description = "iron"
 	taste_mult = 1.3
@@ -13,6 +14,7 @@
 /datum/reagent/blood/shitty
 	name = "dirty blood"
 	color = "#941010" // rgb: 148, 16, 16
+	description = "A Graggarite will, mayhaps, still drink this, just to pride themselves on it."//OV Edit
 	taste_description = "rancid iron"
 	taste_mult = 1.5
 	glass_name = "glass of dirty tomato juice"
@@ -136,6 +138,7 @@
 	taste_description = "repulsive sulfur and decaying shit"
 
 /datum/reagent/water/gross/sewage/well
+	description = "Water mixed in with all manners of unwholesomness. A drink unwelcome to many, many peoples."//OV Edit
 	taste_description = "funky juice"
 
 /datum/reagent/water/gross/reaction_mob(mob/living/L, method=TOUCH, reac_volume)
@@ -247,15 +250,12 @@
 	return TRUE
 
 /datum/reagent/water/reaction_turf(turf/T, reac_volume)
+	T.quench()
+
 	if(isopenturf(T))
 		var/turf/open/OT = T
 		if(reac_volume >= 5)
 			OT.add_water(reac_volume * 3) //nuprocet)
-
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(T)
-			qdel(hotspot)
 
 	if(iswallturf(T))
 		if(!T.color)
@@ -900,7 +900,7 @@
 						H.update_inv_armor()
 				else if(H.wear_pants)
 					if(SEND_SIGNAL(H.wear_pants, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
-						H.update_inv_w_uniform()
+						H.update_inv_pants()
 				if(H.shoes)
 					if(SEND_SIGNAL(H.shoes, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_STRENGTH_BLOOD))
 						H.update_inv_shoes()
@@ -1344,7 +1344,7 @@
 			var/mob/living/carbon/human/H = M
 			H.hair_color = pick(potential_colors)
 			H.facial_hair_color = pick(potential_colors)
-			H.update_hair()
+			H.rebuild_obscured_flags()
 
 /datum/reagent/barbers_aid
 	name = "Barber's Aid"

@@ -713,6 +713,8 @@
 		/datum/sprite_accessory/hair/head/buzz,
 		/datum/sprite_accessory/hair/head/casual,
 		/datum/sprite_accessory/hair/head/cavehead,
+		/datum/sprite_accessory/hair/head/chair_manbun, //OV EDIT
+		/datum/sprite_accessory/hair/head/chair_ponytail6, //OV EDIT
 		/datum/sprite_accessory/hair/head/cia,
 		/datum/sprite_accessory/hair/head/coffeehouse,
 		/datum/sprite_accessory/hair/head/combover,
@@ -770,6 +772,7 @@
 		/datum/sprite_accessory/hair/head/father,
 		/datum/sprite_accessory/hair/head/fatherless,
 		/datum/sprite_accessory/hair/head/fatherless2,
+		/datum/sprite_accessory/hair/head/fatherless_elf_f, //OV ADD
 		/datum/sprite_accessory/hair/head/feather,
 		/datum/sprite_accessory/hair/head/fir,
 		/datum/sprite_accessory/hair/head/flair,
@@ -1021,6 +1024,7 @@
 		/datum/sprite_accessory/hair/head/spiky,
 		/datum/sprite_accessory/hair/head/spiky2,
 		/datum/sprite_accessory/hair/head/spiky3,
+		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/squire,
 		/datum/sprite_accessory/hair/head/squire_f,
 		/datum/sprite_accessory/hair/head/stacy,
@@ -1087,6 +1091,7 @@
 		/datum/sprite_accessory/hair/head/viper,
 		/datum/sprite_accessory/hair/head/volaju,
 		/datum/sprite_accessory/hair/head/warlady,
+		/datum/sprite_accessory/hair/head/warrior, //OV ADD
 		/datum/sprite_accessory/hair/head/waterfield,
 		/datum/sprite_accessory/hair/head/wavylong,
 		/datum/sprite_accessory/hair/head/wavyovereye,
@@ -1098,11 +1103,13 @@
 		/datum/sprite_accessory/hair/head/wisp_f,
 		/datum/sprite_accessory/hair/head/wispy,
 		/datum/sprite_accessory/hair/head/wolfcut,
+		/datum/sprite_accessory/hair/head/woodsman_elf, //OV EDIT
 		/datum/sprite_accessory/hair/head/yakuza,
 		/datum/sprite_accessory/hair/head/mcsqueeb,
 		/datum/sprite_accessory/hair/head/ziegler,
 		/datum/sprite_accessory/hair/head/zoey,
 		/datum/sprite_accessory/hair/head/zone,
+		/datum/sprite_accessory/hair/head/zybantu, //OV ADD
 		//OV ADD START
 		/datum/sprite_accessory/hair/head/ochre/drillandbun,
 		//OV ADD END
@@ -1387,6 +1394,7 @@
 		/datum/sprite_accessory/hair/head/spiky,
 		/datum/sprite_accessory/hair/head/spiky2,
 		/datum/sprite_accessory/hair/head/spiky3,
+		/datum/sprite_accessory/hair/head/spikyponytail, //OV ADD
 		/datum/sprite_accessory/hair/head/swept,
 		/datum/sprite_accessory/hair/head/swept2,
 		/datum/sprite_accessory/hair/head/thinning,

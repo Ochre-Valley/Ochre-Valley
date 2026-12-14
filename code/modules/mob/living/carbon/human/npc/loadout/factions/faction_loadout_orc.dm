@@ -3,6 +3,7 @@
 /datum/npc_archetype/orc
 	abstract_type = /datum/npc_archetype/orc
 	stat_modifiers = list("intelligence" = -2, "strength" = 1)
+	tactics = NPC_TACTICS_BASIC
 	job = "Savage Orc"
 	category = FACTION_ORCS
 	faction_tag = "orcs"
@@ -67,7 +68,6 @@
 /datum/npc_archetype/orc/berserker
 	name = "Orc Berserker"
 	threat_point = THREAT_DANGEROUS
-	body = /datum/npc_body/orc/berserker //OV Add
 	statpack = /datum/npc_statpack/line/t2
 	traits = list(TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE)
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -84,9 +84,9 @@
 
 // Heavily armored orc with complete iron protection, heavy armor, and a two hander. Is able to do special attacks.
 /datum/npc_archetype/orc/warlord
+	tactics = NPC_TACTICS_TRAINED
 	name = "Orc Warlord"
 	threat_point = THREAT_DEADLY
-	body = /datum/npc_body/orc/warlord //OV Add
 	statpack = /datum/npc_statpack/heavy/t3
 	armor_training = ARMOR_CLASS_HEAVY
 	melee = SKILL_LEVEL_EXPERT
@@ -113,17 +113,6 @@
 	)
 
 //** BODY **//
-
-//OV Edit, all of these are our shit.
-/datum/npc_body/orc
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcaggrolines.txt"
-/datum/npc_body/orc/warlord
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcbossaggrolines.txt"
-/datum/npc_body/orc/juggernaut
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcbossaggrolines.txt"
-/datum/npc_body/orc/berserker
-	aggro_lines_file = "modular_ochrevalley/strings/rt/orcberserkaggrolines.txt"
-//OV Edit end
 
 /datum/npc_body/orc/juggernaut/get_head_sellprice()
 	return HEAD_BOUNTY_BIG_GUY

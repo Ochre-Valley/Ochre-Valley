@@ -32,6 +32,7 @@
 /datum/status_effect/incapacitating/stun
 	id = "stun"
 	alert_type = /atom/movable/screen/alert/status_effect/stun
+	mob_effect_icon_state = "eff_stunned"
 
 /atom/movable/screen/alert/status_effect/stun
 	name = "Stunned"
@@ -156,7 +157,7 @@
 	if(prob(20))
 		if(carbon_owner)
 			carbon_owner.handle_dreams()
-			if(prob(10) && owner.health > owner.crit_threshold)
+			if(prob(10) && owner.health > owner.crit_threshold && !owner.last_logout_time) //OV edit - ignore SSD folks in general, really
 				owner.emote("snore")
 	/*if(isharpy(owner)) // OV Add Start //OV EDIT - HARPY SKIN RUNTIME FIX
 		var/obj/item/clothing/suit/roguetown/armor/skin_armor/harpy_skin = human_owner.skin_armor

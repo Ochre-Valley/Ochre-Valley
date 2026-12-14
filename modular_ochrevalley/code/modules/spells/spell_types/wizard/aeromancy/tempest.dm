@@ -49,9 +49,9 @@
 		list("name" = "Downdraft", "tag" = "DRFT", "cooldown" = 12 SECONDS, "invocation" = "Venti Conterite!"),
 	)
 
-/datum/action/cooldown/spell/projectile/tempest/apply_mode(index)
+/datum/action/cooldown/spell/projectile/tempest/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	name = mode["name"]
 	cooldown_time = mode["cooldown"]
 	invocations = list(mode["invocation"])

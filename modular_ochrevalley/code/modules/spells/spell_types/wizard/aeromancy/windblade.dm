@@ -42,9 +42,9 @@
 		list("name" = "Compaction", "tag" = "COMP", "proj" = /obj/projectile/magic/wind_compaction, "invocation" = "Venti Saevite!", "per_fire" = 1, "cooldown" = 16 SECONDS),
 	)
 
-/datum/action/cooldown/spell/projectile/windblade_volley/apply_mode(index)
+/datum/action/cooldown/spell/projectile/windblade_volley/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	name = "Razorwind [mode["name"]]"
 	cooldown_time = mode["cooldown"]
 	invocations = list(mode["invocation"])

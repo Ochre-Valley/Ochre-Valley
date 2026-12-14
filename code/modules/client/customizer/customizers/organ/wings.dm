@@ -46,6 +46,10 @@
 		/datum/sprite_accessory/wings/large/harpyowl,
 		/datum/sprite_accessory/wings/large/harpybat_alt,
 		/datum/sprite_accessory/wings/ochre/speckled_tricolor, // OV Add
+		/datum/sprite_accessory/wings/ochre/mantis_m, // OV Add
+		/datum/sprite_accessory/wings/ochre/mantis_f, // OV Add
+		/datum/sprite_accessory/wings/ochre/spider_m, // OV Add
+		/datum/sprite_accessory/wings/ochre/spider_f, // OV Add
 		//OV ADD START - FLUVIAN WINGS
 		/datum/sprite_accessory/wings/moth/plain,
 		/datum/sprite_accessory/wings/moth/monarch,
@@ -196,4 +200,8 @@
 		/datum/sprite_accessory/wings/large/harpyfolded,
 		/datum/sprite_accessory/wings/large/harpyowl,
 		/datum/sprite_accessory/wings/large/harpybat_alt,
+		/datum/sprite_accessory/wings/ochre/mantis_m, // OV Add
+		/datum/sprite_accessory/wings/ochre/mantis_f, // OV Add
+		/datum/sprite_accessory/wings/ochre/spider_m, // OV Add
+		/datum/sprite_accessory/wings/ochre/spider_f, // OV Add
 		)
