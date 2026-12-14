@@ -21,24 +21,24 @@
 
 	charge_required = TRUE
 	weapon_cast_penalized = TRUE
-	charge_time = CHARGETIME_POKE
-	charge_swingdelay_type = SWINGDELAY_CANCEL
+	charge_time = CHARGETIME_MAJOR
+	charge_swingdelay_type = SWINGDELAY_PENALTY
 	hold_drain = 1
-	charge_slowdown = CHARGING_SLOWDOWN_SMALL
+	charge_slowdown = CHARGING_SLOWDOWN_HEAVY
 	charge_sound = 'sound/magic/charging.ogg'
 	cooldown_time = 20 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 3
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
-	displayed_damage = SPELL_DMG(50)
+	displayed_damage = SPELL_DMG(60)
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/torrent_range = 5
 	var/torrent_delay = 1.5 SECONDS
-	var/torrent_damage = SPELL_DMG(50)
-	var/flood_damage = SPELL_DMG(50)
+	var/torrent_damage = SPELL_DMG(60)
+	var/flood_damage = SPELL_DMG(60)
 	var/push_dist = 1
 	var/torrent_iterations = 3
 	modes = list(

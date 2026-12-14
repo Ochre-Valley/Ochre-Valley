@@ -18,14 +18,19 @@
 	invocations = list("Aegis Aquae!")
 	invocation_type = INVOCATION_SHOUT
 
-	charge_required = FALSE
+	charge_time = CHARGETIME_MAJOR
 	cooldown_time = 40 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
-
+	supports_fellowship_snap = TRUE
 	var/orb_count = 3
+
+/datum/action/cooldown/spell/aqueous_barrier/get_spell_statistics(mob/living/user)
+	var/list/stats = ..()
+	stats += span_info("Fellowship Mode (toggle with Shift+G): An off-target cast snaps the ward to your nearest fellowship member in range.")
+	return stats
 
 /datum/action/cooldown/spell/aqueous_barrier/cast(atom/cast_on)
 	. = ..()

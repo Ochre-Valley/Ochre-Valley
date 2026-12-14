@@ -24,13 +24,13 @@
 	charge_swingdelay_type = SWINGDELAY_PENALTY
 	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = SPELL_COOLDOWN_BIG_WHOOPER
+	cooldown_time = 16 SECONDS
 
-	var/waterfall_damage = SPELL_DMG(50)
+	var/waterfall_damage = SPELL_DMG(90)
 	var/waterfall_delay = 1.5 SECONDS
 	modes = list(
-		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aqua!"),
-		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Cataracta!"),
+		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aqua!", "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_MEDIUM),
+		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Cataracta!", "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY),
 	)
 
 /datum/action/cooldown/spell/projectile/hydrosphere/apply_mode()
@@ -53,12 +53,17 @@
 			remove_all_tide_stacks(owner)
 			to_chat(L, span_notice("My tidal flow empowers the depth charge!"))
 			empowered = TRUE
-	var/list/turfs = telegraph_resolve_turfs(epicenter, telegraph_cardinal(owner.dir), get_offsets(empowered), TRUE)
-	for(var/turf/T in turfs)
-		new /obj/effect/temp_visual/telegraph/pillar/fadein(T, waterfall_delay)
-	playsound(epicenter, 'sound/magic/charging.ogg', 80, TRUE)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), turfs, owner, waterfall_damage * (1 + (0.5 * empowered)), owner.zone_selected), waterfall_delay)
+	INVOKE_ASYNC(src, PROC_REF(depth_charge), epicenter, telegraph_cardinal(owner.dir), empowered)
 	return TRUE
+
+/datum/action/cooldown/spell/projectile/hydrosphere/proc/depth_charge(turf/aimed, dir, empowered)
+	var/list/hit = list()
+	for(var/i in 0 to 2)
+		var/list/target_turfs = telegraph_resolve_turfs(aimed, dir, get_offsets(empowered), TRUE)
+		for(var/turf/T in target_turfs)
+			new /obj/effect/temp_visual/telegraph/pillar/fadein(T, 1.5 SECONDS)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), target_turfs, hit, owner, waterfall_damage , owner.zone_selected), 1 SECONDS)
+		sleep(1.5 SECONDS)
 
 /datum/action/cooldown/spell/projectile/hydrosphere/proc/get_offsets(empowered)
 	var/list/offs = list()
@@ -69,7 +74,7 @@
 			offs += list(list(i, -2), list(i, 2))
 	return offs
 
-/proc/waterfall_erupt(list/turfs, mob/living/caster, damage, aim_zone)
+/proc/waterfall_erupt(list/turfs, list/hit, mob/living/caster, damage, aim_zone)
 	for(var/turf/T in turfs)
 		new /obj/effect/temp_visual/hydro_burst(T)
 		for(var/obj/O in T)
@@ -79,6 +84,7 @@
 			new /obj/effect/temp_visual/small_smoke(T)
 			qdel(hotspot)
 		for(var/mob/living/L in T)
+			var/mult = (L in hit) ? 0.5 : 1
 			if(L.stat == DEAD)
 				continue
 			if(L.anti_magic_check())
@@ -86,10 +92,11 @@
 			if(L.guard_deflect_spell("Depth Charge", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Depth Charge", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, damage * mult, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Depth Charge", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
-				L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
+				L.adjustBruteLoss(SPELL_DMG_VS(L, damage * mult))
+			hit |= L
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 4 SECONDS)
 
 /obj/projectile/magic/hydrosphere
@@ -98,7 +105,7 @@
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "blue_laser"
 	speed = MAGE_PROJ_VERY_SLOW
-	damage = SPELL_DMG(60)
+	damage = SPELL_DMG(90)
 	damage_type = BRUTE
 	woundclass = BCLASS_BLUNT
 	nodamage = FALSE
@@ -108,7 +115,7 @@
 	/// Radius for AOE blast around impact point
 	var/aoe_radius = 1
 	/// AOE damage as a fraction of the projectile's base damage
-	var/aoe_damage_ratio = 0.66
+	var/aoe_damage_ratio = 0.5
 
 
 /obj/projectile/magic/hydrosphere/on_hit(atom/target, blocked)
@@ -118,7 +125,7 @@
 			to_chat(caster, span_notice("My tidal flow empowers the hydrosphere!"))
 			remove_all_tide_stacks(caster)
 			aoe_radius += 1
-			damage *= 1.5
+			damage = (4*damage)/3
 	. = ..()
 	var/mob/living/M = ismob(target) ? target : null
 	if(M?.anti_magic_check())
@@ -164,6 +171,7 @@
 
 	if(isliving(target) && blocked < 100)
 		var/mob/living/L = target
+		M.apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 		if(L.on_fire)
 			L.adjust_fire_stacks(-1)
 			L.visible_message(span_warning("The water extinguishes the flames on [L]!"))
