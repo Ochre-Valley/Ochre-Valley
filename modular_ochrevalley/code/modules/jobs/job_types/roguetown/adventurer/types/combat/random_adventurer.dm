@@ -14,6 +14,7 @@
 	)
 	subclass_skills = list(
 	)
+	extra_context = "You will have noticed this class lists no skills, no stats and no traits! This is because what it is granted is entirely random upon being spawned, you will be given random equipment, random skills and random stats that will overwrite any statpacks. Virtues and loadout are NOT overwritten. As a rule, after spawning as this class you are not allowed to leave and rejoin to reroll your start, part of the fun is just rolling with what you get."
 
 /datum/outfit/job/roguetown/adventurer/true_random/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -60,6 +61,26 @@
 						TRAIT_NOSTINK,
 						TRAIT_AZURENATIVE,
 						TRAIT_GOODTRAINER,
+						TRAIT_WATERBREATHING,
+						TRAIT_TEMPO,
+						TRAIT_DECEIVING_MEEKNESS,
+						TRAIT_ZJUMP,
+						TRAIT_STRONGKICK,
+						TRAIT_LONGSTRIDER,
+						TRAIT_ARMOR_NOSPDCAP,
+						TRAIT_SILVER_BLESSED,
+						TRAIT_NUDE_SLEEPER,
+						TRAIT_WELLKNOWN,
+						TRAIT_KEENEARS,
+						TRAIT_CICERONE,
+						TRAIT_EASYDISMEMBER,
+						TRAIT_NOBREATH,
+						TRAIT_TOXIMMUNE,
+						TRAIT_BOGWALKER,
+						TRAIT_DRUG_SUPPLY,
+						TRAIT_VEGAN,
+						TRAIT_JACKOFALLTRADES,
+						TRAIT_ARMOR_BREAK,
 	)
 
 	var/trait_1 = pick(possible_traits)
@@ -86,6 +107,7 @@
 	if(prob(20))
 		ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
 		H.adjust_skillrank(/datum/skill/magic/arcane, rand(1,6), TRUE)
+		H.adjust_skillrank(/datum/skill/combat/arcyne, rand(1,4), TRUE)
 		if(H.mind)
 			H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = rand(0,1), "minor" = rand(0,2), "utilities" = rand(0,10), "ward" = rand(0,1)))
 
@@ -172,8 +194,10 @@
 		H.adjust_skillrank_up_to(/datum/skill/misc/athletics, rand(1,6), TRUE)
 	if(prob(15))
 		H.adjust_skillrank_up_to(/datum/skill/misc/climbing, rand(1,6), TRUE)
-	if(prob(15))
-		H.adjust_skillrank_up_to(/datum/skill/misc/reading, rand(1,6), TRUE)
+	if(prob(75))
+		H.adjust_skillrank_up_to(/datum/skill/misc/reading, 1, TRUE)
+	else if (prob(15))
+		H.adjust_skillrank_up_to(/datum/skill/misc/reading, rand(2,6), TRUE)
 	if(prob(15))
 		H.adjust_skillrank_up_to(/datum/skill/misc/swimming, rand(1,6), TRUE)
 	if(prob(15))
@@ -288,6 +312,9 @@
 			/obj/item/rogueweapon/sword/sabre,
 			/obj/item/rogueweapon/mace/cudgel,
 			/obj/item/rogueweapon/stoneaxe/woodcut,
+			/obj/item/storage/hip/headhook,
+			/obj/item/flashlight/flare/torch/lantern,
+			/obj/item/storage/belt/rogue/surgery_bag/full/bad,
 	)
 	if(prob(40))
 		cloak = pick(/obj/item/clothing/cloak/raincloak/furcloak,
@@ -353,6 +380,18 @@
 		/obj/item/rogueweapon/huntingknife/scissors,
 		/obj/item/clothing/mask/cigarette/rollie/cannabis,
 		/obj/item/capture_crystal,
+		/obj/item/reagent_containers/food/snacks/rogue/bread,
+		/obj/item/natural/bundle/cloth/bandage/full,
+		/obj/item/mundane/puzzlebox/medium,
+		/obj/item/bedroll,
+		/obj/item/paper/scroll,
+		/obj/item/needle/bronze,
+		/obj/item/rope,
+		/obj/item/repair_kit/metal,
+		/obj/item/repair_kit/metal/bad,
+		/obj/item/repair_kit,
+		/obj/item/repair_kit/bad,
+		/obj/item/rogueweapon/hammer/iron,
 	)
 	backpack_contents = list(pick(backpack_items),pick(backpack_items),pick(backpack_items))
 	if(prob(50))
@@ -385,14 +424,41 @@
 			/obj/item/rogueweapon/whip/bronze,
 			/obj/item/rogueweapon/eaglebeak/lucerne,
 			/obj/item/rogueweapon/greataxe,
+			/obj/item/rogueweapon/scythe/militia,
+			/obj/item/rogueweapon/estoc,
+			/obj/item/rogueweapon/sickle/bronze,
+			/obj/item/rogueweapon/woodstaff/quarterstaff/steel,
 			/obj/item/rogueweapon/mace/steel/silver,
 			/obj/item/rogueweapon/mace/woodclub/deprived,
 			/obj/item/rogueweapon/stoneaxe/battle,
 			/obj/item/rogueweapon/scabbard/sword/noble,
 			/obj/item/rogueweapon/woodstaff/quarterstaff/iron,
+			/obj/item/rogueweapon/spear/militia,
+			/obj/item/rogueweapon/mace/warhammer,
+			/obj/item/rogueweapon/huntingknife/idagger/elvish,
+			/obj/item/rogueweapon/pitchfork/blacksteel,
+			/obj/item/rogueweapon/pitchfork/copper,
+			/obj/item/rogueweapon/sword/long/shotel/iron,
+			/obj/item/rogueweapon/greatsword/zwei,
+			/obj/item/rogueweapon/sword/falchion/militia,
+			/obj/item/rogueweapon/stoneaxe/hurlbat,
+			/obj/item/rogueweapon/mace/spiked,
+			/obj/item/rogueweapon/handclaw/steel,
+			/obj/item/rogueweapon/spellbook,
+			/obj/item/rogueweapon/shovel/silver,
+			/obj/item/rogueweapon/pick/militia,
+			/obj/item/rogueweapon/mace/goden,
+			/obj/item/rogueweapon/spear/spellblade,
+			/obj/item/rogueweapon/huntingknife/combat/iron,
+			/obj/item/rogueweapon/flail/peasantwarflail/iron,
+			/obj/item/rogueweapon/huntingknife/idagger/navaja,
+			/obj/item/rogueweapon/spear/naginata,
+			/obj/item/rogueweapon/sword/sabre/shamshir,
+			/obj/item/bouquet,
+			/obj/item/cooking/pan,
 	)
 	if(prob(40))
-		r_hand = pick(/obj/item/rogueweapon/greatsword/iron,
+		l_hand = pick(/obj/item/rogueweapon/greatsword/iron,
 				/obj/item/rogueweapon/sword/short,
 				/obj/item/rogueweapon/spear/billhook,
 				/obj/item/rogueweapon/flail/peasantwarflail/iron,
