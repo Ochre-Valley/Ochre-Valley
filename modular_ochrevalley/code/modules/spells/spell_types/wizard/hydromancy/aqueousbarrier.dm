@@ -54,7 +54,7 @@
 	var/list/orb_visuals
 	var/datum/weakref/caster_ref
 	var/last_struck_time = 0
-	var/damage = SPELL_DMG(60)
+	var/damage = SPELL_DMG(40)
 
 /datum/status_effect/buff/aqueous_barrier/on_creation(mob/living/new_owner, mob/living/caster, count = 3)
 	orbs = count

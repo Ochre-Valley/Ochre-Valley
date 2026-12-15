@@ -80,6 +80,8 @@
 		var/list/turfs = telegraph_resolve_turfs(origin, dir, band, TRUE)
 		for(var/turf/T in turfs)
 			new /obj/effect/temp_visual/hydro_burst(T)
+			for(var/obj/structure/S in T)
+				S.take_damage(damage, BRUTE, "blunt", FALSE)
 			for(var/obj/machinery/light/rogue/Ls in T)
 				if(Ls.on)
 					Ls.extinguish()

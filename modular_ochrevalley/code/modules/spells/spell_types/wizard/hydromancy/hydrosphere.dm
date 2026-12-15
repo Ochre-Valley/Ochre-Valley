@@ -77,6 +77,8 @@
 /proc/waterfall_erupt(list/turfs, list/hit, mob/living/caster, damage, aim_zone)
 	for(var/turf/T in turfs)
 		new /obj/effect/temp_visual/hydro_burst(T)
+		for(var/obj/structure/S in T)
+			S.take_damage(damage, BRUTE, "blunt", FALSE)
 		for(var/obj/O in T)
 			O.extinguish()
 		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
@@ -148,6 +150,8 @@
 		var/aoe_damage = round(damage * aoe_damage_ratio)
 		for(var/turf/T in range(aoe_radius, epicenter))
 			new /obj/effect/temp_visual/hydro_burst(T)
+			for(var/obj/structure/S in T)
+				S.take_damage(damage, BRUTE, "blunt", FALSE)
 			// Extinguish burning objects and hotspots in the blast radius
 			for(var/obj/O in T)
 				O.extinguish()

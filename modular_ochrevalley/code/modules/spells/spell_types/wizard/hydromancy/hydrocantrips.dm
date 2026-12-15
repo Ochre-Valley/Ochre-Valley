@@ -6,7 +6,7 @@
 	desc = "Advanced Offensive Magyck, refined over millennium and turned into a true Telomancer's ultimate thesis! Toggle firing mode (Shift+G) while the spell is active: \
 	Cascade looses a rapid stream of bolts at a single foe, Seeker sends homing orbs that pass harmlessly through all but their mark, and Soulshot fires a piercing beam through several foes."
 	button_icon_state = "arcyne_bolt"
-	sound = 'sound/magic/vlightning.ogg'
+	sound = 'sound/foley/water_land1.ogg'
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 	attunement_school = ASPECT_NAME_HYDROMANCY
