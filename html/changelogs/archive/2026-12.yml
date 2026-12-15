@@ -479,3 +479,6 @@
 2026-12-14:
   NickBelmont:
   - bugfix: apply_full_job_loadout now does things in the correct order
+2026-12-15:
+  NickBelmont:
+  - bugfix: Twister mode switching now actually works
