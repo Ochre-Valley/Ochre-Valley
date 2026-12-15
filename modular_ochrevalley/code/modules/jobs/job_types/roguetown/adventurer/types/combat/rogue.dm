@@ -11,6 +11,10 @@
 		STATKEY_SPD = 1,
 	)
 	subclass_mage_aspects = list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5, "locked_aspects" = list(/datum/magic_aspect/artifice))
+	subclass_choices = list(
+		/datum/class_choice/tinkerer_wrench,
+		/datum/class_choice/tinkerer_gadget,
+	)
 	subclass_skills = list(
 		/datum/skill/combat/wrestling = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
@@ -48,7 +52,7 @@
 	belt = /obj/item/storage/belt/rogue/leather
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
-	if(H.mind)
+	/*if(H.mind)
 		var/gadgets = list("Pistol", "Blunderbuss", "Crossbow", "Grappling Hook", "Clockwork Drill", "Voltic Gauntlets", "Bronze Limbs")
 		var/gadget_choice = tgui_input_list(H, "Choose a gadget.", "YOUR LATEST CREATION", gadgets)
 		H.set_blindness(0)
@@ -97,14 +101,7 @@
 					qdel(leftleg)
 				if(H.charflaws.len)
 					var/obj/item/bodypart/l_leg/prosthetic/bronzeleft/leftbleg = new()
-					leftbleg.attach_limb(H)
-		var/wrenches = list("Compact Wrench", "Massive Wrench")
-		var/wrench_choice = tgui_input_list(H, "Choose your tool!", "TINKERER'S PRIDE", wrenches)
-		switch(wrench_choice)
-			if("Compact Wrench")
-				beltr = /obj/item/rogueweapon/contraption/linker/mace/preloaded
-			if("Massive Wrench")
-				beltr = /obj/item/rogueweapon/contraption/linker/mace/big/preloaded
+					leftbleg.attach_limb(H)*/
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
@@ -113,6 +110,47 @@
 		/obj/item/rogueweapon/tongs = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 		)
+
+/datum/class_choice/tinkerer_wrench
+	name = "Wrench"
+	options = list(
+		"Large Wrench" = list(
+			"beltr" = /obj/item/rogueweapon/contraption/linker/mace/big/preloaded
+		),
+		"Compact Wrench" = list(
+			"beltr" = /obj/item/rogueweapon/contraption/linker/mace/big/preloaded
+		))
+
+/datum/class_choice/tinkerer_gadget
+	name = "Gadget"
+	options = list(
+		"Pistol" = list(
+			"beltl" = /obj/item/quiver/bulletpouch/powderkit/bronze,
+			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/pistol
+		),
+		"Blunderbuss" = list(
+			//"beltl" = /obj/item/quiver/bulletpouch/powderkit/bronze //the tinkerer needs to make their own scattershot
+			"beltl" = /obj/item/quiver/bulletpouch/powderkit/bronzescatter, //change to bronze shot if the blunderbuss is changed to accept normal shot
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/blunderbuss
+		),
+		"Crossbow" = list(
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard
+		),
+		"Grappling Hook" = list(
+			"r_hand" = /obj/item/grapplinghook
+		),
+		"Clockwork Drill" = list(
+			"backr" = /obj/item/rogueweapon/contraption/pick/drill/precharged
+		),
+		"Voltic Gauntlets" = list(
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/precharged
+		),
+		"Bronze Limbs" = list(
+			"skills" = list(/datum/skill/craft/engineering = SKILL_LEVEL_JOURNEYMAN), //they get set to expert by bronzelimbs
+			"virtues" = /datum/virtue/utility/bronzelimbs,
+		),
+	)
 
 /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/precharged
 	current_charge = 20
