@@ -52,56 +52,6 @@
 	belt = /obj/item/storage/belt/rogue/leather
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith
-	/*if(H.mind)
-		var/gadgets = list("Pistol", "Blunderbuss", "Crossbow", "Grappling Hook", "Clockwork Drill", "Voltic Gauntlets", "Bronze Limbs")
-		var/gadget_choice = tgui_input_list(H, "Choose a gadget.", "YOUR LATEST CREATION", gadgets)
-		H.set_blindness(0)
-		switch(gadget_choice)
-			if("Pistol")
-				beltl = /obj/item/quiver/bulletpouch/powderkit/bronze
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/pistol
-			if("Blunderbuss")
-				//beltl = /obj/item/quiver/bulletpouch/powderkit/bronze //the tinkerer needs to make their own scattershot
-				beltl = /obj/item/quiver/bulletpouch/powderkit/bronzescatter //change to bronze shot if the blunderbuss is changed to accept normal shot
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus/blunderbuss
-			if("Crossbow")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltl = /obj/item/quiver/bolt/standard
-			if("Grappling Hook")
-				r_hand = /obj/item/grapplinghook
-			if("Clockwork Drill")
-				backr = /obj/item/rogueweapon/contraption/pick/drill/precharged
-			if("Voltic Gauntlets")
-				gloves = /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/precharged
-			if("Bronze Limbs")
-				var/obj/item/bodypart/rightarm = H.get_bodypart(BODY_ZONE_R_ARM)
-				if(rightarm)
-					rightarm.drop_limb()
-					qdel(rightarm)
-				if(H.charflaws.len)
-					var/obj/item/bodypart/r_arm/prosthetic/bronzeright/rightbarm = new()
-					rightbarm.attach_limb(H)
-				var/obj/item/bodypart/leftarm = H.get_bodypart(BODY_ZONE_L_ARM)
-				if(leftarm)
-					leftarm.drop_limb()
-					qdel(leftarm)
-				if(H.charflaws.len)
-					var/obj/item/bodypart/l_arm/prosthetic/bronzeleft/leftbarm = new()
-					leftbarm.attach_limb(H)
-				var/obj/item/bodypart/rightleg = H.get_bodypart(BODY_ZONE_R_LEG)
-				if(rightleg)
-					rightleg.drop_limb()
-					qdel(rightleg)
-				if(H.charflaws.len)
-					var/obj/item/bodypart/r_leg/prosthetic/bronzeright/rightbleg = new()
-					rightbleg.attach_limb(H)
-				var/obj/item/bodypart/leftleg = H.get_bodypart(BODY_ZONE_L_LEG)
-				if(leftleg)
-					leftleg.drop_limb()
-					qdel(leftleg)
-				if(H.charflaws.len)
-					var/obj/item/bodypart/l_leg/prosthetic/bronzeleft/leftbleg = new()
-					leftbleg.attach_limb(H)*/
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1,
@@ -147,10 +97,42 @@
 			"gloves" = /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/precharged
 		),
 		"Bronze Limbs" = list(
-			"skills" = list(/datum/skill/craft/engineering = SKILL_LEVEL_JOURNEYMAN), //they get set to expert by bronzelimbs
-			"virtues" = /datum/virtue/utility/bronzelimbs,
 		),
 	)
+
+/datum/class_choice/tinkerer_gadget/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	..()
+	if(option == "Bronze Limbs")
+		for(var/choice in list("Right Arm", "Left Arm", "Right Leg", "Left Leg"))
+			var/to_attach = null
+			var/zone = null
+			switch(choice)
+				if("Right Arm")
+					to_attach = /obj/item/bodypart/r_arm/prosthetic/bronzeright
+					zone = BODY_ZONE_R_ARM
+				if("Left Arm")
+					to_attach = /obj/item/bodypart/l_arm/prosthetic/bronzeleft
+					zone = BODY_ZONE_L_ARM
+				if("Right Leg")
+					to_attach = /obj/item/bodypart/r_leg/prosthetic/bronzeright
+					zone = BODY_ZONE_R_LEG
+				if("Left Leg")
+					to_attach = /obj/item/bodypart/l_leg/prosthetic/bronzeleft
+					zone = BODY_ZONE_L_LEG
+			if(!to_attach || !zone)
+				continue
+			var/obj/item/bodypart/old_limb = H.get_bodypart(zone)
+			if(old_limb)
+				if(istype(old_limb, /obj/item/bodypart/l_arm/prosthetic/woodleft) || istype(old_limb, /obj/item/bodypart/l_arm/prosthetic/woodright)) //add prosthetic peg legs if those get a vice
+					continue
+				var/result = input(H, "Is your [choice] a prosthetic?", "Prosthetic limbs") in list("Yes", "No")
+				if(result == "No")
+					continue
+				old_limb.drop_limb()
+				qdel(old_limb)
+			var/obj/item/bodypart/new_limb = new to_attach()
+			new_limb.attach_limb(H)
+
 
 /obj/item/clothing/gloves/roguetown/chain/contraption/voltic/precharged
 	current_charge = 20

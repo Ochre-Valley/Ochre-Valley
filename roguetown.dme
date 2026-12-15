@@ -8,7 +8,6 @@
 // END_PREFERENCES
 // BEGIN_INCLUDE
 #include "_maps\_basemap.dm"
-#include "_maps\roguetest.dm"
 #include "_maps\map_files\ovdun_world\ochre_CentCom.dmm"
 #include "_maps\ochre_valley\templates\map_edit_operations\templates.dm"
 #include "_maps\ochre_valley\templates\remote_sanctuary\templates.dm"
