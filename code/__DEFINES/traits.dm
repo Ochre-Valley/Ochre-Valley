@@ -525,6 +525,7 @@
 #define TRAIT_ARMOR_AVERSE "Armor Averse"
 #define TRAIT_FERAL_MINOR "Less Feral"
 #define TRAIT_FEYCURSED "Fey-Cursed Lux"
+#define TRAIT_TRUESPEECH "Truespeech"
 /// OV Add Start - Trait given only temporarily to prevent being able to Z fall (at all)
 #define TRAIT_PREVENT_Z_FALL "Prevent Z fall" // DO NOT GIVE THIS UNDER NORMAL CIRCUMSTANCES
 //OV File End
@@ -868,7 +869,8 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_CAUSTIC = span_info("Touching me is... less than advisable."),
 	//OV Add Start
 	TRAIT_LYFE_DRINK = span_bloody("I hunger for fresh lyfe's blood."),
-	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine.")
+	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine."),
+	TRAIT_TRUESPEECH = span_undivided("The Ten have blessed me, I can commune in the tongue of every land which worship Them."),
 	//OV Add End
 ))
 

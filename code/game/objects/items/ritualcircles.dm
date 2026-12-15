@@ -1465,13 +1465,13 @@
 	name = "Rune of Divinity"
 	desc = "A holy rune of the <font color='6bb7a0'>Undivided</font> <font color='e1c562'>Pantheon.</font> </br> <i>United, we stand. Divided, we fall.</i>"
 	icon_state = "undivided_chalky"
-	//var/decarites = list()
-/*
+	var/decarites = list("Rite of Communion")
+
 /obj/structure/ritualcircle/undivided/attack_hand(mob/living/user)
 	if(!..())
 		return
 	if((user.patron?.type) != /datum/patron/divine/undivided)
-		to_chat(user,span_smallred("I don't know the proper rites for this..."))
+		to_chat(user,span_smallred("The rune lights up, but sputters right away. Something is missing, there is no balance in me..."))
 		return
 	if(!HAS_TRAIT(user, TRAIT_RITUALIST))
 		to_chat(user,span_smallred("I don't know the proper rites for this..."))
@@ -1481,8 +1481,45 @@
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Divinity", src, null|decarites)
 	switch(riteselection) // put ur rite selection here
-		if()
-*/
+		if("Rite of Communion")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("I beseech the gaze of the Ten!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Grant me a sliver of your clarity!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("So that I may Unite them!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Together we stand, as one!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			icon_state = "undivided_active"
+			communion(src)
+			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+			spawn(300)
+				icon_state = "undivided_chalky"
+
+/obj/structure/ritualcircle/undivided/proc/communion(src)
+	var/ritualtargets = view(0, loc)
+	for(var/mob/living/carbon/human/target in ritualtargets)
+		loc.visible_message(span_warning("[target] glows alight with teal and gold, just for a moment."))
+		target.visible_message(span_green("My Lux swells up with compassion, my mind expands with understanding. Through me, They will unite us all."))
+		ADD_TRAIT(target, TRAIT_TRUESPEECH, TRAIT_GENERIC)
+		target.grant_language(/datum/language/orcish)
+		target.grant_language(/datum/language/elvish)
+		target.grant_language(/datum/language/dwarvish)
+		target.grant_language(/datum/language/raneshi)
+		target.grant_language(/datum/language/grenzelhoftian)
+		target.grant_language(/datum/language/kazengunese)
+		target.grant_language(/datum/language/lingyuese)
+		target.grant_language(/datum/language/otavan)
+		target.grant_language(/datum/language/etruscan)
+		target.grant_language(/datum/language/aavnic)
+
+
 // TIME FOR THE ASCENDANT. These can be stronger. As they are pretty much antag exclusive - Iconoclast for Matthios, Lich for ZIZO. ZIZO!
 
 /*
