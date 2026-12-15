@@ -123,7 +123,7 @@
 				continue
 			var/obj/item/bodypart/old_limb = H.get_bodypart(zone)
 			if(old_limb)
-				if(istype(old_limb, /obj/item/bodypart/l_arm/prosthetic/woodleft) || istype(old_limb, /obj/item/bodypart/l_arm/prosthetic/woodright)) //add prosthetic peg legs if those get a vice
+				if(istype(old_limb, /obj/item/bodypart/l_arm/prosthetic/woodleft) || istype(old_limb, /obj/item/bodypart/r_arm/prosthetic/woodright)) //add prosthetic peg legs if those get a vice
 					continue
 				var/result = input(H, "Is your [choice] a prosthetic?", "Prosthetic limbs") in list("Yes", "No")
 				if(result == "No")
