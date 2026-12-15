@@ -38,6 +38,8 @@
 		var/honorary = "Brother"
 		if(H.titles_pref == TITLES_F)
 			honorary = "Sister"
+		if(H.titles_pref == TITLES_N) //OV Add: Gender Neutral Revamp
+			honorary = "Acolyte" //OV Add: Gender Neutral Revamp
 		if(findtextEx(H.real_name, "[honorary] ") == 0)
 			H.real_name = "[honorary] [prev_real_name]"
 			H.name = "[honorary] [prev_name]"

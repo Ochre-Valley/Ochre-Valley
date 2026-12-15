@@ -61,6 +61,8 @@ GLOBAL_LIST_EMPTY(heretical_players)
 		var/honorary = "Father"
 		if(H.titles_pref == TITLES_F)
 			honorary = "Mother"
+		if(H.titles_pref == TITLES_N) //OV Add: Gender Neutral Revamp
+			honorary = "Bishop" //OV Add: Gender Neutral Revamp
 		if(findtextEx(H.real_name, "[honorary] ") == 0)
 			H.real_name = "[honorary] [prev_real_name]"
 			H.name = "[honorary] [prev_name]"
