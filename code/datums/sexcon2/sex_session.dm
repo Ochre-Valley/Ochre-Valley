@@ -545,7 +545,7 @@
 		//OV EDIT
 		if("toggle_erp_damage")
 			user.erp_damage = !user.erp_damage
-			to_chat(user, span_notice("ERP damage is now [user.erp_damage ? "enabled, damage can be dealt through dangerous ERP intensity" : "disabled, neither you nor your partner can take damage via ERP"]."))
+			to_chat(user, span_notice("ERP damage is now [user.erp_damage ? "enabled, damage can be dealt through dangerous ERP intensity. Be aware that suffocation can kill" : "disabled, neither you nor your partner can take damage via ERP"]."))
 			. = TRUE
 		// OV EDIT END
 		if("toggle_subtle")
