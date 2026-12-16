@@ -22,6 +22,27 @@
 	name = "Sextuple (Hyper)"
 	color_key_defaults = list(KEY_CHEST_COLOR, KEY_CHEST_COLOR)
 
+// AP BREASTS //
+/datum/sprite_accessory/breasts/ap
+	icon = 'icons/mob/sprite_accessory/genitals/breasts.dmi'
+
+/datum/sprite_accessory/breasts/ap/pair
+	icon_state = "pair"
+	name = "Pair (AP)"
+	preview_states = list("pair_2_FRONT")
+	color_key_defaults = list(KEY_CHEST_COLOR)
+
+/datum/sprite_accessory/breasts/ap/quad
+	icon_state = "quad"
+	preview_states = list("quad_2_FRONT")
+	name = "Quad (AP)"
+	color_key_defaults = list(KEY_CHEST_COLOR)
+
+/datum/sprite_accessory/breasts/ap/sextuple
+	icon_state = "sextuple"
+	preview_states = list("sextuple_2_FRONT")
+	name = "Sextuple (AP)"
+	color_key_defaults = list(KEY_CHEST_COLOR)
 
 // HYPER PINTLE //
 /datum/sprite_accessory/penis/hyper
