@@ -637,3 +637,6 @@
     - bugfix:
         Gronnic amulets for Matthios and Graggar properly reflect the heretical
         text they're meant to have.
+2026-12-15:
+  NickBelmont:
+    - bugfix: Twister mode switching now actually works
