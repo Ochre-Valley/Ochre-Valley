@@ -482,3 +482,13 @@
 2026-12-15:
   NickBelmont:
   - bugfix: Twister mode switching now actually works
+2026-12-16:
+  DunnBunV:
+  - bugfix: Werewolves now retain their OOC and ERP notes when transformed
+  SatinIsle:
+  - rscadd: Adds a pouch containing the 3 size change potions to loadout, each one
+      labelled to avoid mistakes for people who can't view reagents.
+  TankTheBirb:
+  - bugfix: restore the OV specific changes to witch
+  - rscadd: some extra context to the class selection screen for witch + fixed some
+      of the skill displays
