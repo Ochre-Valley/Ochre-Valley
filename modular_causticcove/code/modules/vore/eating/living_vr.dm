@@ -64,10 +64,10 @@
 		LAZYINITLIST(vore_organs)
 		var/obj/belly/B = new /obj/belly(src)
 		vore_selected = B
-		B.immutable = TRUE
-		B.name = "Stomach"
-		B.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
-		B.can_taste = TRUE
+		B.belly_data.immutable = TRUE
+		B.set_name("Stomach")
+		B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
+		B.belly_data.can_taste = TRUE
 		return TRUE
 
 /mob/living/init_vore(force)
@@ -262,13 +262,10 @@
 		return FALSE
 
 	var/datum/vore_preferences/P = client.prefs_vr
-
 	VORE_PREF_TRANSFER(P, src)
 
 	var/list/serialized = list()
 	for(var/obj/belly/B as anything in src.vore_organs)
-		if(B.prevent_saving) // Dont save bellies marked as unsavable.
-			continue
 		serialized += list(B.serialize()) //Can't add a list as an object to another list in Byond. Thanks.
 
 	P.belly_prefs = serialized
@@ -292,14 +289,14 @@
 			L.release_vore_contents(silent = TRUE)
 		QDEL_LIST(vore_organs)
 		for(var/entry in P.belly_prefs)
-			list_to_object(entry,src)
+			list_to_object(entry, src)
 		if(!vore_organs.len)
 			var/obj/belly/B = new /obj/belly(src)
 			vore_selected = B
-			B.immutable = TRUE
-			B.name = "Stomach"
-			B.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
-			B.can_taste = TRUE
+			B.belly_data.immutable = TRUE
+			B.set_name("Stomach")
+			B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
+			B.belly_data.can_taste = TRUE
 		else
 			vore_selected = vore_organs[1]
 
@@ -385,7 +382,7 @@
 	var/list/message_list = list()
 	for(var/obj/belly/B as anything in vore_organs)
 		//OV edit
-		if(B.hidden_by_armor)
+		if(B.belly_data.hidden_by_armor)
 			if(!show_pudge())
 				continue
 		//OV edit end
@@ -553,8 +550,6 @@
 			LAZYSET(SA.prey_excludes, src, world.time)*/
 		log_and_message_admins("[key_name(src)] used the OOC escape button to get out of [key_name(B.owner)] ([B.owner ? "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[B.owner.x];Y=[B.owner.y];Z=[B.owner.z]'>JMP</a>" : "null"])", src)
 
-		B.owner.handle_belly_update() //This is run whenever a belly's contents are changed.
-
 	//You've been turned into an item!
 	/*else if(tf_mob_holder && isvoice(src) && istype(src.loc, /obj/item)) //Commented out the TF stuff for now to get the rest working.
 		var/obj/item/item_to_destroy = src.loc //If so, let's destroy the item they just TF'd out of.
@@ -637,7 +632,7 @@
 /mob/living/proc/feedable_bellies()
 	var/list/bellies = list()
 	for(var/obj/belly/Y in src.vore_organs)
-		if(Y.is_feedable)
+		if(Y.belly_data.is_feedable)
 			bellies += Y
 	return bellies
 
@@ -853,7 +848,7 @@
 		updateVRPanel()
 		log_admin("VORE: [src] used Eat Trash to swallow [I].")
 
-		visible_message(span_warning(src.vore_selected.belly_format_string(src.vore_selected.trash_eater_in, I, item=I)))
+		visible_message(span_warning(src.vore_selected.belly_format_string(src.vore_selected.belly_data.trash_eater_in, I, item=I)))
 	}else{
 		to_chat(src,span_warning("You need to stay still to eat that!"))
 	}
@@ -1154,125 +1149,125 @@
 		for(var/belly in vore_organs)
 			if(isbelly(belly))
 				var/obj/belly/B = belly
-				to_chat(src, span_info(span_bold("Belly name:") + " [B.name]"))
-				to_chat(src, span_info(span_bold("Belly desc:") + " [B.desc]"))
-				to_chat(src, span_info(span_bold("Belly absorbed desc:") + " [B.absorbed_desc]"))
-				to_chat(src, span_info(span_bold("Vore verb:") + " [B.vore_verb]"))
+				to_chat(src, span_info(span_bold("Belly name:") + " [B.belly_data.name]"))
+				to_chat(src, span_info(span_bold("Belly desc:") + " [B.belly_data.desc]"))
+				to_chat(src, span_info(span_bold("Belly absorbed desc:") + " [B.belly_data.absorbed_desc]"))
+				to_chat(src, span_info(span_bold("Vore verb:") + " [B.belly_data.vore_verb]"))
 				to_chat(src, span_info(span_bold("Struggle messages (outside):")))
-				for(var/msg in B.struggle_messages_outside)
+				for(var/msg in B.belly_data.struggle_messages_outside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Struggle messages (inside):")))
-				for(var/msg in B.struggle_messages_inside)
+				for(var/msg in B.belly_data.struggle_messages_inside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed struggle messages (outside):")))
-				for(var/msg in B.absorbed_struggle_messages_outside)
+				for(var/msg in B.belly_data.absorbed_struggle_messages_outside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed struggle messages (inside):")))
-				for(var/msg in B.absorbed_struggle_messages_inside)
+				for(var/msg in B.belly_data.absorbed_struggle_messages_inside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape attempt messages (owner):")))
-				for(var/msg in B.escape_attempt_messages_owner)
+				for(var/msg in B.belly_data.escape_attempt_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape attempt messages (prey):")))
-				for(var/msg in B.escape_attempt_messages_prey)
+				for(var/msg in B.belly_data.escape_attempt_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape messages (owner):")))
-				for(var/msg in B.escape_messages_owner)
+				for(var/msg in B.belly_data.escape_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape messages (prey):")))
-				for(var/msg in B.escape_messages_prey)
+				for(var/msg in B.belly_data.escape_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape messages (outside):")))
-				for(var/msg in B.escape_messages_outside)
+				for(var/msg in B.belly_data.escape_messages_outside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape item messages (owner):")))
-				for(var/msg in B.escape_item_messages_owner)
+				for(var/msg in B.belly_data.escape_item_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape item messages (prey):")))
-				for(var/msg in B.escape_item_messages_prey)
+				for(var/msg in B.belly_data.escape_item_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape item messages (outside):")))
-				for(var/msg in B.escape_item_messages_outside)
+				for(var/msg in B.belly_data.escape_item_messages_outside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape fail messages (owner):")))
-				for(var/msg in B.escape_fail_messages_owner)
+				for(var/msg in B.belly_data.escape_fail_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Escape fail messages (prey):")))
-				for(var/msg in B.escape_fail_messages_prey)
+				for(var/msg in B.belly_data.escape_fail_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape attempt messages (owner):")))
-				for(var/msg in B.escape_attempt_absorbed_messages_owner)
+				for(var/msg in B.belly_data.escape_attempt_absorbed_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape attempt messages (prey):")))
-				for(var/msg in B.escape_attempt_absorbed_messages_prey)
+				for(var/msg in B.belly_data.escape_attempt_absorbed_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape messages (owner):")))
-				for(var/msg in B.escape_absorbed_messages_owner)
+				for(var/msg in B.belly_data.escape_absorbed_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape messages (prey):")))
-				for(var/msg in B.escape_absorbed_messages_prey)
+				for(var/msg in B.belly_data.escape_absorbed_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape messages (outside):")))
-				for(var/msg in B.escape_absorbed_messages_outside)
+				for(var/msg in B.belly_data.escape_absorbed_messages_outside)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape fail messages (owner):")))
-				for(var/msg in B.escape_fail_absorbed_messages_owner)
+				for(var/msg in B.belly_data.escape_fail_absorbed_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorbed escape fail messages (prey):")))
-				for(var/msg in B.escape_fail_absorbed_messages_prey)
+				for(var/msg in B.belly_data.escape_fail_absorbed_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Primary transfer messages (owner):")))
-				for(var/msg in B.primary_transfer_messages_owner)
+				for(var/msg in B.belly_data.primary_transfer_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Primary transfer messages (prey):")))
-				for(var/msg in B.primary_transfer_messages_prey)
+				for(var/msg in B.belly_data.primary_transfer_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Secondary transfer messages (owner):")))
-				for(var/msg in B.secondary_transfer_messages_owner)
+				for(var/msg in B.belly_data.secondary_transfer_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Secondary transfer messages (prey):")))
-				for(var/msg in B.secondary_transfer_messages_prey)
+				for(var/msg in B.belly_data.secondary_transfer_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Digest chance messages (owner):")))
-				for(var/msg in B.digest_chance_messages_owner)
+				for(var/msg in B.belly_data.digest_chance_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Digest chance messages  (prey):")))
-				for(var/msg in B.digest_chance_messages_prey)
+				for(var/msg in B.belly_data.digest_chance_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorb chance messages (owner):")))
-				for(var/msg in B.absorb_chance_messages_owner)
+				for(var/msg in B.belly_data.absorb_chance_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorb chance messages  (prey):")))
-				for(var/msg in B.absorb_chance_messages_prey)
+				for(var/msg in B.belly_data.absorb_chance_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Digest messages (owner):")))
-				for(var/msg in B.digest_messages_owner)
+				for(var/msg in B.belly_data.digest_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Digest messages (prey):")))
-				for(var/msg in B.digest_messages_prey)
+				for(var/msg in B.belly_data.digest_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorb messages (owner):")))
-				for(var/msg in B.absorb_messages_owner)
+				for(var/msg in B.belly_data.absorb_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Absorb messages (prey):")))
-				for(var/msg in B.absorb_messages_prey)
+				for(var/msg in B.belly_data.absorb_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Unabsorb messages (owner):")))
-				for(var/msg in B.unabsorb_messages_owner)
+				for(var/msg in B.belly_data.unabsorb_messages_owner)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Unabsorb messages (prey):")))
-				for(var/msg in B.unabsorb_messages_prey)
+				for(var/msg in B.belly_data.unabsorb_messages_prey)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Examine messages (when full):")))
-				for(var/msg in B.examine_messages)
+				for(var/msg in B.belly_data.examine_messages)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Examine messages (with absorbed targets):")))
-				for(var/msg in B.examine_messages_absorbed)
+				for(var/msg in B.belly_data.examine_messages_absorbed)
 					to_chat(src, span_info("[msg]"))
 				to_chat(src, span_info(span_bold("Emote lists:")))
-				for(var/EL in B.emote_lists)
+				for(var/EL in B.belly_data.emote_lists)
 					to_chat(src, span_info(span_bold("[EL]:")))
-					for(var/msg in B.emote_lists[EL])
+					for(var/msg in B.belly_data.emote_lists[EL])
 						to_chat(src, span_info("[msg]"))
 
 /**
@@ -1300,24 +1295,24 @@
 	for (var/belly in vore_organs)
 		var/obj/belly/B = belly
 
-		var/fill_percentage = round((B.custom_max_volume > 0 ? B.reagents.total_volume / B.custom_max_volume : 0) * 100)
+		var/fill_percentage = round((B.belly_data.custom_max_volume > 0 ? B.reagents.total_volume / B.belly_data.custom_max_volume : 0) * 100)
 
-		if(B.show_fullness_messages)
+		if(B.belly_data.show_fullness_messages)
 			switch(fill_percentage)
 				if(0 to 20)
-					if(B.liquid_fullness1_messages)
+					if(B.belly_data.liquid_fullness1_messages)
 						message += B.get_reagent_examine_msg1()
 				if(20 to 40)
-					if(B.liquid_fullness2_messages)
+					if(B.belly_data.liquid_fullness2_messages)
 						message += B.get_reagent_examine_msg2()
 				if(40 to 60)
-					if(B.liquid_fullness3_messages)
+					if(B.belly_data.liquid_fullness3_messages)
 						message += B.get_reagent_examine_msg3()
 				if(60 to 80)
-					if(B.liquid_fullness4_messages)
+					if(B.belly_data.liquid_fullness4_messages)
 						message += B.get_reagent_examine_msg4()
 				if(80 to 100)
-					if(B.liquid_fullness5_messages)
+					if(B.belly_data.liquid_fullness5_messages)
 						message += B.get_reagent_examine_msg5()
 
 	return message
@@ -1393,12 +1388,10 @@
 					return FALSE
 
 				if(TG == user)
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from their [RTB.get_belly_name()] into their [TB.get_belly_name()]."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] into their [TB.get_belly_name()]."))
 				else
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from [TG]'s [RTB.get_belly_name()] into their [TB.get_belly_name()]."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into their [TB.get_belly_name()]."))
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_VORE, 1, 0, TB)
-				if(RTB.count_liquid_for_sprite || TB.count_liquid_for_sprite)
-					handle_belly_update()
 
 			else if(TR.receive_reagents == FALSE)
 				to_chat(user, span_warning("This person's prefs dont allow that!"))
@@ -1415,15 +1408,11 @@
 					return FALSE
 
 				if(TG == user)
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from their [RTB.get_belly_name()] into [TR]'s [TB.get_belly_name()]."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] into [TR]'s [TB.get_belly_name()]."))
 				else
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from [TG]s [RTB.get_belly_name()] into [TR]'s [TB.get_belly_name()]."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]s [RTB.get_belly_name()] into [TR]'s [TB.get_belly_name()]."))
 
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_VORE, 1, 0, TB)
-				if(RTB.count_liquid_for_sprite)
-					handle_belly_update()
-				if(TB.count_liquid_for_sprite)
-					TR.handle_belly_update()
 
 
 		if("Stomach")
@@ -1438,12 +1427,10 @@
 
 			if(TR == user) //Proceed, we dont need to have prefs enabled for transfer within user
 				if(TG == user)
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from their [RTB.get_belly_name()] into their stomach."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] into their stomach."))
 				else
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from [TG]'s [RTB.get_belly_name()] into their stomach."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into their stomach."))
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_INGEST, 1, 0, null)
-				if(RTB.count_liquid_for_sprite)
-					handle_belly_update()
 
 			else if(TR.receive_reagents == FALSE)
 				to_chat(user, span_warning("This person's prefs dont allow that!"))
@@ -1451,17 +1438,15 @@
 
 			else
 				if(TG == user)
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from their [RTB.get_belly_name()] into [TR]'s stomach."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] into [TR]'s stomach."))
 				else
-					user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from [TG]'s [RTB.get_belly_name()] into [TR]'s stomach."))
+					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into [TR]'s stomach."))
 
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_INGEST, 1, 0, null)
-				log_combat(user,TR,"Transfered [RTB.reagent_name] from [TG]'s [RTB] to [TR]'s Stomach")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
-				if(RTB.count_liquid_for_sprite)
-					handle_belly_update()
+				log_combat(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB] to [TR]'s Stomach")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
 
 		if("Container")
-			if(RTB.reagentid == REAGENT_ID_STOMACID)
+			if(RTB.belly_data.reagent_chosen == REAGENT_ID_STOMACID)
 				return
 			var/list/choices = list()
 			for(var/obj/item/reagent_containers/rc in view(1,user.loc))
@@ -1480,41 +1465,32 @@
 				return //No long distance transfer
 
 			if(TG == user)
-				user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from their [RTB.get_belly_name()] into [T]."))
+				user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] into [T]."))
 			else
-				user.emote(1, span_notice("[RTB.reagent_transfer_verb] [RTB.reagent_name] from [TG]'s [RTB.get_belly_name()] into [T]."))
+				user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into [T]."))
 
 			RTB.reagents.vore_trans_to_con(T, transfer_amount, 1, 0)
-			log_combat(user, T,"Transfered [RTB.reagent_name] from [TG]'s [RTB] to a [T]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
-			if(RTB.count_liquid_for_sprite)
-				handle_belly_update()
+			log_combat(user, T,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB] to a [T]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
 		if("Floor")
-			if(RTB.reagentid == REAGENT_ID_WATER)
+			if(RTB.belly_data.reagent_chosen == REAGENT_ID_WATER)
 				return
 			var/amount_removed = RTB.reagents.remove_any(transfer_amount)
-			if(RTB.count_liquid_for_sprite)
-				handle_belly_update()
 			var/puddle_amount = round(amount_removed/5)
 
 			if(puddle_amount == 0)
-				to_chat(user,span_notice("[RTB.reagent_name] dripples from the [RTB.get_belly_name()], not enough to form a puddle."))
+				to_chat(user,span_notice("[RTB.belly_data.reagent_name] dripples from the [RTB.get_belly_name()], not enough to form a puddle."))
 				return
 
 			if(TG == user)
-				user.emote(1, span_notice("spills [RTB.reagent_name] from their [RTB.get_belly_name()] onto the floor!"))
+				user.emote(1, span_notice("spills [RTB.belly_data.reagent_name] from their [RTB.get_belly_name()] onto the floor!"))
 			else
-				user.emote(1, span_notice("spills [RTB.reagent_name] from [TG]'s [RTB.get_belly_name()] onto the floor!"))
-
-			/*if (RTB.custom_reagentcolor)
-				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.reagent_name, RTB.custom_reagentcolor, RTB.reagentid, puddle_amount, user.ckey, TG.ckey)
-			else
-				new /obj/effect/decal/cleanable/blood/reagent(TG.loc, RTB.reagent_name, RTB.reagentcolor, RTB.reagentid, puddle_amount, user.ckey, TG.ckey)*/
+				user.emote(1, span_notice("spills [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] onto the floor!"))
 
 			var/soundfile
-			if(!RTB.fancy_vore)
-				soundfile = GLOB.classic_release_sounds[RTB.release_sound]
+			if(!RTB.belly_data.fancy_vore)
+				soundfile = GLOB.classic_release_sounds[RTB.belly_data.release_sound]
 			else
-				soundfile = GLOB.fancy_release_sounds[RTB.release_sound]
+				soundfile = GLOB.fancy_release_sounds[RTB.belly_data.release_sound]
 			if(soundfile)
 				playsound(src, soundfile, vol = 100, vary = 1, falloff = VORE_SOUND_FALLOFF, pref_toggle = "eating_noises")
 

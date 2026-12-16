@@ -123,6 +123,9 @@
 	data["max_belly_name"] = BELLIES_NAME_MAX
 	data["max_egg_cycles"] = 10
 
+	var/obj/belly/selected = host.vore_selected
+	data["selected_egg_cycles"] = selected?.belly_data.egg_cycles
+
 	return data
 
 /datum/vore_look/ui_data(mob/user)
@@ -167,7 +170,7 @@
 
 			// has to be a root data element for partial updates
 			var/obj/belly/selected = host.vore_selected
-			data["partial_selected_egg_cycles"] = selected?.egg_cycles
+			data["partial_selected_egg_cycles"] = selected?.belly_data.egg_cycles
 
 		if(VORE_INSIDE_TAB)
 			// Content Data
@@ -289,12 +292,12 @@
 				return TRUE
 
 			var/obj/belly/NB = new(host)
-			NB.name = new_name
+			NB.set_name(new_name)
 			host.vore_selected = NB
 			//Ensures that new stomachs that are made have the same silicon overlay pref as the first stomach.
 			if(LAZYLEN(host.vore_organs))
 				var/obj/belly/belly_to_check = host.vore_organs[1]
-				NB.silicon_belly_overlay_preference = belly_to_check.silicon_belly_overlay_preference
+				NB.belly_data.silicon_belly_overlay_preference = belly_to_check.belly_data.silicon_belly_overlay_preference
 			unsaved_changes = TRUE
 			return TRUE
 		if("importpanel")
@@ -334,15 +337,6 @@
 					return TRUE
 			else if(host.real_name != host.client.prefs.real_name || (!ishuman(host)))
 				var/choice = tgui_alert(ui.user, "Warning: Saving your vore panel while playing what is very-likely not your normal character will overwrite whatever character you have loaded in character setup. Maybe this is your 'playing a simple mob' slot, though. Are you SURE you want to overwrite your current slot with these vore bellies?", "WARNING!", list("No, abort!", "Yes, save."))
-				if(choice != "Yes, save.")
-					return TRUE
-			// Lets check for unsavable bellies...
-			var/list/unsavable_bellies = list()
-			for(var/obj/belly/B in host.vore_organs)
-				if(B.prevent_saving)
-					unsavable_bellies += B.name
-			if(LAZYLEN(unsavable_bellies))
-				var/choice = tgui_alert(ui.user, "Warning: One or more of your vore organs are unsavable. Saving now will save every vore belly except \[[jointext(unsavable_bellies, ", ")]\]. Are you sure you want to save?", "WARNING!", list("No, abort!", "Yes, save."))
 				if(choice != "Yes, save.")
 					return TRUE
 			if(!host.save_vore_prefs())
@@ -835,14 +829,14 @@
 				return TRUE
 
 			var/obj/belly/TB = host.vore_selected
-			to_chat(user,span_warning("You begin to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-			to_chat(M,span_warning("[host] begins to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+			to_chat(user,span_warning("You begin to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+			to_chat(M,span_warning("[host] begins to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
 			to_chat(OB.owner,span_warning("Someone inside you is eating someone else!"))
 
 			sleep(NONHUMAN_PREY_SWALLOW_TIME) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
-				to_chat(user,span_warning("You manage to [lowertext(TB.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-				to_chat(M,span_warning("[host] manages to [lowertext(TB.vore_verb)] you into their [lowertext(TB.name)]!"))
+				to_chat(user,span_warning("You manage to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
+				to_chat(M,span_warning("[host] manages to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
 				to_chat(OB.owner,span_warning("Someone inside you has eaten someone else!"))
 				if(M.absorbed)
 					M.absorbed = FALSE

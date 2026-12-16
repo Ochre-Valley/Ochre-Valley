@@ -1,20 +1,20 @@
 // Belly helpers
 /obj/belly/proc/create_egg()
 	var/egg_path = /obj/item/vore_egg
-	if(egg_type in GLOB.tf_vore_egg_types)
-		egg_path = GLOB.tf_vore_egg_types[egg_type]
+	if(belly_data.egg_type in GLOB.tf_vore_egg_types)
+		egg_path = GLOB.tf_vore_egg_types[belly_data.egg_type]
 
 	var/obj/item/vore_egg/egg_in_progress = new egg_path(src)
 
 	log_game("Egg created by [key_name(usr)] in [key_name(owner)]")
 	egg_in_progress.creator = "[key_name(owner)]"
 
-	if(egg_name)
-		egg_in_progress.egg_name = egg_name
-		egg_in_progress.name = egg_name
+	if(belly_data.egg_name)
+		egg_in_progress.egg_name = belly_data.egg_name
+		egg_in_progress.name = belly_data.egg_name
 
-	if(egg_size)
-		egg_in_progress.transform = egg_in_progress.transform.Scale(egg_size, egg_size)
+	if(belly_data.egg_size)
+		egg_in_progress.transform = egg_in_progress.transform.Scale(belly_data.egg_size, belly_data.egg_size)
 
 	return egg_in_progress
 

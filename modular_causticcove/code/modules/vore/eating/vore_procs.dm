@@ -116,9 +116,9 @@
 	else if(pred.is_slipping)
 		success_msg = span_warning("[prey] suddenly slips inside of [pred]'s [lowertext(belly.name)] as [pred] slides into them!")
 	else if(user == pred) //Feeding someone to yourself
-		success_msg = span_warning("[pred] manages to [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.name)]!")
+		success_msg = span_warning("[pred] manages to [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.name)]!")
 	else //Feeding someone to another person
-		success_msg = span_warning("[user] manages to make [pred] [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.name)]!")
+		success_msg = span_warning("[user] manages to make [pred] [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.name)]!")
 	return success_msg
 
 /**
@@ -135,9 +135,9 @@
 	else if(pred.is_slipping)
 		attempt_msg = span_warning("It seems like [prey] is gonna end up inside [pred]'s [lowertext(belly.name)] as [pred] comes sliding over!")
 	else if(user == pred) //Feeding someone to yourself
-		attempt_msg = span_warning("[pred] is attempting to [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.name)]!")
+		attempt_msg = span_warning("[pred] is attempting to [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.name)]!")
 	else //Feeding someone to another person
-		attempt_msg = span_warning("[user] is attempting to make [pred] [lowertext(belly.vore_verb)] [prey] into their [lowertext(belly.name)]!")
+		attempt_msg = span_warning("[user] is attempting to make [pred] [lowertext(belly.belly_data.vore_verb)] [prey] into their [lowertext(belly.name)]!")
 	return attempt_msg
 
 /**
@@ -148,7 +148,7 @@
 /proc/get_vore_message_range(mob/living/user, mob/living/prey, mob/living/pred, obj/belly/belly)
 	var/message_range = world.view
 	if(!pred.is_slipping && !prey.is_slipping) //We only care about privacy preference if it's NOT a spontaneous vore.
-		switch(belly.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
+		switch(belly.belly_data.eating_privacy_local) //if("loud") case not added, as it would not modify message_range
 			if("default")
 				if(pred.eating_privacy_global)
 					message_range = 1

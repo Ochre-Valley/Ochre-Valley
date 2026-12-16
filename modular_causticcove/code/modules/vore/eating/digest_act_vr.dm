@@ -25,7 +25,7 @@
 	if(splashing > 0)
 		g_damage = 0.25 * splashing
 	else if(istype(B))
-		g_damage = 0.25 * (B.digest_brute + B.digest_burn) / touchable_amount
+		g_damage = 0.25 * (B.belly_data.digest_brute + B.belly_data.digest_burn) / touchable_amount
 	if(g_damage <= 0)
 		return FALSE
 	if(g_damage > digest_stage)
@@ -54,8 +54,8 @@
 				cleanname = "[d_stage_name] [oldname]"
 				wash_atom(src,CLEAN_STRONG)
 				if(istype(B))
-					gurgled_color = B.contamination_color //Apply the correct color setting so uncontaminable things can still have the right overlay.
-					gurgle_contaminate(B, B.contamination_flavor, B.contamination_color)
+					gurgled_color = B.belly_data.contamination_color //Apply the correct color setting so uncontaminable things can still have the right overlay.
+					gurgle_contaminate(B, B.belly_data.contamination_flavor, B.belly_data.contamination_color)
 	if(digest_stage <= 0)
 		for(var/mob/living/M in contents)//Drop mobs from objects(shoes) before deletion
 			if(item_storage)
@@ -72,8 +72,8 @@
 		var/g_sound_volume = 100
 		var/noise_freq = 42500
 		if(istype(B))
-			g_sound_volume = B.sound_volume
-			noise_freq = B.noise_freq
+			g_sound_volume = B.belly_data.sound_volume
+			noise_freq = B.belly_data.noise_freq
 		var/soundfile
 		if(w_class >= 4)
 			soundfile = pick('modular_causticcove/sound/cvore/vore/shortgurgles/gurgle_l1.ogg', 'modular_causticcove/sound/cvore/vore/shortgurgles/gurgle_l2.ogg', 'modular_causticcove/sound/cvore/vore/shortgurgles/gurgle_l3.ogg')
@@ -113,9 +113,9 @@
 		if(istype(B) && istype(src, /obj/item/reagent_containers/food))
 			if(ishuman(B.owner) && reagents)
 				var/mob/living/carbon/human/H = B.owner
-				reagents.trans_to(H.reagents, (reagents.total_volume), B.nutrition_percent / 100, 0)
+				reagents.trans_to(H.reagents, (reagents.total_volume), B.belly_data.nutrition_percent / 100, 0)
 			else if(isliving(B.owner))
-				B.owner.nutrition += 15 * w_class * B.nutrition_percent / 100
+				B.owner.nutrition += 15 * w_class * B.belly_data.nutrition_percent / 100
 			/*sif(istype(src,/obj/item/reagent_containers/food/snacks))
 				//var/obj/item/reagent_containers/food/snacks/goodmeal = src //What a typecast
 				//Drop the leftover garbage when the food melts
@@ -123,7 +123,7 @@
 					new goodmeal.package_trash(src)
 				if(goodmeal.trash)
 					new goodmeal.trash(src)*/
-		if(istype(B) && B.item_digest_logs)
+		if(istype(B) && B.belly_data.item_digest_logs)
 			to_chat(B.owner, span_notice("[src] was digested inside your [lowertext(B.name)]."))
 		if(istype(src,/obj/item/storage/belt))	//OV EDIT START - INVENTORY RETURN PORT FROM RS#1261
 			if(isliving(src.loc))

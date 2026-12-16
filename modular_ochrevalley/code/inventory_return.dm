@@ -165,7 +165,7 @@ SUBSYSTEM_DEF(inventory_return)
 	var/should_preserve = TRUE
 	if(isbelly(L.loc))
 		var/obj/belly/predbelly = L.loc
-		if(predbelly.mode_flags & DM_FLAG_STRIP_DIGEST)
+		if(predbelly.belly_data.mode_flags & DM_FLAG_STRIP_DIGEST)
 			if(L.client?.prefs_vr.strip_pref)
 				should_preserve = FALSE
 	for(var/obj/belly/B in L.vore_organs)
