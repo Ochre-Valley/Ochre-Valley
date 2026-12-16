@@ -1,0 +1,4 @@
+author: "DunnBunV"
+delete-after: True
+changes:
+  - bugfix: "Werewolves now retain their OOC and ERP notes when transformed"
