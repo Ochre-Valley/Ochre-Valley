@@ -57,3 +57,8 @@
 	user.make_sucking_noise(do_subtle)
 	var/obj/item/dildo/used_item = user.get_active_held_item()
 	sex_session.perform_sex_action(target, 0, used_item.pleasure, TRUE, sex_session.speed, sex_session.force)
+
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_NECK, 10)
+	//OV EDIT END

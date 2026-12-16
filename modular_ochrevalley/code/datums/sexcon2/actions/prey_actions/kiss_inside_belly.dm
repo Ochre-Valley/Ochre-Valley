@@ -31,6 +31,8 @@
 			prey_effect = "passionately makes out with"
 		if(SEX_FORCE_EXTREME)
 			prey_effect = "feverishly ravishes"
+		if(SEX_FORCE_DANGEROUS)
+			prey_effect = "frantically snogs"
 	user.visible_message(sex_session.spanify_force("[user] [prey_effect] [target]'s [belly_name]..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
 /datum/sex_action/vore/kiss_inside/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)

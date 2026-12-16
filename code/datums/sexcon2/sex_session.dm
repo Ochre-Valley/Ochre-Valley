@@ -35,6 +35,7 @@
 	var/static/list/mid_force_adjectives		= list("firmly", "vigorously", "eagerly", "steadily", "intently")
 	var/static/list/high_force_adjectives		= list("roughly", "carelessly", "forcefully", "fervently", "fiercely")
 	var/static/list/extreme_force_adjectives	= list("brutally", "violently", "relentlessly", "savagely", "mercilessly")
+	var/static/list/dangerous_force_adjectives	= list("dangerously", "recklessly", "harmfully", "maniacally", "monstrously") //OV EDIT END
 
 /datum/sex_session/New(mob/living/carbon/human/session_user, mob/living/carbon/human/session_target)
 	user = session_user
@@ -310,6 +311,10 @@
 			return 2.0
 		if(SEX_FORCE_EXTREME)
 			return 2.5
+		//OV EDIT
+		if(SEX_FORCE_DANGEROUS)
+			return 2.5
+		//OV EDIT END
 
 /datum/sex_session/proc/adjust_speed(amt)
 	speed = clamp(speed + amt, SEX_SPEED_MIN, SEX_SPEED_MAX)
@@ -341,6 +346,10 @@
 			return "<font color='#f05ee1'>ROUGH</font>"
 		if(SEX_FORCE_EXTREME)
 			return "<font color='#d146f5'>BRUTAL</font>"
+		//OV EDIT
+		if(SEX_FORCE_DANGEROUS)
+			return "<font color='#ff0000'>DANGEROUS</font>"
+		//OV EDIT END
 
 /datum/sex_session/proc/get_speed_string()
 	switch(speed)
@@ -376,6 +385,10 @@
 			return pick(high_force_adjectives)
 		if(SEX_FORCE_EXTREME)
 			return pick(extreme_force_adjectives)
+		//OV EDIT
+		if(SEX_FORCE_DANGEROUS)
+			return pick(dangerous_force_adjectives)
+		//OV EDIT END
 
 /datum/sex_session/proc/spanify_force(string)
 	switch(force)
@@ -387,12 +400,16 @@
 			return "<span class='love_high'>[string]</span>"
 		if(SEX_FORCE_EXTREME)
 			return "<span class='love_extreme'>[string]</span>"
+		//OV EDIT
+		if(SEX_FORCE_DANGEROUS)
+			return "<span class='love_extreme'>[string]</span>"
+		//OV EDIT END
 
 /datum/sex_session/proc/get_force_sound()
 	switch(force)
 		if(SEX_FORCE_LOW, SEX_FORCE_MID)
 			return pick(SEX_SOUNDS_SLOW)
-		if(SEX_FORCE_HIGH, SEX_FORCE_EXTREME)
+		if(SEX_FORCE_HIGH, SEX_FORCE_EXTREME, SEX_FORCE_DANGEROUS)
 			return pick(SEX_SOUNDS_HARD)
 
 /datum/sex_session/ui_interact(mob/user, datum/tgui/ui)
@@ -423,7 +440,7 @@
 
 	// Static UI strings
 	data["speed_names"] = list("SLOW", "STEADY", "QUICK", "UNRELENTING")
-	data["force_names"] = list("GENTLE", "FIRM", "ROUGH", "BRUTAL")
+	data["force_names"] = list("GENTLE", "FIRM", "ROUGH", "BRUTAL", "DANGEROUS") //OV EDIT - added dangerous
 	data["has_penis"] = user.getorganslot(ORGAN_SLOT_PENIS) ? TRUE : FALSE
 
 	// Check if user has knotted penis
@@ -460,6 +477,7 @@
 	data["frozen"] = arousal_data["frozen"] || FALSE
 	data["freeuse"] = my_user.freeuse || FALSE
 	data["doing_subtly"] = doing_subtly || FALSE
+	data["erp_damage"] = my_user.erp_damage || FALSE //OV ADD
 
 	// Which actions can be performed
 	var/list/can_perform = list()
@@ -524,6 +542,12 @@
 			user.freeuse = !user.freeuse
 			to_chat(user, span_notice("Positioning and exposure checks are now [user.freeuse ? "disabled" : "enabled"]."))
 			. = TRUE
+		//OV EDIT
+		if("toggle_erp_damage")
+			user.erp_damage = !user.erp_damage
+			to_chat(user, span_notice("ERP damage is now [user.erp_damage ? "enabled, damage can be dealt through dangerous ERP intensity" : "disabled, neither you nor your partner can take damage via ERP"]."))
+			. = TRUE
+		// OV EDIT END
 		if("toggle_subtle")
 			doing_subtly = !doing_subtly
 			to_chat(user, span_notice("My actions will now be [doing_subtly ? "visible only to those close" : "everyone in range."]."))

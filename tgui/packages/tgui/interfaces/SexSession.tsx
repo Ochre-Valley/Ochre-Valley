@@ -21,7 +21,7 @@ export const SexSession = () => {
 
   // Color mapping for speed and force (matching old sexcon)
   const speedColors = ['#eac8de', '#e9a8d1', '#f05ee1', '#d146f5'];
-  const forceColors = ['#eac8de', '#e9a8d1', '#f05ee1', '#d146f5'];
+  const forceColors = ['#eac8de', '#e9a8d1', '#f05ee1', '#d146f5', '#ff0000']; //OV EDIT - added dangerous color
 
   // Split actions into two columns
   const filteredActions = data.actions.filter((action) =>
@@ -125,8 +125,11 @@ export const SexSession = () => {
                     <Button
                       inline
                       compact
-                      onClick={() =>
-                        act('set_force', { value: Math.min(4, data.force + 1) })
+                      onClick={
+                        () =>
+                          act('set_force', {
+                            value: Math.min(5, data.force + 1),
+                          }) //OV EDIT - changed max from 4 to 5
                       }
                     >
                       &gt;
@@ -165,6 +168,16 @@ export const SexSession = () => {
                       {data.freeuse
                         ? 'UNRESTRICTED ERP: ON'
                         : 'UNRESTRICTED ERP: OFF'}
+                      {/*OV edit*/}
+                    </Button>
+                    {' | '}
+                    <Button
+                      inline
+                      compact
+                      color="transparent"
+                      onClick={() => act('toggle_erp_damage')}
+                    >
+                      {data.erp_damage ? 'ERP DAMAGE: ON' : 'ERP DAMAGE: OFF'}
                       {/*OV edit*/}
                     </Button>
                     {!!data.has_knotted_penis && (

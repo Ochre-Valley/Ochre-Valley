@@ -31,6 +31,8 @@
 			prey_effect = "sloshes"
 		if(SEX_FORCE_EXTREME)
 			prey_effect = "churns over"
+		if(SEX_FORCE_DANGEROUS)
+			prey_effect = "thrashes"
 	user.visible_message(sex_session.spanify_force("[user] [sex_session.get_generic_force_adjective(do_subtle)] [prey_effect] [target] within [user.p_their()] [belly_name]..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
 /datum/sex_action/vore/slosh/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -50,6 +52,8 @@
 			pain_level = 0
 		if(SEX_FORCE_EXTREME)
 			pain_level = 1
+		if(SEX_FORCE_DANGEROUS)
+			pain_level = 2
 
 	sex_session.perform_sex_action(user, 1, 0, TRUE, sex_session.speed, sex_session.force)
 	if(target.digest_pain)
@@ -58,6 +62,10 @@
 		sex_session.perform_sex_action(target, 0, 0, FALSE, sex_session.speed, sex_session.force)
 
 	sex_session.handle_passive_ejaculation(target)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_CHEST, 0)
+	//OV EDIT END
 
 /datum/sex_action/vore/slosh/handle_climax_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)

@@ -4170,6 +4170,7 @@
 #include "modular_ochrevalley\code\cooked\cooked_pastry.dm"
 #include "modular_ochrevalley\code\cooked\sweet.dm"
 #include "modular_ochrevalley\code\datums\character_flaw\_character_flaw.dm"
+#include "modular_ochrevalley\code\datums\sexcon2\actions\_base_action.dm"
 #include "modular_ochrevalley\code\datums\character_flaw\dormancy.dm"
 #include "modular_ochrevalley\code\datums\components\breakin_protection.dm"
 #include "modular_ochrevalley\code\datums\components\gnoll_invisibility_restrictions.dm"
