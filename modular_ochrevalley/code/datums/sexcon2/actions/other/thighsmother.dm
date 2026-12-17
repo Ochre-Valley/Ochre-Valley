@@ -43,7 +43,7 @@
 	var/datum/sex_session/sex_session = get_sex_session(user, target)
 	var/do_subtle = sex_session.doing_subtly
 	var/target_effect
-	var/choke_damage = 10
+	//var/choke_damage = 10
 	switch(sex_session.force)
 		if(SEX_FORCE_LOW)
 			target_effect = "squeezes"
