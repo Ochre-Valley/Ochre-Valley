@@ -485,10 +485,9 @@
 			//OV Edit
 			if(SFX_COWBELL)
 				soundin = pick(
-							'modular_ochrevalley/sounds/cowbell/cowbell 1.ogg',
-							'modular_ochrevalley/sounds/cowbell/cowbell 2.ogg',
-							'modular_ochrevalley/sounds/cowbell/cowbell 3.ogg',
-							'modular_ochrevalley/sounds/cowbell/cowbell 4.ogg',
+							'modular_ochrevalley/sounds/cowbell/cbjingle1.ogg',
+							'modular_ochrevalley/sounds/cowbell/cbjingle2.ogg',
+							'modular_ochrevalley/sounds/cowbell/cbjingle3.ogg',
 							)
 			//OV Edit end
 			if(SFX_WOOD_ARMOR)
