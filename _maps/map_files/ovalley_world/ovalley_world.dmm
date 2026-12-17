@@ -62,6 +62,138 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue)
+"aag" = (
+/obj/item/clothing/head/peaceflower{
+	pixel_x = 9;
+	pixel_y = 7
+	},
+/obj/structure/table/vtable{
+	pixel_x = 16
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/bath)
+"aah" = (
+/obj/item/paper/scroll{
+	pixel_y = 7
+	},
+/obj/item/natural/feather{
+	pixel_y = 7
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/bath)
+"aai" = (
+/obj/item/candle/eora/lit{
+	pixel_x = -9;
+	pixel_y = 5
+	},
+/obj/structure/table/vtable/v2{
+	pixel_x = -16
+	},
+/turf/open/floor/carpet/purple,
+/area/rogue/indoors/town/bath)
+"aaj" = (
+/obj/item/candle/eora/lit{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/obj/structure/table/vtable{
+	pixel_x = 16
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/town/bath)
+"aak" = (
+/obj/item/alch/rosa{
+	pixel_y = 8;
+	pixel_x = 10
+	},
+/obj/item/clothing/neck/roguetown/psicross/eora{
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/town/bath)
+"aal" = (
+/obj/item/mini_flagpole/bathhouse{
+	pixel_y = 21;
+	pixel_x = -8
+	},
+/obj/structure/table/vtable/v2{
+	pixel_x = -16
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/indoors/town/bath)
+"aam" = (
+/obj/item/candle/eora/lit{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/obj/structure/table/vtable{
+	pixel_x = 16
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/bath)
+"aan" = (
+/obj/machinery/light/rogue/candle/floorcandle/pink,
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/bath)
+"aao" = (
+/obj/item/candle/eora/lit{
+	pixel_x = -9;
+	pixel_y = 5
+	},
+/obj/structure/table/vtable/v2{
+	pixel_x = -16
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/indoors/town/bath)
+"aap" = (
+/obj/item/alch/rosa{
+	pixel_y = 8;
+	pixel_x = 8
+	},
+/obj/item/candle/eora/lit{
+	pixel_y = 12;
+	pixel_x = -11
+	},
+/obj/machinery/light/rogue/candle/blue,
+/obj/structure/table/vtable,
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/bath)
+"aaq" = (
+/obj/item/candle/eora/lit{
+	pixel_x = 11;
+	pixel_y = 12
+	},
+/obj/item/bouquet/rosa,
+/obj/structure/table/vtable/v2,
+/turf/open/floor/rogue/tile/brick,
+/area/rogue/indoors/town/bath)
+"aar" = (
+/obj/item/alch/rosa{
+	pixel_y = 8;
+	pixel_x = 20
+	},
+/obj/item/candle/eora/lit{
+	pixel_y = 12;
+	pixel_x = -11
+	},
+/obj/item/bouquet/rosa,
+/obj/structure/table/vtable,
+/turf/open/floor/rogue/tile/brick,
+/area/rogue/indoors/town/bath)
+"aas" = (
+/obj/item/candle/eora/lit{
+	pixel_x = 11;
+	pixel_y = 12
+	},
+/obj/machinery/light/rogue/candle/blue,
+/obj/structure/table/vtable/v2,
+/turf/open/floor/rogue/tile/harem,
+/area/rogue/indoors/town/bath)
+"aat" = (
+/obj/item/candle/yellow,
+/obj/structure/table/vtable/v2,
+/turf/open/floor/carpet/royalblack,
+/area/rogue)
 "aaD" = (
 /obj/structure/table/wood/large_table,
 /obj/item/flashlight/flare/torch/lantern,
@@ -1088,13 +1220,6 @@
 /obj/structure/fluff/railing/wood/west,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue)
-"aXJ" = (
-/obj/item/clothing/head/peaceflower{
-	pixel_x = 9;
-	pixel_y = 7
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/bath)
 "aXZ" = (
 /obj/item/candle/eora/lit{
 	pixel_x = -7;
@@ -2528,13 +2653,6 @@
 /obj/structure/closet/crate/chest/crate,
 /turf/open/floor/rogue/wood,
 /area/rogue)
-"cEb" = (
-/obj/item/candle/eora/lit{
-	pixel_x = -9;
-	pixel_y = 5
-	},
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/bath)
 "cEd" = (
 /obj/item/roguegem/violet,
 /obj/structure/closet/crate/chest/neu_fancy,
@@ -2543,13 +2661,6 @@
 /obj/item/clothing/ring/rose,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/exposed/bath/vault)
-"cEu" = (
-/obj/item/candle/eora/lit{
-	pixel_x = 9;
-	pixel_y = 5
-	},
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/bath)
 "cEx" = (
 /obj/structure/fluff/railing/corner,
 /obj/machinery/light/rogue/firebowl/off,
@@ -3125,22 +3236,6 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue)
-"diE" = (
-/obj/structure/table/vtable{
-	pixel_x = -16
-	},
-/obj/structure/table/vtable/v2{
-	pixel_x = 16
-	},
-/obj/item/alch/rosa{
-	pixel_y = 8;
-	pixel_x = 10
-	},
-/obj/item/clothing/neck/roguetown/psicross/eora{
-	pixel_y = 8
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/town/bath)
 "diF" = (
 /obj/machinery/light/rogue/candle/blue{
 	pixel_y = -32
@@ -6366,13 +6461,6 @@
 	},
 /turf/open/floor/rogue/church,
 /area/rogue)
-"gFM" = (
-/obj/item/candle/eora/lit{
-	pixel_x = -9;
-	pixel_y = 5
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/bath)
 "gFO" = (
 /obj/machinery/light/rogue/candle,
 /obj/effect/decal/cobbleedge{
@@ -9273,15 +9361,6 @@
 	},
 /turf/closed/wall/mineral/rogue/decowood,
 /area/rogue)
-"jXK" = (
-/obj/structure/table/vtable/v2,
-/obj/item/candle/eora/lit{
-	pixel_x = 11;
-	pixel_y = 12
-	},
-/obj/machinery/light/rogue/candle/blue,
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/bath)
 "jXP" = (
 /obj/structure/fermentation_keg/random/water,
 /obj/machinery/light/rogue/candle,
@@ -13573,21 +13652,6 @@
 /obj/structure/mineral_door/wood/red,
 /turf/open/floor/rogue/metal,
 /area/rogue)
-"oNT" = (
-/obj/structure/table/vtable{
-	pixel_x = -16
-	},
-/obj/structure/table/vtable/v2{
-	pixel_x = 16
-	},
-/obj/item/paper/scroll{
-	pixel_y = 7
-	},
-/obj/item/natural/feather{
-	pixel_y = 7
-	},
-/turf/open/floor/carpet/purple,
-/area/rogue/indoors/town/bath)
 "oOb" = (
 /obj/structure/table/wood/poker,
 /obj/structure/bars{
@@ -14759,19 +14823,6 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue)
-"qoB" = (
-/obj/structure/table/vtable,
-/obj/item/alch/rosa{
-	pixel_y = 8;
-	pixel_x = 8
-	},
-/obj/item/candle/eora/lit{
-	pixel_y = 12;
-	pixel_x = -11
-	},
-/obj/machinery/light/rogue/candle/blue,
-/turf/open/floor/rogue/tile/harem,
-/area/rogue/indoors/town/bath)
 "qpq" = (
 /turf/open/floor/rogue/tile,
 /area/rogue)
@@ -15178,19 +15229,6 @@
 /obj/structure/mineral_door/wood/violet,
 /turf/open/floor/rogue/churchrough,
 /area/rogue)
-"qND" = (
-/obj/structure/table/vtable,
-/obj/item/alch/rosa{
-	pixel_y = 8;
-	pixel_x = 20
-	},
-/obj/item/candle/eora/lit{
-	pixel_y = 12;
-	pixel_x = -11
-	},
-/obj/item/bouquet/rosa,
-/turf/open/floor/rogue/tile/brick,
-/area/rogue/indoors/town/bath)
 "qOg" = (
 /obj/structure/closet/crate/chest/crate,
 /obj/item/natural/bundle/silk,
@@ -15669,13 +15707,6 @@
 	},
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
-"rse" = (
-/obj/item/mini_flagpole/bathhouse{
-	pixel_y = 21;
-	pixel_x = -8
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/town/bath)
 "rsO" = (
 /obj/structure/table/wood/large_table/north,
 /obj/item/millstone{
@@ -17053,16 +17084,6 @@
 /obj/structure/roguemachine/vendor/bathhouse,
 /turf/closed/wall/mineral/rogue/craftstone,
 /area/rogue)
-"tcL" = (
-/obj/structure/table/vtable{
-	pixel_x = -16
-	},
-/obj/structure/table/vtable/v2{
-	pixel_x = 16
-	},
-/obj/machinery/light/rogue/candle/floorcandle/pink,
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/bath)
 "tdA" = (
 /obj/structure/stairs/fancy/l{
 	dir = 1
@@ -18582,15 +18603,6 @@
 	},
 /turf/open/floor/rogue/cobblerock,
 /area/rogue)
-"uwH" = (
-/obj/structure/table/vtable/v2,
-/obj/item/candle/eora/lit{
-	pixel_x = 11;
-	pixel_y = 12
-	},
-/obj/item/bouquet/rosa,
-/turf/open/floor/rogue/tile/brick,
-/area/rogue/indoors/town/bath)
 "uxk" = (
 /turf/open/floor/carpet/red,
 /area/rogue)
@@ -20993,13 +21005,6 @@
 /obj/machinery/light/rogue/campfire/fireplace,
 /turf/open/floor/rogue/carpet/lord/right,
 /area/rogue)
-"wXG" = (
-/obj/item/candle/eora/lit{
-	pixel_x = 9;
-	pixel_y = 5
-	},
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/town/bath)
 "wXV" = (
 /obj/effect/decal/cobbleedge,
 /turf/open/floor/rogue/wood,
@@ -87887,7 +87892,7 @@ svo
 pnq
 pdj
 pdj
-wXG
+aaj
 ukd
 mDF
 mDF
@@ -88186,10 +88191,10 @@ ktq
 ukd
 qpI
 bvJ
-aXJ
+aag
 bvJ
 pdj
-diE
+aak
 ukd
 mDF
 mDF
@@ -88488,10 +88493,10 @@ rww
 qBJ
 wPG
 kPo
-oNT
+aah
 nmh
 pdj
-rse
+aal
 ukd
 mDF
 mDF
@@ -88790,7 +88795,7 @@ rww
 ukd
 oJh
 bvJ
-gFM
+aai
 bvJ
 pdj
 ukd
@@ -89679,7 +89684,7 @@ mDF
 mDF
 mDF
 ukd
-qoB
+aap
 pGT
 cLI
 eSa
@@ -89981,7 +89986,7 @@ mDF
 mDF
 mDF
 ukd
-uwH
+aaq
 iXO
 iXO
 iXO
@@ -90602,7 +90607,7 @@ aso
 aso
 atW
 bUU
-cEu
+aam
 qWS
 qWS
 whd
@@ -90904,7 +90909,7 @@ aso
 aso
 atW
 hGR
-tcL
+aan
 qWS
 qWS
 whd
@@ -91206,7 +91211,7 @@ aso
 aso
 atW
 mdb
-cEb
+aao
 qWS
 qWS
 whd
@@ -91793,7 +91798,7 @@ mDF
 mDF
 mDF
 ukd
-qND
+aar
 iXO
 iXO
 iXO
@@ -92095,7 +92100,7 @@ mDF
 mDF
 mDF
 ukd
-jXK
+aas
 twf
 dam
 eSa
@@ -331031,7 +331036,7 @@ pVd
 pVd
 pVd
 idm
-rck
+aat
 ydf
 kik
 iUw
