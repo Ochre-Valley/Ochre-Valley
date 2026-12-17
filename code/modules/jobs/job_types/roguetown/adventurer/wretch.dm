@@ -137,70 +137,9 @@
 	// Delayed slot reopen after 1 hour — subclass always reopens, global slot only if garrison criteria met
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(wretch_delayed_slot_reopen), M.advjob), 1 MINUTES) //OV Edit - 1 Hour to 1 Minute
 
-// Proc for wretch to select a bounty
 /proc/wretch_select_bounty(mob/living/carbon/human/H)
-	var/datum/preferences/P = H?.client?.prefs
-	var/list/roleprefs = P?.job_subprefs?["Wretch"]
-	var/bounty_poster_key = roleprefs?["bounty_poster_key"]
-	var/bounty_severity_key = roleprefs?["bounty_severity_key"]
-	var/my_crime = roleprefs?["my_crime"]
-	if(P?.preset_bounty_enabled)
-		bounty_poster_key ||= P.preset_bounty_poster_key
-		bounty_severity_key ||= P.preset_bounty_severity_key
-		my_crime ||= P.preset_bounty_crime
-
-	if(bounty_poster_key && !GLOB.bounty_posters[bounty_poster_key])
-		bounty_poster_key = null
-
-	if(bounty_severity_key && !GLOB.wretch_bounty_severities[bounty_severity_key])
-		bounty_severity_key = null
-
-	if(!bounty_poster_key)
-		var/list/poster_choices = list()
-		for(var/key in GLOB.bounty_posters)
-			poster_choices[GLOB.bounty_posters[key]] = key
-		var/choice = tgui_input_list(H, "Who placed a bounty on you?", "Bounty Poster", poster_choices)
-		bounty_poster_key = poster_choices[choice]
-
-	if(!bounty_severity_key)
-		var/list/sev_choices = list()
-		for(var/key in GLOB.wretch_bounty_severities)
-			sev_choices[GLOB.wretch_bounty_severities[key]["name"]] = key
-		var/choice = tgui_input_list(H, "How severe are your crimes?", "Bounty Amount", sev_choices)
-		bounty_severity_key = sev_choices[choice]
-
-	var/bounty_poster = GLOB.bounty_posters[bounty_poster_key]
-
-	var/list/sev_data = GLOB.wretch_bounty_severities[bounty_severity_key]
-	var/bounty_total = rand(sev_data["min"], sev_data["max"])
-	if(bounty_severity_key == "ATROCITY" || bounty_severity_key == "UNFORGIVABLE")
-		if(bounty_poster_key == "AZURIA")
-			GLOB.outlawed_players += H.real_name
-		else
-			GLOB.excommunicated_players += H.real_name
-	if(!my_crime)
-		my_crime = input(H, "What is your crime?", "Crime") as text|null
-	if(!my_crime)
-		my_crime = "crimes against the Crown"
-
-	var/race = H.dna.species
-	var/gender = H.gender
-	var/list/d_list = H.get_mob_descriptors()
-
-	var/descriptor_height = build_coalesce_description_nofluff(
-		d_list, H, list(MOB_DESCRIPTOR_SLOT_HEIGHT), "%DESC1%"
-	)
-	var/descriptor_body = build_coalesce_description_nofluff(
-		d_list, H, list(MOB_DESCRIPTOR_SLOT_BODY), "%DESC1%"
-	)
-	var/descriptor_voice = build_coalesce_description_nofluff(
-		d_list, H, list(MOB_DESCRIPTOR_SLOT_VOICE), "%DESC1%"
-	)
-	add_bounty(H.real_name, race, gender, descriptor_height, descriptor_body, descriptor_voice, bounty_total, my_crime, bounty_poster, null, TRUE)
-	if(H.has_flaw(/datum/charflaw/wanted))
-		to_chat(H, span_danger("You are wanted; you have a price on your head. Expect the potential for conflict to find you whether you seek it or not.")) //OV Edit
-	else
-		to_chat(H, span_danger("You are playing a soft-antagonist role: an outcast, an outlaw, or even possibly a heretic of your faith. You are unwanted by society and likely have a bounty others may try to collect. By choosing to spawn as a Wretch, you are expected to provide texture to the round and setting's story through your actions, friction with other narratives, or possibly outright conflict with other players. This role does not give you the go-ahead to attack others without proper escalation, to bypass server etiquette rules such as rushing PvE content or breaking into undefended areas, or cause major disruptions such as summoning skeletons in the town square. Failure to treat this with appropriate gravitas may result in administrative action. Play these roles to enhance the story for everyone, not to win for yourself.")) //OV - Edit
+	var/datum/wanted_bounty/bounty = new /datum/wanted_bounty/wretch(H)
+	bounty.ask(H)
 
 /// Returns an assoc list with all intermediate wretch scaling values for admin display.
 /// If override_player_count is provided (e.g. from readied player count at roundstart), use that instead of the live joined list.

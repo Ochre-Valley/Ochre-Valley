@@ -121,6 +121,8 @@
 /datum/reagent/consumable/tea/manabloom/on_mob_life(mob/living/carbon/M)
 	if(volume > 0.99)
 		M.energy_add(3) // 6.3 times weaker than normal manapot
+		M.sate_addiction(/datum/charflaw/addiction/manathirst) //OV ADD
+		M.sate_addiction(/datum/charflaw/addiction/manabroken) //OV ADD
 	..()
 
 /datum/reagent/consumable/tea/manabloom/overdose_process(mob/living/M)

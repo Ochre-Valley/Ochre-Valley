@@ -1,6 +1,9 @@
 //The code execution of the emote datum is located at code/datums/emotes.dm
 /mob/proc/emote(act, m_type = null, message = null, intentional = FALSE, forced = FALSE, targetted = FALSE, custom_me = FALSE, animal = FALSE, quiet = FALSE)
 	// OV Edit Start
+	if(QDELETED(src)) //potential bugfixing?
+		return
+
 	if(intentional && !custom_me && isliving(src))
 		var/mob/living/living_user = src
 		if(living_user.IsPetrified() && living_user.get_message_origin() == living_user)

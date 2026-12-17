@@ -1,0 +1,4 @@
+author: "NickBelmont"
+delete-after: True
+changes:
+  - bugfix: "apply_full_job_loadout now actually offers choices for modal classes"

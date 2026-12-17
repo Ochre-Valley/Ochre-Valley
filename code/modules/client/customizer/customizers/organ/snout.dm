@@ -30,6 +30,9 @@
 		/datum/sprite_accessory/snout/front/roundlight,
 		/datum/sprite_accessory/snout/stubby,
 		/datum/sprite_accessory/snout/stubbyalt,
+		//OV ADD START
+		/datum/sprite_accessory/snout/ochre/gator_snout,
+		//OV ADD END
 		)
 
 /datum/customizer/organ/snout/vulpkanin
@@ -239,9 +242,11 @@
 		/datum/sprite_accessory/snout/stubby,
 		/datum/sprite_accessory/snout/stubbyalt,
 		/datum/sprite_accessory/snout/vskunk,
-		//Caustic edit
+		//OV ADD START
 		/datum/sprite_accessory/snout/caustic/extra_magus,
-		//Caustic edit end
+		/datum/sprite_accessory/snout/ochre/gator_snout,
+		/datum/sprite_accessory/snout/ochre/mandibles,
+		//OV ADD END
 		)
 
 /datum/customizer_choice/organ/snout/anthro/dullahan
@@ -335,9 +340,11 @@
 		/datum/sprite_accessory/snout/stubby,
 		/datum/sprite_accessory/snout/stubbyalt,
 		/datum/sprite_accessory/snout/vskunk,
-		//Caustic edit
+		//OV ADD START
 		/datum/sprite_accessory/snout/caustic/extra_magus,
-		//Caustic edit end
+		/datum/sprite_accessory/snout/ochre/gator_snout,
+		/datum/sprite_accessory/snout/ochre/mandibles,
+		//OV ADD END
 		)
 
 /datum/customizer_choice/organ/snout/anthro/slime
@@ -432,6 +439,10 @@
 		/datum/sprite_accessory/snout/stubby,
 		/datum/sprite_accessory/snout/stubbyalt,
 		/datum/sprite_accessory/snout/vskunk,
+		//OV ADD START
+		/datum/sprite_accessory/snout/ochre/gator_snout,
+		/datum/sprite_accessory/snout/ochre/mandibles,
+		//OV ADD END
 		)
 
 /datum/customizer/organ/snout/akula
@@ -491,6 +502,7 @@
 		/datum/sprite_accessory/snout/front/bug,
 		/datum/sprite_accessory/snout/front/bugna,
 		/datum/sprite_accessory/snout/front/pede,
+		/datum/sprite_accessory/snout/ochre/mandibles, // OV Add
 		)
 
 // --- Aasimar Only

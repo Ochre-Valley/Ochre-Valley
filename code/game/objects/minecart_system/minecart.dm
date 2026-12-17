@@ -245,7 +245,7 @@
 	if(isliving(bumped_atom))
 		var/obj/structure/minecart_rail/rail = locate() in loc
 		var/mob/living/bumper = bumped_atom
-		if(bumper.mob_size <= MOB_SMALL)
+		if(bumper.mob_size <= MOB_SIZE_SMALL)
 			return
 		if(!do_after(bumper, 1.5 SECONDS, src))
 			return
@@ -359,7 +359,7 @@
 			momentum = 0
 			return
 		check_powered()
-		momentum -= 0.25 //this controls the momentum decay rate. 
+		momentum -= 0.25 //this controls the momentum decay rate.
 
 	// No more momentum = STOP
 	if(momentum <= 0)

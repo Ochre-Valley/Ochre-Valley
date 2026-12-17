@@ -5,9 +5,10 @@
 	var/town_floor_zlevel
 	/// Are we in an area where our invisibility is not allowed to be used?
 	var/in_forbidden_area = FALSE
-	///
+	/// How much time do we have to leave a forbidden area or deactivate our spell if
 	var/exit_grace_period = 7.5 SECONDS
 	var/invis_break_timer
+	var/invis_duration_timer
 
 /datum/component/gnoll_invisibility_restrictions/Initialize(mapload)
 	. = ..()
@@ -28,12 +29,14 @@
 
 	RegisterSignal(H, COMSIG_ENTER_AREA, PROC_REF(on_area_entered))
 	RegisterSignal(H, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_changed_z_level))
+	RegisterSignal(H, COMSIG_MOB_BREAK_SNEAK, PROC_REF(on_mob_break_sneak)) // Listen for invis broken. We assume this is the invis spell breaking??
 	START_PROCESSING(SSprocessing, src)
 
 /datum/component/gnoll_invisibility_restrictions/Destroy(force, silent)
 	UnregisterSignal(parent, list(
 		COMSIG_ENTER_AREA,
 		COMSIG_MOVABLE_Z_CHANGED,
+		COMSIG_MOB_BREAK_SNEAK,
 	))
 	STOP_PROCESSING(SSprocessing, src)
 	return ..()
@@ -77,13 +80,19 @@
 		invis_break_timer = null
 
 /datum/component/gnoll_invisibility_restrictions/proc/is_invisible()
-	var/mob/living/carbon/human/H = parent
-	return H.mob_timers[MT_INVISIBILITY] > world.time
+	return (invis_duration_timer ? TRUE : FALSE)
+
+/datum/component/gnoll_invisibility_restrictions/proc/on_turned_invisible(duration)
+	invis_duration_timer = addtimer(CALLBACK(src, PROC_REF(stop_invis_duration_timer)), duration, TIMER_STOPPABLE)
+
+/datum/component/gnoll_invisibility_restrictions/proc/stop_invis_duration_timer()
+	deltimer(invis_duration_timer)
+	invis_duration_timer = null
 
 /datum/component/gnoll_invisibility_restrictions/proc/break_invisibility(alert_admins = TRUE)
 	var/mob/living/carbon/human/H = parent
 	H.mob_timers[MT_INVISIBILITY] = world.time
-	H.update_sneak_invis(reset = TRUE)
+	H.update_sneak_invis(reset = TRUE) // This calls our on_mob_break_sneak via signals, so we don't need to use them in this proc
 	if(H.rogue_sneaking)
 		H.mob_timers[MT_FOUNDSNEAK] = world.time
 	// Put their invis spell on cooldown so they can't disregard the alert and as a punishment
@@ -105,7 +114,6 @@
 		var/area/A = get_area(H)
 		message_admins("([ADMIN_LOOKUPFLW(H)]), a GNOLL, had their invisibility broken by gnoll invis restriction mechanics due to lingering invisibly too long on the ground floor of the town (Area name: \"[A.name]\").")
 		log_combat(H, null, ", a GNOLL, had their invisibility broken by gnoll invis restriction mechanics due to lingering invisibly too long on the ground floor of the town. Immobilized, sent off-balance, made vulnerable, and forced to send a loud emote that could be heard 14 tiles away.")
-	stop_break_timer()
 
 /datum/component/gnoll_invisibility_restrictions/proc/is_area_forbidden(area/A)
 	var/mob/living/carbon/human/H = parent
@@ -162,3 +170,7 @@
 		in_forbidden_area = FALSE
 		sendmessage_area_valid(H)
 		stop_break_timer()
+
+/datum/component/gnoll_invisibility_restrictions/proc/on_mob_break_sneak(atom/source)
+	stop_break_timer()
+	stop_invis_duration_timer()

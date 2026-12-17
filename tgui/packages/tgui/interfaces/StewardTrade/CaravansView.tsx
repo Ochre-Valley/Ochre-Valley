@@ -148,16 +148,8 @@ export const CaravansView = (props: { data: Data }) => {
     });
   }, [requestRef, offerRef, tributeId]);
 
-  const {
-    fleet,
-    home,
-    rented,
-    trips,
-    return_seconds,
-    remembered_left,
-    remembered_minutes,
-  } = data.caravans;
-  const dawnTrips = trips.filter((trip) => trip.return_seconds === null);
+  const { fleet, home, rented, trips, remembered_left, remembered_minutes } =
+    data.caravans;
   const goodName: Namer = (id) => data.good_catalog[id]?.name ?? id;
   const regionName: Namer = (id) => data.region_catalog[id]?.name ?? id;
   const sequestered = !!data.sequestration?.active;
@@ -289,11 +281,6 @@ export const CaravansView = (props: { data: Data }) => {
           {home} of {fleet} home &middot;{' '}
           {rented > 0 && <>{rented} rented &middot; </>}
           {trips.length} en route
-          {dawnTrips.length > 0 && (
-            <>
-              , return in <MinutesLeft seconds={return_seconds} />
-            </>
-          )}
         </span>
         {trips.map((trip, i) => (
           <span key={i} style={{ fontSize: FONT_SMALL }}>
@@ -307,11 +294,7 @@ export const CaravansView = (props: { data: Data }) => {
             ]
               .filter(Boolean)
               .join(' · ')}
-            {trip.return_seconds !== null && (
-              <>
-                , back in <MinutesLeft seconds={trip.return_seconds} />
-              </>
-            )}
+            , back in <MinutesLeft seconds={trip.return_seconds} />
           </span>
         ))}
         {remembered_left > 0 && (

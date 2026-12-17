@@ -301,6 +301,7 @@
 
 /datum/loadout_item/hypnotic_gaze_scroll
 	name = "Scroll of Hypnotic Command"
+	cost = 0
 	path = /obj/item/book/granter/spell/bonechill/hypnotic_gaze/loadout
 
 // straight up slapping my belly
