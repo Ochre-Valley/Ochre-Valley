@@ -139,7 +139,7 @@
 	icon = 'modular_ochrevalley/icons/roguetown/misc/structure.dmi'
 	icon_state = "voreportal"
 	invisibility = INVISIBILITY_OBSERVER
-
+	var/list/banned_roles
 
 /obj/structure/spawn_portal/attack_ghost(mob/dead/observer/user)
 	var/want_to_spawn = tgui_alert(user, "This portal is likely tied to some in-round event, please make sure you know what's going on and what you may be getting into before using it.", "Spawning Portal",list("Continue", "Cancel"))
@@ -157,6 +157,7 @@
 		to_chat(usr, span_warning("No Job Selected!"))
 		return
 	var/selected_advclass_path = null
+	var/selected_advclass_name = null
 	var/is_migrant = ispath(selected_job_path, /datum/migrant_role)
 	if(is_migrant)
 		var/datum/migrant_role/migrant_datum = MIGRANT_ROLE(selected_job_path)
@@ -170,6 +171,7 @@
 				var/selected = tgui_input_list(usr, "Select advclass:", "Advclass Selection", sortList(advclass_choices))
 				to_chat(usr, span_notice("Advclass selected: [selected]"))
 				selected_advclass_path = advclass_choices[selected]
+				selected_advclass_name = selected
 	else
 		// Regular job
 		var/datum/job/selected_job = SSjob.type_occupations[selected_job_path]
@@ -181,6 +183,9 @@
 			var/selected = tgui_input_list(usr, "Select advclass:", "Advclass Selection", sortList(advclass_choices))
 			to_chat(usr, span_notice("Advclass selected: [selected]"))
 			selected_advclass_path = advclass_choices[selected]
+			selected_advclass_name = selected
+	if(tgui_alert(usr, "You are spawning [user.client.prefs.real_name] as a [selected_advclass_name ? selected_advclass_name : selected_title], is this correct?", "Confirmation", list("Yes", "Cancel")) != "Yes")
+		return
 	user.client.spawn_as_character(selected_job_path, portal_loc, FALSE, selected_advclass_path)
 	message_admins("[src] has spawned [ADMIN_LOOKUPFLW(usr)] as [selected_title].")
 	log_admin("[src] has spawned [key_name(usr)] as [selected_title].")
