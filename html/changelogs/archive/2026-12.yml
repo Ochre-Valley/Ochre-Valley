@@ -776,8 +776,5 @@
     - rscadd: The job title for Routier is singular now, rather than plural
   WeNeedMorePhoron:
     - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
-  - bugfix: restore the OV specific changes to witch
-  - rscadd: some extra context to the class selection screen for witch + fixed some
-      of the skill displays
   Myrrin:
-  - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
+    - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
