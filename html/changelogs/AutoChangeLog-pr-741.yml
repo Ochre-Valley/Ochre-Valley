@@ -1,5 +1,0 @@
-author: "TankTheBirb"
-delete-after: True
-changes:
-  - bugfix: "restore the OV specific changes to witch"
-  - rscadd: "some extra context to the class selection screen for witch + fixed some of the skill displays"

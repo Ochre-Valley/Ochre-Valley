@@ -1,4 +1,0 @@
-author: "SatinIsle"
-delete-after: True
-changes:
-  - rscadd: "Adds a pouch containing the 3 size change potions to loadout, each one labelled to avoid mistakes for people who can't view reagents."
