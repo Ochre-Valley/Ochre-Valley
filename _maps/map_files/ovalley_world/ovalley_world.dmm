@@ -194,6 +194,18 @@
 /obj/structure/table/vtable/v2,
 /turf/open/floor/carpet/royalblack,
 /area/rogue)
+"aau" = (
+/obj/structure/table/wood/large_table,
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = 6;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/wood/herringbone,
+/area/rogue)
 "aaD" = (
 /obj/structure/table/wood/large_table,
 /obj/item/flashlight/flare/torch/lantern,
@@ -10974,19 +10986,6 @@
 /turf/open/floor/rogue/metal{
 	icon_state = "plating2"
 	},
-/area/rogue)
-"lyl" = (
-/obj/structure/table/wood/poor,
-/obj/structure/table/wood/large_table,
-/obj/item/reagent_containers/glass/cup/wooden{
-	pixel_x = 6;
-	pixel_y = 9
-	},
-/obj/item/reagent_containers/glass/cup/wooden{
-	pixel_x = -7;
-	pixel_y = 5
-	},
-/turf/open/floor/rogue/wood/herringbone,
 /area/rogue)
 "lyz" = (
 /obj/structure/fluff/railing/corner/south_west,
@@ -529091,7 +529090,7 @@ sRg
 ctq
 ctq
 gIY
-lyl
+aau
 idm
 oOu
 jcL
