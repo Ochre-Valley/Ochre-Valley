@@ -118,3 +118,37 @@
 			L.remove_status_effect(/datum/status_effect/buff/healing/spider_cocoon)
 		A.forceMove(T)
 	return ..()
+
+/// OV edit
+
+/obj/structure/spider/cocoon/playermade
+	name = "cocoon"
+	desc = ""
+	icon = 'modular/Mapping/icons/webbing.dmi'
+	icon_state = "cocoon_person"
+	max_integrity = 40
+	static_debris = FALSE
+
+/obj/structure/spider/cocoon/playermade/container_resist(mob/living/user)
+	var/breakout_time = 600
+	user.changeNext_move(CLICK_CD_BREAKOUT)
+	user.last_special = world.time + CLICK_CD_BREAKOUT
+	to_chat(user, "<span class='notice'>I struggle against the tight bonds... (This will take about [DisplayTimeText(breakout_time)].)</span>")
+	visible_message("<span class='notice'>I see something struggling and writhing in \the [src]!</span>")
+	if(do_after(user,(breakout_time), target = src))
+		if(!user || user.stat != CONSCIOUS || user.loc != src)
+			to_chat(user, "<span class='notice'>Augh! The pain! I fail to break out for now.)</span>")
+			return
+		user.remove_status_effect(/datum/status_effect/buff/healing/spider_cocoon)
+		qdel(src)
+
+/obj/structure/spider/cocoon/playermade/Destroy()
+	var/turf/T = get_turf(src)
+	src.visible_message("<span class='warning'>\The [src] splits open.</span>")
+	for(var/atom/movable/A in contents)
+		if(istype(A, /mob/living))
+			var/mob/living/L = A
+			L.remove_status_effect(/datum/status_effect/buff/healing/spider_cocoon)
+		A.forceMove(T)
+	return ..()
+/// OV edit end
