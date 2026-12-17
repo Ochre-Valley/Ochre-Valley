@@ -682,7 +682,6 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 	var/datum/outfit/actual_outfit = null
 	var/advclass_path = GLOB.loadout_selected_advclasses[REF(H)]
 	var/datum/advclass/outfit_advclass = null
-
 	if(is_migrant)
 		// Get outfit from migrant role - check if it uses advclass_cat_rolls or direct outfit
 		var/datum/migrant_role/MR = new job_type_path()
@@ -712,6 +711,7 @@ GLOBAL_LIST_EMPTY(loadout_selected_advclasses)
 		if(advclass_path)
 			advclass_datum = new advclass_path()
 			if(advclass_datum.outfit)
+				outfit_advclass = advclass_datum //OV Edit: Ideally this fixes things?
 				actual_outfit = advclass_datum.outfit
 	//OV Delete: Do this later!
 	/*
