@@ -53,7 +53,10 @@
 			target_effect = "buries"
 		if(SEX_FORCE_EXTREME)
 			target_effect = "suffocates"
-			target.adjustOxyLoss(choke_damage)
+			if(user.erp_damage && target.erp_damage) //Acts as a single effect that makes the screen a little darker, but it's still damage so needs the pref check
+				handle_erp_damage(user, target, 0, BODY_ZONE_PRECISE_MOUTH, 10)
+		if(SEX_FORCE_DANGEROUS)
+			target_effect = "completely suffocates"
 	target.visible_message(sex_session.spanify_force("[user] [sex_session.get_generic_force_adjective(do_subtle)] [target_effect] [target]'s head with [user.p_their()] thighs..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
 /datum/sex_action/sex/other/thighsmother/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -63,5 +66,7 @@
 
 	sex_session.perform_sex_action(target, 2, 4, TRUE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 0, BODY_ZONE_PRECISE_MOUTH, 5)
 
 
