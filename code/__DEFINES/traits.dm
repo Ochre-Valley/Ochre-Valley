@@ -525,6 +525,9 @@
 #define TRAIT_ARMOR_AVERSE "Armor Averse"
 #define TRAIT_FERAL_MINOR "Less Feral"
 #define TRAIT_FEYCURSED "Fey-Cursed Lux"
+#define TRAIT_DRUNKARD "Heavy Drinker"
+#define TRAIT_TEETOTALER "Teetotaler"
+#define TRAIT_DISHONEST_FACTION "Dishonest Politics"
 /// OV Add Start - Trait given only temporarily to prevent being able to Z fall (at all)
 #define TRAIT_PREVENT_Z_FALL "Prevent Z fall" // DO NOT GIVE THIS UNDER NORMAL CIRCUMSTANCES
 //OV File End
@@ -868,7 +871,11 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_CAUSTIC = span_info("Touching me is... less than advisable."),
 	//OV Add Start
 	TRAIT_LYFE_DRINK = span_bloody("I hunger for fresh lyfe's blood."),
-	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine.")
+	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine."),
+	//our quirks, no need to fully sync this up
+	TRAIT_DRUNKARD = span_info("I've put my liver through many things throughout my lyfe, and it's much more able of handling a strong drink as a consequence."),
+	TRAIT_TEETOTALER = span_info("Alcohol's something I've tried to avoid, and it doesn't take as much for me to experience its effects as a consequence."),
+	TRAIT_DISHONEST_FACTION = span_info("Some would say I'm even more despciable than a neutral, but everybody thinks I'm on their particular political faction when they talk to me.")
 	//OV Add End
 ))
 
