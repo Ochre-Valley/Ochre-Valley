@@ -305,7 +305,12 @@
 	timer = 30 MINUTES
 	stressadd = -5
 	desc = span_green("All my problems have washed away!")
-
+/// OV edit
+/datum/stressevent/psygangpsydon
+	timer = 20 MINUTES
+	stressadd = -5
+	desc = span_green("Oh, graceful SYON... I shall not forget HIS gentle, terrible sacrifice.")
+/// OV edit end
 /datum/stressevent/peacecake
 	timer = 5 MINUTES
 	stressadd = -3

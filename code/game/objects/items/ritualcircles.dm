@@ -1459,7 +1459,7 @@
 		target.apply_status_effect(/datum/status_effect/eoranaura)
 		playsound(target, 'sound/magic/undivided_solemnity.ogg', 90, FALSE, -1)
 		to_chat(target, span_boldred("My body is susceptible to CRITICAL STRIKES for as long as I maintain the AURA."))
-
+/// OV edit
 //UNDIVIDED
 /obj/structure/ritualcircle/undivided
 	name = "Rune of Divinity"
@@ -1493,13 +1493,14 @@
 			user.say("So that I may Unite them!!")
 			if(!do_after(user, 5 SECONDS))
 				return
-			user.say("Together we stand, as one!!")
+			user.say("Together we stand, as One!!")
 			if(!do_after(user, 5 SECONDS))
 				return
 			icon_state = "undivided_active"
 			communion(src)
+			playsound(loc, 'sound/magic/undivided_bless.ogg', 70)
 			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-			spawn(300)
+			spawn(120)
 				icon_state = "undivided_chalky"
 
 /obj/structure/ritualcircle/undivided/proc/communion(src)
@@ -1511,15 +1512,14 @@
 		target.grant_language(/datum/language/orcish)
 		target.grant_language(/datum/language/elvish)
 		target.grant_language(/datum/language/dwarvish)
-		target.grant_language(/datum/language/raneshi)
 		target.grant_language(/datum/language/grenzelhoftian)
 		target.grant_language(/datum/language/kazengunese)
 		target.grant_language(/datum/language/lingyuese)
-		target.grant_language(/datum/language/otavan)
+		target.grant_language(/datum/language/common)
 		target.grant_language(/datum/language/etruscan)
 		target.grant_language(/datum/language/aavnic)
-
-
+		target.grant_language(/datum/language/oldazurian)
+/// OV edit end
 // TIME FOR THE ASCENDANT. These can be stronger. As they are pretty much antag exclusive - Iconoclast for Matthios, Lich for ZIZO. ZIZO!
 
 /*
@@ -2304,48 +2304,86 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
 		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
+/// OV edit, new rite and made it so that only PsyHeretic can perform Rite of Anointment.
+
+
 /obj/effect/decal/cleanable/roguerune/god/psydon
 	name = "Rune of Perseverance"
 	desc = "A holy rune of the Weeping God. </br> <i>It depicts His holy symbol, yet nothing stirs within you.</i>"
 	icon_state = "psydon_chalky"
 	allowed_patron = /datum/patron/old_god
-	rituals = list(/datum/runeritual/silver_blessing::name = /datum/runeritual/silver_blessing)
+	var/psyrites = list("Rite of Anointment", "Rite of Perserverence")
 
-/datum/runeritual/silver_blessing
-	name = "Rite of Anointment"
-	required_atoms = list(/obj/item/rogueweapon = 1)
-	mechanics_desc = "Requires an eligible, unblessed rogue weapon. After about 11 seconds, gives it Psydon's blessing, strengthening its silver effect against silver-weak enemies. On success, the ritualist is weakened for 5 minutes, losing 1 Strength, Willpower, Constitution, Speed, and Luck, and must wait 30 minutes before performing another rite."
+/obj/effect/decal/cleanable/roguerune/god/psydon/attack_hand(mob/living/user)
+	if(!..())
+		return
+	if((user.patron?.type) != /datum/patron/old_god)
+		to_chat(user,span_smallred("The rune is lifeless to the touch... Yet I feel melancholic looking at it... Why?"))
+		return
+	if(!HAS_TRAIT(user, TRAIT_RITUALIST))
+		to_chat(user,span_smallred("I don't know the proper rites for this..."))
+		return
+	if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
+		to_chat(user,span_smallred("I have performed enough rituals for the day... I must rest before communing more."))
+		return
+	var/riteselection = tgui_input_list(user, "Rituals of Perserverance", src, null|psyrites)
+	switch(riteselection) // put ur rite selection here
+		if("Rite of Perserverance")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Oh silent One, we remember YOUR sacrifice, we remember YOUR tears...")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("As we shed blood and sorrow, we shall never forget.")
+			if(!do_after(user, 5 SECONDS))
+				return
+			loc.visible_message(span_warning("[user] cuts their hand and lets a single drop fall on the rune. It smears on lifeless chalk, which drinks it greedily, as dust would do."))
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Ave Psydonia. No grim dawn will break us.")
+			if(!do_after(user, 5 SECONDS))
+				return
+			perserverance(src)
+			playsound(loc, 'sound/magic/churn.ogg', 70)
+			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+		if("Rite of Anointment")
+			if(HAS_TRAIT(user, TRAIT_INQUISITION))
+				to_chat(user, span_warning("My faith in HIM is stronger than my need for this rite."))
+				return
+			var/obj/item/rogueweapon/weapon = selected_atoms[1]
+			var/datum/component/silverbless/comp = weapon.GetComponent(/datum/component/silverbless)
+			if(!comp || comp.is_blessed)
+				loc.visible_message(span_warning("His rune pulses with a small flash of light, then falls dark. This weapon is not pure enough to be anointed."))
+				return
+			if(!do_after(user, 5 SECONDS))
+				loc.visible_message(span_warning("[user] firmly places a hand on [weapon] and straightens, adopting a posture of absolute discipline."))
+				user.say("Lyving or dead, it matters not; I beseech thee for but a final slimmer of thine power, to bring order to a world of naught!")
+				to_chat(user, span_notice("You focus your entire will upon the tool, feeling a chilling depletion in your core."))
+				return
+			if(!do_after(user, 5 SECONDS))
+				loc.visible_message(span_userdanger("A ghostly, icy silver light visibly drains from [user]'s hand, surging into [weapon] — the very essence of their steadfastness!"))
+				return
+			if(!do_after(user, 4 SECONDS))
+				loc.visible_message(span_cultsmall("[weapon] flares with a cold glimmer, having absorbed the sacrifice! [user] appears visibly drained and cold."))
+				playsound(loc, 'sound/magic/churn.ogg', 100, FALSE, -1)
+				comp.try_bless(BLESSING_PSYDONIAN)
+				new /obj/effect/temp_visual/censer_dust(get_turf(loc))
+				user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+				user.apply_status_effect(/datum/status_effect/debuff/devitalised/lesser)
 
-/datum/runeritual/silver_blessing/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
-	var/obj/item/rogueweapon/weapon = selected_atoms[1]
-	var/datum/component/silverbless/comp = weapon.GetComponent(/datum/component/silverbless) // comp = component
 
-	if(!comp || comp.is_blessed)
-		loc.visible_message(span_warning("His rune pulses with a small flash of light, then falls dark. This weapon is not pure enough to be anointed."))
-		return FALSE
-
-	if(!do_after(user, 3 SECONDS))
-		return FALSE
-
-	loc.visible_message(span_warning("[user] firmly places a hand on [weapon] and straightens, adopting a posture of absolute discipline."))
-	user.say("Lyving or dead, it matters not; I beseech thee for but a final slimmer of thine power, to bring order to a world of naught!")
-	to_chat(user, span_notice("You focus your entire will upon the tool, feeling a chilling depletion in your core."))
-
-	if(!do_after(user, 4 SECONDS))
-		return FALSE
-
-	loc.visible_message(span_userdanger("A ghostly, icy silver light visibly drains from [user]'s hand, surging into [weapon] — the very essence of their steadfastness!"))
-
-	if(!do_after(user, 4 SECONDS))
-		return FALSE
-
-	loc.visible_message(span_cultsmall("[weapon] flares with a cold glimmer, having absorbed the sacrifice! [user] appears visibly drained and cold."))
-	playsound(loc, 'sound/magic/churn.ogg', 100, FALSE, -1)
-
-	comp.try_bless(BLESSING_PSYDONIAN)
-	new /obj/effect/temp_visual/censer_dust(get_turf(loc))
-
-	user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
-	user.apply_status_effect(/datum/status_effect/debuff/devitalised/lesser)
-
-	return TRUE
+/obj/effect/decal/cleanable/roguerune/god/psydon/proc/perserverance(src)
+	var/ritualtargets = view(7, loc)
+	for(var/mob/living/carbon/human/target in ritualtargets)
+		if((target.patron?.type) == /datum/patron/old_god)
+			target.add_stress(/datum/stressevent/psygangpsydon)
+			return
+		if((target.patron?.type) == /datum/patron/divine)
+			target.add_stress(/datum/stressevent/psygangtennite)
+			return
+		if((target.patron?.type) == /datum/patron/inhumen)
+			target.add_stress(/datum/stressevent/psygangascendant)
+			return
+		if((target.patron?.type) == /datum/patron/mossmother)
+			target.add_stress(/datum/stressevent/psygangmossmother)
+			return

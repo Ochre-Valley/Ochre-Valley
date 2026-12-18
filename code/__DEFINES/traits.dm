@@ -870,7 +870,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	//OV Add Start
 	TRAIT_LYFE_DRINK = span_bloody("I hunger for fresh lyfe's blood."),
 	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine."),
-	TRAIT_TRUESPEECH = span_undivided("The Ten have blessed me, I can commune in the tongue of every land which worship Them."),
+	TRAIT_TRUESPEECH = span_undivided("The Ten have blessed me, I can commune in the tongue of every land which worships Them."),
 	//OV Add End
 ))
 
