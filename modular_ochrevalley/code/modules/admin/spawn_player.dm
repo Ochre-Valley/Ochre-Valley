@@ -79,6 +79,9 @@
 	location.JoinPlayerHere(new_character, FALSE)
 	if(src.mob) //Delete whatever they are
 		safe_round_remove(src.mob)
+	for(var/datum/charflaw/cf in new_character.charflaws)
+		if(istype(cf, /datum/charflaw/forlorne))
+			new_character.charflaws.Remove(cf) //We're manually spawning people in, fuck forlorne
 	new_character.key = src.key
 	new_character.roll_stats(null)
 	apply_full_job_loadout(new_character, job_path, announce)
@@ -164,7 +167,7 @@
 		if(migrant_datum.advclass_cat_rolls && length(migrant_datum.advclass_cat_rolls))
 			// Get advclasses from the role class handler
 			var/list/advclass_choices = list()
-			for(var/category in migrant_datum.advclass_cat_rolls)
+			for(var/category in migrant_datum.advclass_cat_rolls - banned_roles)
 				for(var/datum/advclass/advclass_instance in SSrole_class_handler.sorted_class_categories[category])
 					advclass_choices[advclass_instance.name] = advclass_instance.type
 			if(length(advclass_choices))
@@ -177,7 +180,7 @@
 		var/datum/job/selected_job = SSjob.type_occupations[selected_job_path]
 		if(length(selected_job?.job_subclasses))
 			var/list/advclass_choices = list()
-			for(var/advclass_path in selected_job.job_subclasses)
+			for(var/advclass_path in selected_job.job_subclasses - banned_roles)
 				var/datum/advclass/AC = advclass_path
 				advclass_choices[initial(AC.name)] = advclass_path
 			var/selected = tgui_input_list(usr, "Select advclass:", "Advclass Selection", sortList(advclass_choices))
