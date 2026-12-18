@@ -17,3 +17,8 @@
     name = "Void Soap"
     path = /obj/item/void_soap
     sort_category = "Misc"
+    
+/datum/loadout_item/size_change_pouch
+    name = "Size Potion Pouch"
+    path = /obj/item/storage/belt/rogue/pouch/size_change
+    sort_category = "Misc"
