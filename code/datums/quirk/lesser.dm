@@ -206,3 +206,27 @@
 	var/choice = tgui_input_list(recipient, "What colour is your blood?", "ODD BLOOD", colours)
 	if(choice && !QDELETED(recipient))
 		recipient.dna.species.blood_color = colours[choice]
+
+//OV add
+/datum/quirk/bigdrinker
+	name = "Heavy Drinker"
+	desc = "Whether by habit or upbringing, my liver has gotten used to my usual alcohol consumption."
+	mechdesc = "The boozepower of alcohol is reduced by half - this means it takes more alcohol to get drunk, and it takes more alcohol to inflict organ damage."
+	added_traits = list(TRAIT_DRUNKARD)
+	restricted_species = list(/datum/species/construct/metal)
+	ui_fa_icon = "whiskey-glass"
+
+/datum/quirk/lightdrinker
+	name = "Teetotaler"
+	desc = "I've never touched alcohol, for a variety of reasons - and my liver hasn't gotten used to it as a consequence."
+	mechdesc = "The boozepower of alcohol is doubled - it takes less alcohol to get you drunk, and it's easier to hit lethal amounts of intoxication."
+	added_traits = list(TRAIT_TEETOTALER)
+	restricted_species = list(/datum/species/construct/metal)
+	ui_fa_icon = "beer-mug-empty"
+
+/datum/quirk/liarliar
+	name = "Dishonest Politics"
+	desc = "They say that being honest about where you stand helps you know who your friends and enemies are. I consider that a bit foolish, when I can play all the sides on the table with them being none the wiser..."
+	mechdesc = "Your political faction is concealed from common examinations, instead reflecting the faction of the person who is examining you. Note that taking regency (or otherwise being the proper ruler) will still announce your true faction."
+	added_traits = list(TRAIT_DISHONEST_FACTION)
+	ui_fa_icon = "comment-dots"
