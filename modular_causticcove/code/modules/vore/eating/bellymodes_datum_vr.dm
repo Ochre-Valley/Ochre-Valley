@@ -87,6 +87,10 @@ GLOBAL_LIST_INIT(digest_modes, list())
 	var/damage_gain = (actual_brute + actual_burn + actual_oxy/2 + actual_tox + actual_clone*2)*(B.nutrition_percent / 100)
 	if(B.slow_digestion)
 		damage_gain = damage_gain * 0.5
+	// OV Edit Start - void soap: void prey feed nobody
+	if(L.void_soap_void_prey(B))
+		damage_gain = 0
+	// OV Edit End
 	var/offset = (1 + ((L.weight - 137) / 137)) // 130 pounds = .95 140 pounds = 1.02
 	var/difference = B.owner.size_multiplier / L.size_multiplier
 

@@ -75,7 +75,10 @@
 	var/list/preremovespatials = list()
 	for(var/channel in important_recursive_contents)
 		for(var/atom/movable/location as anything in nested_locs)
-			preremovespatials[location] = list()
+			// OV Edit Start - a second channel no longer wipes the first one saved
+			if(!preremovespatials[location])
+				preremovespatials[location] = list()
+			// OV Edit End
 			switch(channel)
 				if(RECURSIVE_CONTENTS_CLIENT_MOBS, RECURSIVE_CONTENTS_HEARING_SENSITIVE)
 					preremovespatials[location] += channel
@@ -90,8 +93,13 @@
 
 	//Then we reapply it
 	for(var/reapplylocation in preremovespatials)
-		for(var/channeltoreapply in reapplylocation)
-			SSspatial_grid.add_grid_awareness(reapplylocation,channeltoreapply)
+		// OV Edit Start - loop over the saved channels, not the location's contents (which filled the spatial grid's
+		// category lists with carried items), and only re-add what the location lost
+		var/atom/movable/reapply_movable = reapplylocation
+		for(var/channeltoreapply in preremovespatials[reapplylocation])
+			if(!(channeltoreapply in SSspatial_grid.spatial_grid_categories[reapply_movable.spatial_grid_key]))
+				SSspatial_grid.add_grid_awareness(reapplylocation,channeltoreapply)
+		// OV Edit End
 
 /// Dumps the mob if we still hold one, and if we are held by a mob clears us from its inventory.
 /obj/item/holder/Destroy()
@@ -348,7 +356,10 @@
 	var/list/preremovespatials = list()
 	for(var/channel in important_recursive_contents)
 		for(var/atom/movable/location as anything in nested_locs)
-			preremovespatials[location] = list()
+			// OV Edit Start - a second channel no longer wipes the first one saved
+			if(!preremovespatials[location])
+				preremovespatials[location] = list()
+			// OV Edit End
 			switch(channel)
 				if(RECURSIVE_CONTENTS_CLIENT_MOBS, RECURSIVE_CONTENTS_HEARING_SENSITIVE)
 					preremovespatials[location] += channel
@@ -367,8 +378,13 @@
 	
 	//Then we reapply it
 	for(var/reapplylocation in preremovespatials)
-		for(var/channeltoreapply in reapplylocation)
-			SSspatial_grid.add_grid_awareness(reapplylocation,channeltoreapply)
+		// OV Edit Start - loop over the saved channels, not the location's contents (which filled the spatial grid's
+		// category lists with carried items), and only re-add what the location lost
+		var/atom/movable/reapply_movable = reapplylocation
+		for(var/channeltoreapply in preremovespatials[reapplylocation])
+			if(!(channeltoreapply in SSspatial_grid.spatial_grid_categories[reapply_movable.spatial_grid_key]))
+				SSspatial_grid.add_grid_awareness(reapplylocation,channeltoreapply)
+		// OV Edit End
 
 
 /obj/item/holder/MouseDrop(mob/living/M)

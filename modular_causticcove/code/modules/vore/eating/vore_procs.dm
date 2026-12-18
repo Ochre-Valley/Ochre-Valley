@@ -180,6 +180,12 @@
 	if(user_to_pred > 1 || user_to_prey > 1)
 		return FALSE
 
+	//OV Edit Start - void soap: washed-away parts follow their owner's prefs even when the player is in another part
+	var/soap_verdict = void_soap_vore_check(user, prey, pred)
+	if(!isnull(soap_verdict))
+		return soap_verdict
+	//OV Edit End
+
 	if(!prey.mind) //A quick check for if the Prey has no mind datum, it likely wasn't controlled by a player ever, so we don't need to check prefs.
 		return TRUE
 
@@ -190,16 +196,18 @@
 	if(prey.absorbed || pred.absorbed)
 		to_chat(user, span_warning("They aren't aren't in a state to be devoured."))
 		return FALSE
-	if(!pred.can_be_afk_pred && (!pred.client || pred.away_from_keyboard))
+	// OV Edit Start - void soap
+	if(!pred.can_be_afk_pred && (!pred.scene_client() || pred.scene_player().away_from_keyboard))
 		if(user == pred)
 			to_chat(user, span_warning("You aren't set as being able to pred while AFK"))
 			return FALSE
 		to_chat(user, span_notice("The predator prefers not to be fed while AFK"))
 		return FALSE
-	if(!prey.can_be_afk_prey && (!prey.client || prey.away_from_keyboard))
+	if(!prey.can_be_afk_prey && (!prey.scene_client() || prey.scene_player().away_from_keyboard))
 		if(user == prey)
 			to_chat(user, span_warning("You aren't set as being able to prey while AFK"))
 			return FALSE
 		to_chat(user, span_notice("The prey prefers not to be eaten while AFK"))
 		return FALSE
+	// OV Edit End
 	return TRUE

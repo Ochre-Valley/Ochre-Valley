@@ -36,7 +36,7 @@
 			if(close_item.item_flags & ABSTRACT) //woops sacrificed your own head
 				continue
 			items_to_use += close_atom
-		if(ishuman(close_atom))
+		if(ishuman(close_atom) || istype(close_atom, /mob/living/simple_animal/void_soap_piece)) // OV Edit - void soap: loose parts too
 			humans_to_use += close_atom
 
 	/*
@@ -78,7 +78,8 @@
 	for(var/mob/living/our_mob in humans_to_use)
 		the_mob = our_mob
 
-	if(!the_mob.allow_spontaneous_tf || !the_mob.client) //Don't allow pref breaks or mobs without clients to avoid powergaming.
+	// OV Edit - void soap: a washed-away part counts as connected if its player is, and uses the prefs of the part they're in
+	if(!the_mob.scene_player().allow_spontaneous_tf || !the_mob.scene_client()) //Don't allow pref breaks or mobs without clients to avoid powergaming.
 		for(var/atom/invoker in invokers)
 			if(!isliving(invoker))
 				continue

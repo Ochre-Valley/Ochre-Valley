@@ -139,7 +139,7 @@
 	if(!istype(tmp_sound))
 		tmp_sound = sound(get_sfx(tmp_sound))
 	tmp_sound.frequency = pitch
-	if(tmp_sound && tmp_sound.file && (!only_forced_audio || !intentional))
+	if(tmp_sound && tmp_sound.file && (!only_forced_audio || !intentional) && !void_soap_voice_muted(user, "[tmp_sound.file]")) // OV Edit - void soap: no voice with the head in the soap
 		// Specifying what bodyparts are needed to run an emote is a desireable replacement.
 		// Band-aid so emotes with sound aren't misplaced. You can still point with your head, for example.
 		var/soundfile = tmp_sound.file
@@ -155,6 +155,11 @@
 		//OV Add Start
 		if(message_origin != user)
 			emotelocation = message_origin
+		// OV Edit Start - void soap: a voice comes from a loose head
+		var/atom/soap_voice = void_soap_voice_origin(user, "[soundfile]")
+		if(soap_voice)
+			emotelocation = soap_voice
+		// OV Edit End
 
 		//do a quick belly check so we know to muffle it and notify what pref we should be using
 		var/isinbelly = FALSE

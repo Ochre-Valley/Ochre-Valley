@@ -5,6 +5,10 @@
 /proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff, frequency = null, channel, pressure_affected = FALSE, ignore_walls = TRUE, soundping = FALSE, repeat, animal_pref = FALSE, quiet = FALSE, pref_toggle)
 	if(isarea(source))
 		CRASH("playsound(): source is an area")
+	// OV Edit Start - void soap: an ERP action's sound comes from the loose part it's done with
+	if(GLOB.void_soap_sound_spots)
+		source = void_soap_sound_source(source, soundin)
+	// OV Edit End
 
 	var/soundfile = soundin
 	if(istype(soundin, /sound))
