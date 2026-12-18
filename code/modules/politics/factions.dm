@@ -96,10 +96,10 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 	if(HAS_TRAIT(src, TRAIT_OUTLAW))
 		return null
 	var/datum/political_faction/faction = GLOB.political_factions[political_faction]
-	var/mob/living/carbon/human/human_viewer = viewer
+	var/mob/living/carbon/human/human_viewer = viewer // OV add start  - moved this up here since we need it earlier for dishonesty
 	var/datum/political_faction/fakefaction = null
 	if(human_viewer)
-		fakefaction = GLOB.political_factions[human_viewer.political_faction] //OV add - get this early so we know if the user can fake them out or not
+		fakefaction = GLOB.political_factions[human_viewer.political_faction] //OV end
 	if(!faction)
 		return null
 	if(faction.id == POLITICAL_FACTION_NEUTRAL && is_political_noble(src) && (!HAS_TRAIT(src, TRAIT_DISHONEST_FACTION) || !fakefaction) ) //OV edit - ignore this block if we want to mislead folks....
@@ -116,6 +116,7 @@ GLOBAL_LIST_INIT(political_factions, init_political_factions())
 		return null
 	if(is_political_noble(src) && is_political_noble(viewer))
 		return faction
+	//var/mob/living/carbon/human/human_viewer = viewer - OV edit, commented out since we shifted it
 	if(istype(human_viewer) && !HAS_TRAIT(human_viewer, TRAIT_OUTLAW) && human_viewer.political_faction == political_faction)
 		return faction
 	return null
