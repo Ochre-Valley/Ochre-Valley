@@ -13,7 +13,7 @@
 	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
-	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE) //OV EDIT - added Arcyne so that all witches can do transmutation rather than just the two magick ones
+	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE, TRAIT_LEYLINE_ATTUNEMENT) //OV EDIT - added Leyline Attunement so that all witches can do transmutation rather than just the two magick ones. Also added small amount of utility magic to Godsblood--equivalent to having the arcyne potential virtue, and leyline attunement so all the witches can do enchanting, in theory.
 	townie_contract_gate_exempt = TRUE
 	subclass_stats = list(
 		STATKEY_INT = 3,
@@ -69,8 +69,8 @@
 
 	switch(answers["Witch Type"])
 		if("Old Magick")
-			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV Edit - Now handled in main class
-			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Now handled in main class
+			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) - OV EDIT - now handled in the parent class
+			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
 			if (H.age == AGE_OLD)
@@ -81,8 +81,8 @@
 			//H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Moved to the new setup datum stuff
 			D.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WITCH, devotion_limit = CLERIC_REQ_2)
 			D.max_devotion *= 0.5
-			backr = /obj/item/rogueweapon/woodstaff/quarterstaff // OV Edit - godsblood gets a poking stick to go with their new staff skill
-			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
+			if(H.mind)
+				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 4))
 			if (istype (H.patron, /datum/patron/inhumen/zizo))
 				if(H.mind)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
