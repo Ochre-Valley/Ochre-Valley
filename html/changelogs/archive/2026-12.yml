@@ -495,3 +495,6 @@
 2026-12-17:
   Myrrin:
   - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
+2026-12-18:
+  NickBelmont:
+  - bugfix: apply_full_job_loadout now actually offers choices for modal classes
