@@ -663,6 +663,9 @@
 			// Taur barding overlay for shirt slot
 			if(taur?.taur_clothing_category && allow_taur_clothing)
 				var/list/taur_shirt_states = list()
+				var/skin_armour = FALSE
+				if(istype(wear_shirt, /obj/item/clothing/suit/roguetown/armor/manual) || istype(wear_shirt, /obj/item/clothing/suit/roguetown/armor/regenerating))
+					skin_armour = TRUE
 				switch(wear_shirt.armor_class)
 					if(ARMOR_CLASS_LIGHT)
 						taur_shirt_states += "leather"
@@ -670,7 +673,7 @@
 						taur_shirt_states += "chainmail"
 					if(ARMOR_CLASS_HEAVY)
 						taur_shirt_states += "plate"
-				if(taur_shirt_states.len)
+				if(taur_shirt_states.len && !skin_armour)
 					var/list/all_shirt = list(shirt_overlay)
 					for(var/taur_state in taur_shirt_states)
 						var/mutable_appearance/taur_ov = mutable_appearance('modular_ochrevalley/icons/roguetown/clothing/onmob/taur_clothing.dmi', "[taur_state]_[taur.taur_clothing_category]", -SHIRT_LAYER)
@@ -748,6 +751,9 @@
 			// Taur barding overlay for armor slot
 			if(taur?.taur_clothing_category && allow_taur_clothing)
 				var/list/taur_armor_states = list()
+				var/skin_armour = FALSE
+				if(istype(wear_armor, /obj/item/clothing/suit/roguetown/armor/manual) || istype(wear_armor, /obj/item/clothing/suit/roguetown/armor/regenerating))
+					skin_armour = TRUE
 				switch(wear_armor.armor_class)
 					if(ARMOR_CLASS_LIGHT)
 						taur_armor_states += "leather"
@@ -755,7 +761,7 @@
 						taur_armor_states += "chainmail"
 					if(ARMOR_CLASS_HEAVY)
 						taur_armor_states += "plate"
-				if(taur_armor_states.len)
+				if(taur_armor_states.len && !skin_armour)
 					var/list/all_armor = list(armor_overlay)
 					for(var/taur_state in taur_armor_states)
 						var/mutable_appearance/taur_ov = mutable_appearance('modular_ochrevalley/icons/roguetown/clothing/onmob/taur_clothing.dmi', "[taur_state]_[taur.taur_clothing_category]", -ARMOR_LAYER)
