@@ -779,6 +779,8 @@
   WeNeedMorePhoron:
     - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
 2026-12-18:
+  NickBelmont:
+    - bugfix: apply_full_job_loadout now actually offers choices for modal classes
   BobProductive:
     - bugfix: Fixes more places where climbing gear could break
   FreeStylaLT:
