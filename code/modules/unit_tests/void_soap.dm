@@ -1269,8 +1269,8 @@
 	TEST_ASSERT_EQUAL(person.STASTR, 12, "stats come back, with the boost still on")
 	TEST_ASSERT_EQUAL(person.STASPD, 10, "speed comes back")
 
-/// Digestion never kills a washed part: it dissolves into the soap. A player digested by a washed pred goes into
-/// the pred's soap.
+/// Digestion never kills a washed part: it dissolves into the soap. A player the soap never touched digests normally,
+/// even inside a washed pred.
 /datum/unit_test/void_soap_digest
 
 /datum/unit_test/void_soap_digest/Run()
@@ -1311,35 +1311,20 @@
 	TEST_ASSERT(BODY_ZONE_PRECISE_L_HAND in washed.zones, "the hand is in the bar")
 	TEST_ASSERT_EQUAL(left_arm.brute_dam, 0, "the hand's arm is healed")
 
-	// Another player digested by the washed head goes into the same bar
+	// Another player digested by the washed head digests normally: the soap only claims its own
 	var/mob/living/carbon/human/meal = allocate(/mob/living/carbon/human/species/human/northern, run_loc_floor_bottom_left)
 	var/datum/mind/meal_player = new("soap_digest_meal")
 	meal_player.transfer_to(meal)
 	meal.forceMove(stomach)
-	// Void prey feed nobody (the vore code only feeds on prey with a player in it)
-	stomach.digest_brute = 5
-	stomach.nutrition_percent = 100
-	meal.digestable = TRUE
-	head_piece.nutrition = 100
-	var/brute_before = meal.getBruteLoss()
-	var/datum/digest_mode/digest_mode = new /datum/digest_mode/digest()
-	digest_mode.process_mob(stomach, meal)
-	TEST_ASSERT(meal.getBruteLoss() > brute_before, "the digestion tick should hurt the meal")
-	TEST_ASSERT_EQUAL(head_piece.nutrition, 100, "digesting a void player gives no nutrition")
 	meal.adjustBruteLoss(meal.getActualFuckingHealth() + 50)
-	TEST_ASSERT(meal.void_soap_digest(stomach), "a player digested by a washed pred dissolves into the soap")
-	var/datum/status_effect/washed_away/meal_washed = meal.has_status_effect(/datum/status_effect/washed_away)
-	TEST_ASSERT_NOTNULL(meal_washed, "the meal is washed")
-	TEST_ASSERT_EQUAL(meal_washed.get_bar(), bar, "by the pred's bar")
-	TEST_ASSERT_EQUAL(meal.loc, bar, "the meal's body is in the bar")
-	TEST_ASSERT(meal.stat != DEAD, "the meal doesn't die")
+	TEST_ASSERT(!meal.void_soap_void_prey(stomach), "a player the soap never touched isn't void prey")
+	TEST_ASSERT(!meal.void_soap_digest(stomach, TRUE), "a player the soap never touched isn't saved by it")
+	TEST_ASSERT_NULL(meal.has_status_effect(/datum/status_effect/washed_away), "the meal isn't washed")
 
 	// OOC Escape still brings everything back
 	head_piece.void_soap_ooc_escape()
 	TEST_ASSERT_NULL(person.has_status_effect(/datum/status_effect/washed_away), "OOC Escape ends it")
 	TEST_ASSERT(isturf(person.loc), "the body is back out")
-	meal.void_soap_ooc_escape()
-	TEST_ASSERT(isturf(meal.loc), "the meal is back out")
 
 /// The waist and groin: the legs hang off the groin, clothes come off, sex actions follow the parts
 /datum/unit_test/void_soap_torso

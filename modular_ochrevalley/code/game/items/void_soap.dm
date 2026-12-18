@@ -4530,37 +4530,20 @@ GLOBAL_LIST_INIT(void_soap_part_slots, list(SLOT_SHOES, SLOT_GLOVES, SLOT_RING, 
 // Digestion: void magic, nobody dies of it
 // ---------------------------------------------------------------------------
 
-/// Called from the vore digestion code. A washed person's part, or a player digested by anyone the soap is working
-/// on, dissolves into the soap instead of being digested away. Returns TRUE if it did (digestion stops there).
-/// force = digestion is finishing now (instant digest, death handling); otherwise only once the part is worn out.
-/// TRUE if digesting this mob in that belly is void magic: it's a washed part, or a player eaten by a washed pred.
-/// Void prey feed nobody and dissolve into the soap instead of dying.
+/// Called from the vore digestion code. A washed person's part dissolves into the soap instead of being digested
+/// away. Returns TRUE if it did (digestion stops there). Anyone the soap isn't working on digests normally, even
+/// inside a washed pred. force = digestion is finishing now (instant digest, death handling); otherwise only once the
+/// part is worn out.
+/// TRUE if digesting this mob is void magic: it's a washed part. Void prey feed nobody and dissolve into the soap
+/// instead of dying.
 /mob/living/proc/void_soap_void_prey(obj/belly/B)
-	if(void_soap_effect_of(src))
-		return TRUE
-	if(!ishuman(src) || !(mind || key) || !B?.owner || IsPetrified())
-		return FALSE
-	var/mob/living/carbon/human/H = src
-	if(H.stored_mob)
-		return FALSE
-	var/datum/status_effect/washed_away/pred_effect = void_soap_effect_of(B.owner)
-	return !!pred_effect?.get_bar()
+	return !!void_soap_effect_of(src)
 
 /mob/living/proc/void_soap_digest(obj/belly/B, force = FALSE)
-	if(!void_soap_void_prey(B))
-		return FALSE
 	var/datum/status_effect/washed_away/W = void_soap_effect_of(src)
 	if(!W)
-		var/datum/status_effect/washed_away/pred_effect = void_soap_effect_of(B.owner)
-		var/obj/item/void_soap/bar = pred_effect.get_bar()
-		if(!force && getActualFuckingHealth() > 0)
-			return FALSE
-		W = apply_status_effect(/datum/status_effect/washed_away, bar)
-		if(!W || QDELETED(W))
-			return FALSE
-		bar.washed_mobs |= WEAKREF(src)
-		log_admin("[key_name(B.owner)] digested [key_name(src)] into void soap (the pred is washed away).")
-	else if(!force && !W.part_worn_out(src))
+		return FALSE
+	if(!force && !W.part_worn_out(src))
 		return FALSE
 	W.dissolve(src, B)
 	return TRUE
