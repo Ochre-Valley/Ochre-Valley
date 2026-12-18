@@ -129,8 +129,10 @@
 	while(TRUE)
 		#ifndef LOCALTEST
 		// DO NOT allow NPC sex except on local, for testing
-		if(isnull(target.client))
+		// OV Edit Start - void soap: a washed-away part counts as connected if its player is
+		if(isnull(target.scene_client()))
 			break
+		// OV Edit End
 		#endif
 
 		var/stamina_cost = action.stamina_cost * get_stamina_cost_multiplier()
@@ -154,7 +156,11 @@
 			base_force = force
 			base_speed = speed
 			action.on_perform_message(user, target)
+		// OV Edit Start - void soap: the action's sounds come from the loose part it's done with
+		void_soap_sound_spots_begin(action, user, target)
 		action.on_perform(user, target)
+		void_soap_sound_spots_end()
+		// OV Edit End
 
 
 		if(!doing_subtly)
@@ -219,6 +225,11 @@
 		rev_exemption = TRUE
 		if(get_turf(D.my_head) == get_turf(E.my_head))
 			sametile_exemption = TRUE
+	// OV Edit Start - void soap: touching a loose part of the target reaches them
+	if(void_soap_erp_reach(user, target))
+		rev_exemption = TRUE
+		sametile_exemption = TRUE
+	// OV Edit End
 	// OV Edit Start: Belly Sex/Petrified Head
 	if(!rev_exemption && !user.Adjacent(target) && !action.ranged_action && !held_petrified_head)
 		if(!isbelly(user.loc) || user.loc != target.loc)

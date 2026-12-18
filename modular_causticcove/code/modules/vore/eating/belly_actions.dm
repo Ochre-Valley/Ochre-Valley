@@ -11,6 +11,10 @@
 		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
 		return FALSE
 
+	// OV Edit Start - void soap: dissolves into the soap instead, feeding nobody
+	if(target.void_soap_digest(src, TRUE))
+		return TRUE
+	// OV Edit End
 	if(isliving(user))
 		var/mob/living/l = user
 		var/thismuch = target.health + 100

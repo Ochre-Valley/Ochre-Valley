@@ -221,6 +221,9 @@ GLOBAL_VAR_INIT(mobids, 1)
 		M.show_message(msg, MSG_VISUAL, blind_message, MSG_AUDIBLE)
 		if(runechat_message && M.can_hear())
 			M.create_chat_message(src, raw_message = runechat_message, spans = list("emote"))
+	// OV Edit Start - void soap
+	void_soap_relay(src, message, hearers + src, FALSE)
+	// OV Edit End
 	if(log_seen)
 		log_seen(src, null, hearers, (log_seen_msg ? log_seen_msg : message), log_seen)
 
@@ -256,6 +259,9 @@ GLOBAL_VAR_INIT(mobids, 1)
 		M.show_message(message, MSG_AUDIBLE, deaf_message, MSG_VISUAL)
 		if(runechat_message && M.can_see_runechat(src) && M.can_hear())
 			M.create_chat_message(src, used_language, raw_message = runechat_message, spans = custom_spans)
+	// OV Edit Start - void soap
+	void_soap_relay(src, message, hearers + src, TRUE)
+	// OV Edit End
 	if(log_seen)
 		log_seen(src, null, hearers, (log_seen_msg ? log_seen_msg : message), log_seen)
 

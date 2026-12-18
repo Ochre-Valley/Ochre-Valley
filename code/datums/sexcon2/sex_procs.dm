@@ -130,7 +130,10 @@
 		var/mob/living/carbon/human/head_target = human_user.get_held_petrified_head_target()
 		if(head_target)
 			target = head_target
-	var/may_bang = target.client && target.client.prefs && target.client.prefs.sexable == TRUE
+	// OV Edit Start - void soap: a washed-away part answers with its player's prefs
+	var/client/target_client = target.scene_client()
+	// OV Edit End
+	var/may_bang = target_client && target_client.prefs && target_client.prefs.sexable == TRUE
 	// OV Edit End
 	#ifdef LOCALTEST
 		may_bang = TRUE

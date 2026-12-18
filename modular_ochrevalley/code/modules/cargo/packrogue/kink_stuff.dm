@@ -177,6 +177,13 @@
 	contains = list(
 					/obj/item/soulgem/effigy
 				)
+
+/datum/supply_pack/rogue/kink_toy/void_soap
+	name = "Void Soap"
+	cost = 30
+	contains = list(
+					/obj/item/void_soap
+				)
 //for armored collars, prices are 110% the gorget they are based on, because dirtyfaces randomize pricing a bit
  //bronze gorgets are assigned a value of 40 because vibes (more than its mechanically worth), since the normal bronze gorget is not sold.
 

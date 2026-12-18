@@ -102,8 +102,10 @@
 
 			///// If user clicked on themselves
 			if(src == G.grabbee && is_vore_predator(src))
-				if(istype(victim) && !victim.client && !victim.ai_controller)
+				// OV Edit Start - void soap
+				if(istype(victim) && !victim.scene_client() && !victim.ai_controller)
 					log_and_message_admins("attempted to eat [key_name_admin(victim)] whilst they were AFK ([G.grabbed ? ADMIN_JMP(victim) : "null"])", src)
+				// OV Edit End
 				if(feed_grabbed_to_self(src, victim))
 					qdel(G)
 					return TRUE
@@ -112,8 +114,10 @@
 
 			///// If user clicked on their grabbed target
 			else if((src == G.grabbed) && (istype(attacker.a_intent, INTENT_GRAB)) && (attacker.zone_selected == BODY_ZONE_CHEST) && (is_vore_predator(G.grabbed)))
-				if(istype(victim) && !victim.client && !victim.ai_controller) //Check whether the victim is: A carbon mob, has no client, but has a ckey. This should indicate an SSD player.
+				// OV Edit Start - void soap
+				if(istype(victim) && !victim.scene_client() && !victim.ai_controller) //Check whether the victim is: A carbon mob, has no client, but has a ckey. This should indicate an SSD player.
 					log_and_message_admins("attempted to force feed themselves to [key_name_admin(G.grabbed)] whilst they were AFK ([G.grabbed ? ADMIN_JMP(victim) : "null"])", attacker)
+				// OV Edit End
 				if(!victim.feeding)
 					to_chat(user, span_notice("[G.grabbed] isn't willing to be fed."))
 					log_and_message_admins("attempted to feed themselves to [key_name_admin(G.grabbed)] against their prefs ([G.grabbed ? ADMIN_JMP(victim) : "null"])", src)
@@ -127,11 +131,15 @@
 
 			///// If user clicked on anyone else but their grabbed target
 			else if((src != G.grabbed) && (src != G.grabbee) && (is_vore_predator(src)))
-				if(istype(victim) && !victim.client && !victim.ai_controller)
+				// OV Edit Start - void soap
+				if(istype(victim) && !victim.scene_client() && !victim.ai_controller)
 					log_and_message_admins("attempted to feed [key_name_admin(G.grabbed)] to [key_name_admin(src)] whilst [key_name_admin(G.grabbed)] was AFK ([G.grabbed ? ADMIN_JMP(victim) : "null"])", attacker)
+				// OV Edit End
 				var/mob/living/carbon/victim_fed = src
-				if(istype(victim_fed) && !victim_fed.client && !victim_fed.ai_controller)
+				// OV Edit Start - void soap
+				if(istype(victim_fed) && !victim_fed.scene_client() && !victim_fed.ai_controller)
 					log_and_message_admins("attempted to feed [key_name_admin(G.grabbed)] to [key_name_admin(src)] whilst [key_name_admin(src)] was AFK ([G.grabbed ? ADMIN_JMP(victim) : "null"])", attacker)
+				// OV Edit End
 
 				if(!feeding)
 					to_chat(user, span_notice("[src] isn't willing to be fed."))
@@ -626,6 +634,11 @@
 		else if(owner.leash_freepet)
 			owner.leash_freepet.dropItemToGround(owner, TRUE)
 		log_and_message_admins("[key_name(src)] used the OOC escape button to get out of a leash.", src)
+
+	// OV Edit Start - void soap
+	else if(void_soap_ooc_escape())
+		return
+	// OV Edit End
 
 	//Don't appear to be in a vore situation
 	else

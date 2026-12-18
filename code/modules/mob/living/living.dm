@@ -2108,8 +2108,8 @@
 				rogmove_selector.update_icon()
 	// OV Edit End
 	var/ignore_legs = get_leg_ignore()
-	// OV Edit Start
-	var/canmove = !petrified && !IsImmobilized() && !stun && conscious && !paralyzed && !buckled && (!stat_softcrit || !pulledby) && !chokehold && !IsFrozen() && (has_arms || ignore_legs || has_legs)
+	// OV Edit Start - void soap: a washed body wriggles along without arms or legs
+	var/canmove = !petrified && !IsImmobilized() && !stun && conscious && !paralyzed && !buckled && (!stat_softcrit || !pulledby) && !chokehold && !IsFrozen() && (has_arms || ignore_legs || has_legs || HAS_TRAIT(src, TRAIT_WASHED_WRIGGLE))
 	// OV Edit End
 	if(canmove)
 		mobility_flags |= MOBILITY_MOVE

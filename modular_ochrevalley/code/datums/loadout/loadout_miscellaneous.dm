@@ -12,3 +12,8 @@
     name = "Consolidation Chalk"
     path = /obj/item/item_tf_chalk
     sort_category = "Misc"
+
+/datum/loadout_item/void_soap
+    name = "Void Soap"
+    path = /obj/item/void_soap
+    sort_category = "Misc"

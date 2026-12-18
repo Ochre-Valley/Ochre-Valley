@@ -76,6 +76,9 @@
 #include "species_whitelists.dm"
 #include "timer_sanity.dm"
 #include "unit_test.dm"
+// OV Edit Start - void soap
+#include "void_soap.dm"
+// OV Edit End
 #include "worn_ac_cache.dm"
 // END_INCLUDE
 

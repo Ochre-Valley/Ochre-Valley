@@ -900,7 +900,10 @@
 	message_param = initial(message_param) // reset
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.get_num_arms() == 0)
+		// OV Edit Start - void soap: washed-away limbs, no harm
+		if(H.get_num_arms() == 0 && HAS_TRAIT(H, TRAIT_WASHED_WRIGGLE))
+			message_param = "wiggles in the direction of %t."
+		else if(H.get_num_arms() == 0) // OV Edit End
 			if(H.get_num_legs() != 0)
 				message_param = "tries to point at %t with a leg, <span class='danger'>falling down</span> in the process!"
 				H.Paralyze(20)

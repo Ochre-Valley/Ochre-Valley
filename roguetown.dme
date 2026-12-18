@@ -266,6 +266,7 @@
 #include "modular_causticcove\code\__DEFINES\vore_prefs.dm"
 #include "modular_ochrevalley\code\__DEFINES\trade_goods.dm"
 #include "modular_ochrevalley\code\__DEFINES\remote_sanctuary_defines.dm"
+#include "modular_ochrevalley\code\__DEFINES\void_soap.dm"
 //Ochre Modular Defines End
 
 #include "code\__HELPERS\_auxtools_api.dm"
@@ -4207,6 +4208,7 @@
 #include "modular_ochrevalley\code\game\items\collars.dm"
 #include "modular_ochrevalley\code\game\items\contraption.dm"
 #include "modular_ochrevalley\code\game\items\portal_clothes.dm"
+#include "modular_ochrevalley\code\game\items\void_soap.dm"
 #include "modular_ochrevalley\code\game\items\soulgem.dm"
 #include "modular_ochrevalley\code\game\items\taur_potion.dm"
 #include "modular_ochrevalley\code\game\objects\items\donator_fluff_items.dm"

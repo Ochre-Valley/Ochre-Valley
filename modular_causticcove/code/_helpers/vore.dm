@@ -18,10 +18,12 @@
 			return FALSE*/
 	if(!pred.vore_selected)
 		return FALSE
-	if(!pred.can_be_afk_pred && (!pred.client || pred.away_from_keyboard))
+	// OV Edit Start - void soap
+	if(!pred.can_be_afk_pred && (!pred.scene_client() || pred.scene_player().away_from_keyboard))
 		return FALSE
-	if(!prey.can_be_afk_prey && (!prey.client || prey.away_from_keyboard))
+	if(!prey.can_be_afk_prey && (!prey.scene_client() || prey.scene_player().away_from_keyboard))
 		return FALSE
+	// OV Edit End
 	if(!prey.allowmobvore && isanimal(pred) && !pred.ckey || (!pred.allowmobvore && isanimal(prey) && !prey.ckey))
 		return FALSE
 	return TRUE

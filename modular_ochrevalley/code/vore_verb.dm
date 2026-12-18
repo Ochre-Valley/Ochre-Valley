@@ -649,13 +649,13 @@
 /mob/living/proc/request_petrification_consent(mob/living/carbon/human/target)
 	if(target == src)
 		return TRUE
-	if(!target?.client)
+	if(!target?.scene_client()) // OV Edit - void soap: ask the player wherever they are in their washed-away parts
 		to_chat(src, span_warning("[target] is not able to consent right now."))
 		return FALSE
 	var/consent_prompt = "[src] wants to petrify you. Do you consent to this?"
 	if(petrification_permanent)
 		consent_prompt += "\n\nWarning: " + PETRIFICATION_PERMANENT_WARNING
-	var/choice = tgui_alert(target, consent_prompt, "Petrification Consent", list("Yes", "No"))
+	var/choice = tgui_alert(target.scene_player(), consent_prompt, "Petrification Consent", list("Yes", "No"))
 	if(choice != "Yes")
 		to_chat(src, span_warning("[target] declines petrification."))
 		if(target)
@@ -1001,7 +1001,7 @@
 		return FALSE
 	if(!istype(target, /mob/living/carbon/human))
 		return FALSE
-	if(!target.client)
+	if(!target.scene_client()) // OV Edit - void soap: a washed-away body counts as connected if its player is
 		return FALSE
 	if(target.stat == DEAD)
 		if(notify)
