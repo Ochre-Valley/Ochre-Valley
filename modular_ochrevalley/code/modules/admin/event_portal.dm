@@ -66,7 +66,7 @@
 	var/faith_locked = FALSE
 
 /obj/item/bone_marker/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "It shatters the barrier between reality and BONE")
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, "It shatters the barrier between reality and BONE"))
 
 /obj/item/bone_marker/volatile
 	name = "volatile bone marker"

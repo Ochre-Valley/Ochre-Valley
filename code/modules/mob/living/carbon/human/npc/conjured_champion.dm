@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/conjured_champion
+	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_NEUTRAL)
@@ -59,6 +60,8 @@
 		ADD_TRAIT(src, TRAIT_MEDIUMARMOR, TRAIT_GENERIC)
 		ADD_TRAIT(src, TRAIT_DUST_DELETE_GEAR, TRAIT_GENERIC)
 		ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
+	else
+		ADD_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 	//OV Edit End
 	var/mob/living/master = summoner_ref?.resolve()
 	if(master)
@@ -133,8 +136,6 @@
 	random_hair_NPC()
 	random_eye_color_NPC()
 	correct_features_NPC()
-	update_hair()
-	update_body()
 	regenerate_icons()
 
 /datum/outfit/job/roguetown/conjured_champion/proc/champion_tier(mob/living/carbon/human/H)
@@ -323,13 +324,14 @@
 /datum/outfit/job/roguetown/conjured_servant/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	. = ..()
 	//Low stats save speed, they are either a packmule or for scenes.
-	H.STASTR = 8
+	H.STASTR = 4
 	H.STASPD = 11 // To prevent NPC following problem
-	H.STACON = 8
-	H.STAWIL = 8
+	H.STACON = 4
+	H.STAWIL = 4
 	H.STAPER = 10
 	H.STAINT = 10
-	H.STALUC = 10
+	H.STALUC = 9
+	H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_EXP_NOVICE, TRUE)
 	pants = /obj/item/clothing/under/roguetown/tights
 	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots

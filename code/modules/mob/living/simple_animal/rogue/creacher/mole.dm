@@ -3,7 +3,7 @@
 	anatomy_type = /datum/anatomy/quadruped/standard
 	icon = 'icons/roguetown/mob/monster/mole.dmi'
 	name = "mole"
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	desc = "A mighty giant mole, said by many dwarves to have been created at Malum's command to dig the first and oldest caverns of the world for his faithful to live in."
 	icon_state = "mole"
 	icon_living = "mole"
@@ -39,13 +39,11 @@
 	melee_damage_lower = 19
 	melee_damage_upper = 29
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 20
 	STASPD = 13

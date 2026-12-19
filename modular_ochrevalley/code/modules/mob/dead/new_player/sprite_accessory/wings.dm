@@ -26,6 +26,34 @@
 	color_keys = 3
 	color_key_names = list("Outline","Membrane","Sparkles")
 
+/datum/sprite_accessory/wings/ochre/mantis_m
+	name = "Mantis (Male)"
+	icon_state = "mantis_m"
+	color_keys = 2
+	color_key_names = list("Tibia","Coxa-femur")
+	relevant_layers = list(BODY_FRONT_LAYER)
+
+/datum/sprite_accessory/wings/ochre/mantis_f /// The unfortunate consequences of basesprites lacking cohesion
+	name = "Mantis (Fem)"
+	icon_state = "mantis_f"
+	color_keys = 2
+	color_key_names = list("Tibia","Coxa-femur")
+	relevant_layers = list(BODY_FRONT_LAYER)
+
+/datum/sprite_accessory/wings/ochre/spider_m
+	name = "Spider (Male)"
+	icon_state = "spider_m"
+	can_hide = TRUE
+	color_keys = 2
+	color_key_names = list("Legs","Stripes")
+
+/datum/sprite_accessory/wings/ochre/spider_f /// The unfortunate consequences of basesprites lacking cohesion
+	name = "Spider (Fem)"
+	icon_state = "spider_f"
+	can_hide = TRUE
+	color_keys = 2
+	color_key_names = list("Legs","Stripes")
+
 /datum/sprite_accessory/wings/wide/ochre
 	icon = 'modular_ochrevalley/icons/mob/sprite_accessory/wings/wings_wide.dmi'
 
@@ -39,4 +67,3 @@
 	icon_state = "harpybat_top_noneckfluff"
 	relevant_layers = list(BODY_FRONT_LAYER)
 	can_hide = TRUE
-

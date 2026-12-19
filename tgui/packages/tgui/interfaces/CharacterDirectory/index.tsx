@@ -207,6 +207,7 @@ export const CharacterDirectory = (props: any) => {
             >
               <Box
                 preserveWhitespace
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
                 dangerouslySetInnerHTML={directoryAdHTML}
               />
             </Box>

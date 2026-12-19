@@ -23,7 +23,7 @@
 	faction = list(FACTION_HOSTILE)
 	attack_sound = 'sound/blank.ogg'
 	pass_flags = PASSTABLE | PASSGRILLE | PASSMOB
-	mob_size = MOB_TINY
+	mob_size = MOB_SIZE_TINY
 	ai_controller = /datum/ai_controller/generic/critter/retaliate
 
 	var/stepped_sound = 'sound/blank.ogg'

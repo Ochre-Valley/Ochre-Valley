@@ -2,7 +2,7 @@
 	anatomy_type = /datum/anatomy/quadruped/standard
 	icon = 'icons/roguetown/mob/monster/boglobster.dmi'
 	name = "mossback"
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	desc = "Much feared by all those who live on Psydonia's coasts, these creatures are said to be the envoys of Abyssor. They engender respect for the ocean through the violence they inflict to the unwary, and provide rich meals to those able to hunt them; as the seas take from the unready, they give back to those deserving."
 	icon_state = "mossback"
 	icon_living = "mossback"
@@ -29,12 +29,10 @@
 	maxHealth = MOSSBACK_HEALTH
 	melee_damage_lower = 35
 	melee_damage_upper = 50
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
-	pooptype = null
 	deaggroprob = 0
 	food = 0
 	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')

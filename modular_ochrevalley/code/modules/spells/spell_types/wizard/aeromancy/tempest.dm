@@ -49,9 +49,9 @@
 		list("name" = "Downdraft", "tag" = "DRFT", "cooldown" = 12 SECONDS, "invocation" = "Venti Conterite!"),
 	)
 
-/datum/action/cooldown/spell/projectile/tempest/apply_mode(index)
+/datum/action/cooldown/spell/projectile/tempest/apply_mode()
 	..()
-	var/list/mode = modes[index]
+	var/list/mode = modes[current_mode]
 	name = mode["name"]
 	cooldown_time = mode["cooldown"]
 	invocations = list(mode["invocation"])
@@ -61,7 +61,7 @@
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H))
 		return FALSE
-	if(tempest_mode == TEMPEST_MODE_DOWNDRAFT)
+	if(current_mode == 2)
 		var/turf/target = get_turf(cast_on)
 		if(!target)
 			return FALSE

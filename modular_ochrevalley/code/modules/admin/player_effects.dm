@@ -1096,6 +1096,19 @@
 				return
 			Tar.mob_gm_quest(ui.user)
 
+		if("resize")
+			var/mob/living/Tar = target
+			if(!istype(Tar))
+				return
+			var/new_size = tgui_input_number(ui.user, "Resize [Tar] to what size? (100 is normal, this is a percentage)", "Resize", 100, 1000, 1)
+			var/new_size_mult = new_size / 100
+			var/stripping_choice = tgui_alert(ui.user, "Do you want to risk stripping them of their clothes?", "Strip?", list("Yes", "No"))
+			var/stripping = FALSE
+			if(stripping_choice == "Yes")
+				stripping = TRUE
+			if(new_size)
+				Tar.resize(new_size_mult, TRUE, TRUE, TRUE, FALSE, stripping, TRUE)
+
 		/*
 		if("quick_nif")
 			var/mob/living/carbon/human/Tar = target

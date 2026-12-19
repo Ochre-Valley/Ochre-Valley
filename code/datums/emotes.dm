@@ -97,7 +97,7 @@
 			mobsadjacent |= M.held_mob
 		//OV Edit End
 		if(mobsadjacent.len)
-			chosenmob = input(user, "[key] who?") as null|anything in mobsadjacent
+			chosenmob = tgui_input_list(user, "[key] who?", "make your choice", null|mobsadjacent)
 			if(!chosenmob)
 				return FALSE
 		if(chosenmob)
@@ -155,11 +155,19 @@
 		//OV Add Start
 		if(message_origin != user)
 			emotelocation = message_origin
+
+		//do a quick belly check so we know to muffle it and notify what pref we should be using
+		var/isinbelly = FALSE
+		if(isbelly(user.loc))
+			isinbelly = TRUE
+			sound_range = -6 //always try to muffle this a bit even if it's not set to quiet
 		//OV Add End
 
 		//OV edit
 		if(key == "burp" || key == "belch")
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet, pref_toggle = "belch_noises")
+		else if(isinbelly && (key == "painmoan" || key == "painscream" || key == "superagony"))
+			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, ignore_walls = FALSE, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		else
 			playsound(emotelocation, tmp_sound, snd_vol, FALSE, sound_range, soundping = soundping, animal_pref = animal, quiet = is_quiet)
 		//OV edit end

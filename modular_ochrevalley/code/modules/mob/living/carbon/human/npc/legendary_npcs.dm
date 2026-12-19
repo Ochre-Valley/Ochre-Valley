@@ -5,6 +5,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 //SEA RAIDER
 /mob/living/carbon/human/species/human/northern/searaider_legendary
+	npc_archetype = /datum/npc_archetype/searaider/legendary
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_GRONNMEN, FACTION_STATION)
@@ -12,15 +13,40 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	dodgetime = 30
 	blood_toll_bucket = STATS_KILLED_GRONNMEN
 
+/datum/npc_archetype/searaider/legendary
+	name = "Sea Raider"
+	job = "Sea Raider"
+	threat_point = THREAT_LEGENDARY
+	melee = SKILL_LEVEL_LEGENDARY
+	magic = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_LEGENDARY
+	statpack = /datum/npc_statpack/legendary/t0
+	loadouts = list(
+		/datum/npc_loadout/armor/searaider_legendary,
+		/datum/npc_loadout/weapon/searaider_legendary,
+	)
+
+/datum/npc_loadout/armor/searaider_legendary
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
+	armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/heavy
+	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/sailor
+	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
+	head = /obj/item/clothing/head/roguetown/helmet/winged
+	neck = /obj/item/clothing/neck/roguetown/gorget
+	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
+
+/datum/npc_loadout/weapon/searaider_legendary
+	r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead
+
+/*
 /mob/living/carbon/human/species/human/northern/searaider_legendary/Initialize()
 	. = ..()
-	set_species(/datum/species/human/northern)
 	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
+*/
 
 /mob/living/carbon/human/species/human/northern/searaider_legendary/after_creation()
 	..()
-	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.searaider_aggro, TRUE)
 	job = "Sea Raider"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -29,7 +55,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BADTRAINER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
-	equipOutfit(new /datum/outfit/job/roguetown/human/species/human/northern/searaider_legendary)
 	gender = pick(MALE, FEMALE)
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
@@ -40,7 +65,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	var/beard = pick(list(/datum/sprite_accessory/hair/facial/viking,
 						/datum/sprite_accessory/hair/facial/manly,
 						/datum/sprite_accessory/hair/facial/longbeard))
-	head.sellprice = 30 // 50% More than gobbo
 
 	var/datum/bodypart_feature/hair/head/new_hair = new()
 	var/datum/bodypart_feature/hair/facial/new_facial = new()
@@ -78,53 +102,30 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/human/vikingf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/human/vikingm.txt"))
-	update_hair()
-	update_body()
-
-
-/datum/outfit/job/roguetown/human/species/human/northern/searaider_legendary/pre_equip(mob/living/carbon/human/H)
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
-	armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/heavy
-	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/sailor
-	pants = /obj/item/clothing/under/roguetown/chainlegs/iron
-	head = /obj/item/clothing/head/roguetown/helmet/winged
-	neck = /obj/item/clothing/neck/roguetown/gorget
-	gloves = /obj/item/clothing/gloves/roguetown/chain/iron
-	r_hand = /obj/item/rogueweapon/greataxe/steel/doublehead
-
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
-	H.STASPD = 10
-	H.STACON = 17
-	H.STAWIL = 13
-	H.STAPER = 14
-	H.STAINT = 1
-	H.STASTR = 20
-	H.adjust_skillrank(/datum/skill/combat/polearms, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/maces, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/axes, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/swords, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/shields, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/unarmed, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/wrestling, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/swimming, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/climbing, 6, TRUE)
 
 //ORC
 /mob/living/carbon/human/species/orc/orc_legendary
+	npc_archetype = /datum/npc_archetype/orc/legendary
 	faction = list(FACTION_ORCS, FACTION_STATION)
 	ai_controller = /datum/ai_controller/human_npc
 	cmode_music = FALSE
 
-/mob/living/carbon/human/species/orc/orc_legendary/Initialize()
-	. = ..()
-	set_species(/datum/species/orc)
-	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
+/datum/npc_archetype/orc/legendary
+	name = "Savage Orc"
+	threat_point = THREAT_LEGENDARY
+	melee = SKILL_LEVEL_LEGENDARY
+	magic = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_LEGENDARY
+	armor_training = ARMOR_CLASS_HEAVY
+	statpack = /datum/npc_statpack/legendary/t1
+	loadouts = list(
+		/datum/npc_loadout/armor/orc_legendary,
+		/datum/npc_loadout/weapon/orc_legendary,
+	)
 
 /mob/living/carbon/human/species/orc/orc_legendary/after_creation()
 	..()
-	AddComponent(/datum/component/ai_aggro_system)
 	job = "Legendary Orc"
-	equipOutfit(new /datum/outfit/job/roguetown/orc/orc_legendary)
 	gender = pick(MALE, FEMALE)
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
 	var/hairf = pick(list(/datum/sprite_accessory/hair/head/lowbraid,
@@ -134,7 +135,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	var/beard = pick(list(/datum/sprite_accessory/hair/facial/viking,
 						/datum/sprite_accessory/hair/facial/manly,
 						/datum/sprite_accessory/hair/facial/longbeard))
-	head.sellprice = 30
 
 	src.set_patron(/datum/patron/inhumen/graggar)
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
@@ -179,45 +179,21 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/other/halforcf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/other/halforcm.txt"))
-	update_hair()
-	update_body()
 
-/datum/outfit/job/roguetown/orc/orc_legendary/pre_equip(mob/living/carbon/human/H) //gives some default skills and equipment for player controlled orcs
+/datum/npc_loadout/armor/orc_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather/heavy
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	head = /obj/item/clothing/head/roguetown/helmet/leather/advanced
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+
+/datum/npc_loadout/weapon/orc_legendary
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/troll
 	l_hand = /obj/item/rogueweapon/shield/tower/metal
 
-	H.STASTR = 20
-	H.STASPD = 10
-	H.STACON = 16
-	H.STAWIL = 14
-	H.STAINT = 4
-
-	//light labor skills for armor repairs and such, equipment is so-so, with good stats
-	H.adjust_skillrank(/datum/skill/craft/carpentry, 1, TRUE)
-	H.adjust_skillrank(/datum/skill/craft/masonry, 1, TRUE)
-	H.adjust_skillrank(/datum/skill/craft/crafting, 1, TRUE)
-	H.adjust_skillrank(/datum/skill/craft/sewing, 1, TRUE)
-	H.adjust_skillrank(/datum/skill/craft/sewing, 1, TRUE)
-
-	H.adjust_skillrank(/datum/skill/combat/polearms, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/maces, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/axes, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/wrestling, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/unarmed, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/athletics, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/swords, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/shields, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/knives, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/climbing, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/swimming, 6, TRUE)
-
 //LEGENDARY WILDMAN
 /mob/living/carbon/human/species/human/northern/wildman_legendary
+	npc_archetype = /datum/npc_archetype/legendary_wildman
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_BANDITS)
@@ -225,14 +201,25 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	dodgetime = 30
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
+/datum/npc_archetype/legendary_wildman
+	name = "Wildsoul"
+	threat_point = THREAT_LEGENDARY
+	melee = SKILL_LEVEL_LEGENDARY
+	magic = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_LEGENDARY
+	armor_training = ARMOR_CLASS_HEAVY
+	statpack = /datum/npc_statpack/legendary/t2
+	loadouts = list(
+		/datum/npc_loadout/armor/wildman_legendary,
+		/datum/npc_loadout/weapon/wildman_legendary,
+	)
+
 /mob/living/carbon/human/species/human/northern/wildman_legendary/Initialize()
 	. = ..()
 	set_species(/datum/species/human/northern)
-	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
 
 /mob/living/carbon/human/species/human/northern/wildman_legendary/after_creation()
 	..()
-	AddComponent(/datum/component/ai_aggro_system)
 	job = "Wildsoul"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -242,7 +229,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	ADD_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_CIVILIZEDBARBARIAN, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
-	equipOutfit(new /datum/outfit/job/roguetown/human/species/human/northern/wildman_legendary)
+	//ADD_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 	gender = pick(MALE, FEMALE)
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
@@ -253,7 +240,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	var/beard = pick(list(/datum/sprite_accessory/hair/facial/viking,
 						/datum/sprite_accessory/hair/facial/manly,
 						/datum/sprite_accessory/hair/facial/longbeard))
-	head.sellprice = 30 // 50% More than gobbo
 
 	var/datum/bodypart_feature/hair/head/new_hair = new()
 	var/datum/bodypart_feature/hair/facial/new_facial = new()
@@ -291,26 +277,16 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		real_name = pick(world.file2list("strings/rt/names/human/vikingf.txt"))
 	else
 		real_name = pick(world.file2list("strings/rt/names/human/vikingm.txt"))
-	update_hair()
-	update_body()
 
-/datum/outfit/job/roguetown/human/species/human/northern/wildman_legendary/pre_equip(mob/living/carbon/human/H)
+	skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/natural_armor/dense(src)
+
+/datum/npc_loadout/armor/wildman_legendary
 	pants = /obj/item/clothing/under/roguetown/loincloth
 	head = /obj/item/clothing/head/roguetown/helmet/leather/volfhelm
-	gloves = /obj/item/clothing/gloves/roguetown/knuckles/bronze
-	H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/skin_armor/natural_armor/dense(H)
+
+/datum/npc_loadout/weapon/wildman_legendary
 	l_hand = /obj/item/rogueweapon/wildman_fist
 	r_hand = /obj/item/rogueweapon/wildman_fist
-	H.STASPD = 20
-	H.STACON = 20
-	H.STAWIL = 15
-	H.STAPER = 14
-	H.STAINT = 1
-	H.STASTR = 20
-	H.adjust_skillrank(/datum/skill/combat/unarmed, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/wrestling, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/swimming, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/climbing, 6, TRUE)
 
 /obj/item/rogueweapon/wildman_fist
 	name = "strong fist"
@@ -331,8 +307,9 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	max_blade_int = 8000
 	max_integrity = 8000
 
-//SEA RAIDER
+//PSYDONITE
 /mob/living/carbon/human/species/human/northern/psydonite_heretic_legendary
+	npc_archetype = /datum/npc_archetype/legendary_psydonite
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_HERETICAL_FIEND)
@@ -340,15 +317,23 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	dodgetime = 30
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
-/mob/living/carbon/human/species/human/northern/psydonite_heretic_legendary/Initialize()
-	. = ..()
-	set_species(/datum/species/human/northern)
-	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
+
+/datum/npc_archetype/legendary_psydonite
+	name = "Wildsoul"
+	threat_point = THREAT_LEGENDARY
+	melee = SKILL_LEVEL_LEGENDARY
+	magic = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_LEGENDARY
+	armor_training = ARMOR_CLASS_HEAVY
+	patron = /datum/patron/old_god
+	statpack = /datum/npc_statpack/legendary/t3
+	loadouts = list(
+		/datum/npc_loadout/armor/psydonite_legendary,
+		/datum/npc_loadout/weapon/psydonite_legendary,
+	)
 
 /mob/living/carbon/human/species/human/northern/psydonite_heretic_legendary/after_creation()
 	..()
-	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.psydonite_aggro, TRUE)
 	job = "Psydonite Heretic"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -359,7 +344,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_PSYDONITE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_PSYDONIAN_GRIT, TRAIT_GENERIC)
-	equipOutfit(new /datum/outfit/job/roguetown/human/species/human/northern/psydonite_heretic_legendary)
 	gender = pick(MALE, FEMALE)
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
@@ -368,7 +352,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	var/hairm = pick(list(/datum/sprite_accessory/hair/head/bald,
 						/datum/sprite_accessory/hair/head/monk))
 	var/beard = pick(list(/datum/sprite_accessory/hair/facial/shaved))
-	head.sellprice = 30 // 50% More than gobbo
 
 	var/datum/bodypart_feature/hair/head/new_hair = new()
 	var/datum/bodypart_feature/hair/facial/new_facial = new()
@@ -402,11 +385,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
 
-	update_hair()
-	update_body()
-
-
-/datum/outfit/job/roguetown/human/species/human/northern/psydonite_heretic_legendary/pre_equip(mob/living/carbon/human/H)
+/datum/npc_loadout/armor/psydonite_legendary
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/psythorns
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/inq
@@ -415,31 +394,17 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	neck = /obj/item/clothing/neck/roguetown/gorget/steel
 	cloak = /obj/item/clothing/neck/roguetown/psicross/weeping
 	gloves = /obj/item/clothing/gloves/roguetown/chain/psydon
-	if(prob(50))
-		r_hand = /obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/unforgotten
-	else
-		r_hand =  /obj/item/rogueweapon/mace/goden/psy
-		l_hand = /obj/item/rogueweapon/shield/tower/metal/psy
-
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/blacksteel
-	H.STASPD = 20
-	H.STACON = 20
-	H.STAWIL = 20
-	H.STAPER = 20
-	H.STAINT = 20
-	H.STASTR = 20
-	H.adjust_skillrank(/datum/skill/combat/polearms, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/maces, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/axes, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/swords, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/shields, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/unarmed, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/wrestling, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/swimming, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/climbing, 6, TRUE)
+
+/datum/npc_loadout/weapon/psydonite_legendary
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/long/broadsword/silver/psy/forgotten/unforgotten),
+		list(/obj/item/rogueweapon/mace/goden/psy, /obj/item/rogueweapon/shield/tower/metal/psy),
+	)
 
 //Bog Bunny
 /mob/living/carbon/human/species/human/northern/bogbun_legendary
+	npc_archetype = /datum/npc_archetype/legendary_bogbunny
 	ai_controller = /datum/ai_controller/human_npc
 	d_intent = INTENT_PARRY
 	faction = list(FACTION_BANDITS, FACTION_STATION)
@@ -447,15 +412,25 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	dodgetime = 30
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
+/datum/npc_archetype/legendary_bogbunny
+	name = "Bog Bunny Deserter"
+	threat_point = THREAT_LEGENDARY
+	melee = SKILL_LEVEL_LEGENDARY
+	magic = SKILL_LEVEL_JOURNEYMAN
+	brawl = SKILL_LEVEL_LEGENDARY
+	armor_training = ARMOR_CLASS_HEAVY
+	statpack = /datum/npc_statpack/legendary/t3
+	loadouts = list(
+		/datum/npc_loadout/armor/bogbun_legendary,
+		/datum/npc_loadout/weapon/bogbun_legendary,
+	)
+
 /mob/living/carbon/human/species/human/northern/bogbun_legendary/Initialize()
 	. = ..()
 	set_species(/datum/species/human/northern)
-	addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
 
 /mob/living/carbon/human/species/human/northern/bogbun_legendary/after_creation()
 	..()
-	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.bogbun_aggro, TRUE)
 	job = "Garrison Deserter"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -465,7 +440,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	ADD_TRAIT(src, TRAIT_BADTRAINER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_KNEESTINGER_IMMUNITY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_CRITICAL_RESISTANCE, TRAIT_GENERIC)
-	equipOutfit(new /datum/outfit/job/roguetown/human/northern/bog_deserters/bogbun_legendary)
 	gender = pick(MALE, FEMALE)
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)
 	var/obj/item/bodypart/head/head = get_bodypart(BODY_ZONE_HEAD)
@@ -476,7 +450,6 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	var/beard = pick(list(/datum/sprite_accessory/hair/facial/viking,
 						/datum/sprite_accessory/hair/facial/manly,
 						/datum/sprite_accessory/hair/facial/longbeard))
-	head.sellprice = 80
 
 	var/datum/bodypart_feature/hair/head/new_hair = new()
 	var/datum/bodypart_feature/hair/facial/new_facial = new()
@@ -526,11 +499,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 		organ_eyes.eye_color = "#336699"
 		organ_eyes.accessory_colors = "#336699#336699"
 
-	update_hair()
-	update_body()
-
-
-/datum/outfit/job/roguetown/human/northern/bog_deserters/bogbun_legendary/pre_equip(mob/living/carbon/human/H)
+/datum/npc_loadout/armor/bogbun_legendary
 	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale
 	cloak = /obj/item/clothing/cloak/tabard/stabard/bog
@@ -542,168 +511,9 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	pants = /obj/item/clothing/under/roguetown/chainlegs
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
 
-	//add_random_deserter_beltl_stuff(H) //OV EDIT - COMMENTED OUT PENDING REWORK
-	//add_random_deserter_beltr_stuff(H) //OV EDIT - COMMENTED OUT PENDING REWORK
-
-	l_hand = /obj/item/rogueweapon/shield/tower/metal
-	if(prob(30))
-		r_hand = /obj/item/rogueweapon/sword/decorated
-	else if(prob(50))
-		r_hand = /obj/item/rogueweapon/mace/warhammer/steel
-	else
-		r_hand = /obj/item/rogueweapon/pick/militia
-
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/iron
-	H.STASPD = 20
-	H.STACON = 17
-	H.STAWIL = 16
-	H.STAPER = 14
-	H.STAINT = 17
-	H.STASTR = 20
-	H.adjust_skillrank(/datum/skill/combat/polearms, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/maces, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/axes, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/swords, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/shields, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/unarmed, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/wrestling, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/knives, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/swimming, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/misc/climbing, 6, TRUE)
-	H.adjust_skillrank(/datum/skill/labor/mining, 6, TRUE)
-
-
-//VOLF
-/*/mob/living/simple_animal/hostile/retaliate/rogue/wolf/legendary
-	name = "great volf"
-	desc = "A massive snarling beast of mangy fur and yellowed teeth. This volf is not only larger than most, it looks more aggressive, faster and more dangerous than any other."
-	gender = FEMALE
-	move_to_delay = 2
-	melee_damage_lower = 35
-	melee_damage_upper = 50
-	turns_per_move = 3
-	health = 600
-	maxHealth = 600
-	STACON = 16
-	STASTR = 16
-	STASPD = 20
-	retreat_health = 0.1
-	head_butcher = /obj/item/natural/head/volf/legendary
-
-/mob/living/simple_animal/hostile/retaliate/rogue/wolf/legendary/Initialize()
-	..()
-	resize(1.3)
-
-/obj/item/natural/head/volf/legendary
-	name = "great volf head"
-	desc = "The head of a particularly beastly volf."
-	sellprice = 30
-
-//DIREBEAR
-/mob/living/simple_animal/hostile/retaliate/rogue/direbear/legendary
-	name = "ghastly direbear"
-	desc = "Renowned as a symbol of strength and rebirth by followers of Dendor, these mighty beasts are said to sleep for months on end without ever starving. This beast in particular is massive compared to others, covered in scars and frothing at the maw."
-	melee_damage_lower = 80
-	melee_damage_upper = 95
-	health = 1000
-	maxHealth = 1000
-	STACON = 20
-	STASTR = 20
-	STASPD = 14
-	head_butcher = /obj/item/natural/head/direbear/legendary
-
-/mob/living/simple_animal/hostile/retaliate/rogue/direbear/legendary/Initialize(mapload)
-	..()
-	resize(1.3)
-
-/obj/item/natural/head/direbear/legendary
-	name = "ghastly direbear head"
-	desc = "The head of a horrifying, massive direbear."
-	sellprice = 40
-
-//MOSSBACK
-/mob/living/simple_animal/hostile/retaliate/rogue/mossback/legendary
-	name = "giant mossback"
-	desc = "Much feared by all those who live on Psydonia's coasts, these creatures are said to be the envoys of Abyssor. This specimen appears to be particularly massive, with scarred chitin and hulking proportions, it has survived undoubtedly much longer than others of its kind."
-	health = 600
-	maxHealth = 600
-	melee_damage_lower = 50
-	melee_damage_upper = 75
-	STACON = 18
-	STASTR = 17
-	STASPD = 12
-
-/mob/living/simple_animal/hostile/retaliate/rogue/mossback/Initialize(mapload, mob/user, townercrab = FALSE)
-	..()
-	resize(1.5)
-
-//TROLL
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/axe/legendary
-	name = "massive troll skull-splitter"
-	desc = "This one seems bigger than the rest... And its axe could cut a crowd in two."
-	health = 800
-	maxHealth = 800
-	melee_damage_lower = 70
-	melee_damage_upper = 85
-	STACON = 18
-	STASTR = 20
-	STASPD = 3
-	STAWIL = 20
-	head_butcher = /obj/item/natural/head/troll/axe/legendary
-
-/mob/living/simple_animal/hostile/retaliate/rogue/troll/Initialize()
-	..()
-	resize(1.3)
-
-/obj/item/natural/head/troll/axe/legendary
-	name = "massive troll head"
-	desc = "The head of a once terrifying, gigantic troll."
-	sellprice = 75
-
-//BOAR
-/mob/living/simple_animal/hostile/retaliate/rogue/boar/legendary
-	name = "colossal bramblesnout"
-	desc = "The ever terrifying bramblesnout. Not just large, but its many tusks hook into flesh to create grievous wounds. Being charged is a surefire way to perish. It is a hulking mass of muscle, yet still nimble. This beast has likely claimed the lives of many you have dared to hunt it, as it's body is adorned with scars from humen weapons."
-	move_to_delay = 3
-	melee_damage_lower = 55
-	melee_damage_upper = 70
-	STASTR = 20
-	STASPD = 18
-	STACON = 18
-	retreat_health = 0
-	health = 1200
-	maxHealth = 1200
-	head_butcher = /obj/item/natural/head/boar/legendary
-
-/mob/living/simple_animal/hostile/retaliate/rogue/boar/legendary/Initialize()
-	..()
-	resize(1.4)
-
-/obj/item/natural/head/boar/legendary
-	name = "colossal bramblesnout head"
-	desc = "The head of a massive, brutally dangerous bramblesnout."
-	sellprice = 70
-
-//RAT
-/mob/living/simple_animal/hostile/retaliate/rogue/bigrat/legendary
-	name = "ROIS"
-	desc = "This is a rodent of incredible strength, a rat of impressive speed, a rous of infinite splendor."
-	move_to_delay = 3
-	melee_damage_lower = 50
-	melee_damage_upper = 65
-	STASTR = 16
-	STASPD = 18
-	STACON = 12
-	retreat_health = 0
-	health = 400
-	maxHealth = 400
-	head_butcher = /obj/item/natural/head/rous/legendary
-
-/mob/living/simple_animal/hostile/retaliate/rogue/bigrat/legendary/Initialize()
-	..()
-	resize(2)
-
-/obj/item/natural/head/rous/legendary
-	name = "rois head"
-	desc = "The head of an impossibly sizable rat."
-	sellprice = 30*/
+/datum/npc_loadout/weapon/bogbun_legendary
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/decorated, /obj/item/rogueweapon/shield/tower/metal),
+		list(/obj/item/rogueweapon/mace/warhammer/steel, /obj/item/rogueweapon/shield/tower/metal),
+		list(/obj/item/rogueweapon/pick/militia, /obj/item/rogueweapon/shield/tower/metal),
+	)
