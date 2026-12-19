@@ -221,6 +221,7 @@
 	don_shroud()
 	fade_from_sight()
 	to_chat(src, span_notice("You are a doppelganger. You are unseen until you attack, are struck or take a form. Use Take Form to pick someone within [DOPPEL_TAKE_FORM_RANGE] paces and copy them. You get one form."))
+	to_chat(src, span_warning("Under no circumstances should you engage in ERP or vore without the explicit consent of the person you have copied.")) //OV ADD
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/fade_from_sight()
 	mob_timers[MT_INVISIBILITY] = world.time + DOPPEL_UNSEEN_TIME
