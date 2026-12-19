@@ -89,7 +89,7 @@ GLOBAL_LIST_EMPTY(last_words)
 #undef DUST_ANIMATION_TIME
 
 /mob/living/proc/spawn_dust(just_ash = FALSE)
-	if(contract_spawned)
+	if(HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED))
 		return
 	for(var/i in 1 to 3)
 		new /obj/item/natural/ash(loc)
@@ -196,7 +196,7 @@ GLOBAL_LIST_EMPTY(last_words)
 		gib()
 		return TRUE
 
-	if(client && !contract_spawned && !gibbed)
+	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed)
 		//OV ADD START - Belly Death messages
 		if(istype(src.loc, /obj/belly))
 			var/mob/living/belly_owner = src.loc.loc //The loc of the belly is the one who has it in them.blockscharging
