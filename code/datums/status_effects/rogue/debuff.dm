@@ -1375,6 +1375,8 @@
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
 			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
+			PM.backdrop(owner)
 
 /datum/status_effect/debuff/vampbite/on_remove()
 	. = ..()
@@ -1389,6 +1391,8 @@
 			PM = locate(/atom/movable/screen/plane_master/game_world_fov_hidden) in owner.client.screen
 			PM.backdrop(owner)
 			PM = locate(/atom/movable/screen/plane_master/game_world_above) in owner.client.screen
+			PM.backdrop(owner)
+			PM = locate(/atom/movable/screen/plane_master/canopy) in owner.client.screen
 			PM.backdrop(owner)
 
 /atom/movable/screen/alert/status_effect/debuff/vampbite

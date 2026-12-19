@@ -16,6 +16,7 @@
 		real_name = name
 	faction += "[REF(src)]"
 	GLOB.mob_living_list += src
+	vis_contents += GLOB.canopy_cutout
 	init_faith()
 
 	//Caustic Edit - Add Spontaneous Vore element
@@ -1361,6 +1362,7 @@
 			animate(client, tag = CMODE_SHAKE_ANIMATION)
 		cmode = FALSE
 	hud_used?.cmode_button?.update_icon()
+	update_canopy_plane()
 	on_cmode()
 	return TRUE
 

@@ -366,8 +366,8 @@
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	item_state = "leathercuirass"
-	icon_state = "leathercuirass"
+	item_state = "heartplatel"
+	icon_state = "heartplatel"
 
 /obj/item/clothing/suit/roguetown/armor/leather/studded/heartplate
 	name = "studded leather heartplate"
@@ -375,8 +375,8 @@
 	excels at diverting strikes that'd otherwise pierce the wearer's unprotected regions."
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	item_state = "leathercuirass"
-	icon_state = "leathercuirass"
+	item_state = "heartplatel"
+	icon_state = "heartplatel"
 
 /obj/item/clothing/suit/roguetown/armor/leather/donator_cuirass
 	name = "heroic leather cuirass"
@@ -4581,6 +4581,7 @@
 	wdefense = 1
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
 	gripped_intents = null
+	special = null
 	anvilrepair = /datum/skill/craft/sewing
 	max_integrity = 75
 	minstr = 1
