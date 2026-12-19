@@ -36,7 +36,7 @@
 		human = user
 	var/styled_name
 	if(human && human.voice_color)
-		styled_name = "<span style='color:#[human.voice_color];text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;'><b>[user]</b></span>"
+		styled_name = "<span style='color:[human.voice_color];text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;'><b>[user]</b></span>"
 	else
 		styled_name = "<b>[user]</b>"
 	if(findtext(message, "$n"))
