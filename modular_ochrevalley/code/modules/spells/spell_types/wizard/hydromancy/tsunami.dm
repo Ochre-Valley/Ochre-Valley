@@ -105,7 +105,6 @@
 					else
 						push_dir |= pick(NORTH, SOUTH)
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist + 1, 1, caster, force = MOVE_FORCE_STRONG) //+1 So that we can toss diagonally
-				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 				hit |= L
 		sleep(delay)
 

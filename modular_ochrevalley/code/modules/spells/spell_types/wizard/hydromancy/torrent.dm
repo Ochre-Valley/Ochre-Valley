@@ -95,7 +95,6 @@
 						push_dir |= pick(EAST, WEST)
 					else
 						push_dir |= pick(NORTH, SOUTH)
-				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist + 1, 1, caster, force = MOVE_FORCE_STRONG) //+1 So that we can toss diagonally
 		sleep(delay)
 
@@ -129,7 +128,6 @@
 					else
 						L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
 					hit |= L
-					L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS) //Shorter duration since you'll still get 6-7 seconds total to exploit it in total.
 					if(empowered && i%10 == 0 && index - last_explosion > 2)
 						last_explosion = index
 						for(var/turf/E in range(1, T))
