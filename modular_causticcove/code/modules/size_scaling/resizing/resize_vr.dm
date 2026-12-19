@@ -120,7 +120,10 @@
 			if(guard)
 				qdel(guard)*/
 
-	new_size = clamp(new_size, RESIZE_MINIMUM, RESIZE_MAXIMUM) //Removed the above cause it mainly handles the Dorms oversize stuff. Not really needed yet?
+	//OV EDIT
+	if(!uncapped) //Admins can do whatever
+		new_size = clamp(new_size, RESIZE_MINIMUM, RESIZE_MAXIMUM) //Removed the above cause it mainly handles the Dorms oversize stuff. Not really needed yet?
+	//OV EDIT END
 
 	if((size_multiplier == new_size) && !forced)
 		return 1
@@ -157,7 +160,7 @@
 	else
 		size_multiplier = new_size //Change size_multiplier so that other items can interact with them
 		update_transform() //Lame way
-	
+
 	//Get the old Sizecat on someone, trigger it's removal, and then apply the new one! So that buffs/debuffs are based on your size at the time!
 	remove_sizecat(src)
 
@@ -261,9 +264,9 @@
 		var/mob/living/simple_animal/SA = M
 		if(!SA.has_hands())
 			return FALSE
-		if(mob_size < MOB_SMALL && src == M)
+		if(mob_size < MOB_SIZE_SMALL && src == M)
 			return FALSE
-	if(size_diff >= 0.50 || mob_size < MOB_SMALL || size_diff >= get_effective_size() || ignore_size)
+	if(size_diff >= 0.50 || mob_size < MOB_SIZE_SMALL || size_diff >= get_effective_size() || ignore_size)
 		if(buckled)
 			to_chat(src,span_notice("You have to unbuckle \the [src] before you pick them up."))
 			return FALSE

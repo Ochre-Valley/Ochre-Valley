@@ -1,7 +1,7 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/werewolf_npc
 	name = "WEREWOLF"
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	desc = "THE HOWL OF A MAD GOD SHAKES YOUR BONES! FLESH SHORN INTO VISCERA SPRAYS THE WALLS! RIP AND TEAR!"
 	icon = 'icons/roguetown/mob/monster/werewolf.dmi'
 	icon_state = "wwolf_m"
@@ -76,7 +76,6 @@
 
 /mob/living/simple_animal/hostile/retaliate/rogue/werewolf_npc/f/Initialize(mapload)
 	. = ..()
-	regenerate_icons()
 	regenerate_icons()
 	ADD_TRAIT(src, TRAIT_SIMPLE_WOUNDS, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_SILVER_WEAK, TRAIT_GENERIC)

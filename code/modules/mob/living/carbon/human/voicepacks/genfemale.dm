@@ -202,6 +202,10 @@
 				used = list('sound/foley/trap.ogg')
 			if("spark")
 				used = list('sound/foley/machinebreak.ogg')
+			if("wwhistle")
+				used = list('sound/vo/wolfwhistle1.ogg', 'sound/vo/wolfwhistle2.ogg')
+			if("iwhistle")
+				used = list('sound/vo/impresswhistle1.ogg', 'sound/vo/impresswhistle2.ogg')
 			if("coo") // OV Add: Coo emote
 				used = list('modular_ochrevalley/sounds/vo/mobs/bird/dovecoo.ogg') // OV Add: Coo emote
 			if("stomach_growl") //OV ADD

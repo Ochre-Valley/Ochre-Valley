@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
-
+import { formatMammon } from '../common/format';
 import {
   FONT_BODY,
   INK,
@@ -73,7 +73,7 @@ export const PaginatedLog = ({
           <div key={start + i} style={logRowStyle}>
             <div style={logAmountStyle(color)}>
               {sign}
-              {entry.amount}m
+              {formatMammon(entry.amount)}m
             </div>
             <div style={logBodyStyle} title={entry.reason}>
               {!!entry.counterparty && (

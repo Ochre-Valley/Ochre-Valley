@@ -4,9 +4,16 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/witch
+	subclass_choices = list(
+		/datum/class_choice/witch_type,
+		/datum/class_choice/implement/witch,
+		/datum/class_choice/witch_form,
+		/datum/class_choice/witch_skills,
+		/datum/class_choice/cantrip/witch,
+	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
-	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT)
+	traits_applied = list(TRAIT_DEATHSIGHT, TRAIT_WITCH, TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE) //OV EDIT - added Arcyne so that all witches can do transmutation rather than just the two magick ones
 	townie_contract_gate_exempt = TRUE
 	subclass_stats = list(
 		STATKEY_INT = 3,
@@ -21,9 +28,12 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
-		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
+		/datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, // OV Edit - staves skill moved to all witch subclasses for parity, moved out of old magick exclusive
+		/datum/skill/magic/arcane = SKILL_LEVEL_APPRENTICE // OV Edit - arcana crafting skill for ALL da witches so they can actually do transmutation properly
 	)
 	maximum_possible_slots = 20 // Should not fill, just a hack to make it shows what types of towners are in round
+
+	extra_context = "This class has access to three subclasses. Old magick, a full mage with no access to miracles. Godsblood, a T2 miracle caster with no access to magick. And Mystagogue, a hybrid miracle-magick caster with T1 miracles, a poke spell, lesser miracle + blood transfer, a minor aspect, and utilities." //OV Edit - Added the extra context because oh boy does this class need it
 
 /datum/outfit/job/roguetown/adventurer/witch/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -38,150 +48,160 @@
 	pants = /obj/item/clothing/under/roguetown/trou
 	shoes = /obj/item/clothing/shoes/roguetown/shortboots
 
-	var/list/prefs = H.client?.prefs?.job_subprefs
-	var/list/witchprefs
-	if(prefs)
-		witchprefs = prefs["Towner"]
-	var/classchoice
-	var/shapeshiftchoice
-	var/skillchoice
-	if(witchprefs && witchprefs["witch_type"])
-		classchoice = witchprefs["witch_type"]
-	if(witchprefs && witchprefs["witch_form"])
-		shapeshiftchoice = witchprefs["witch_form"]
-	if(witchprefs && witchprefs["witch_skills"])
-		skillchoice = witchprefs["witch_skills"]
-	if(!classchoice)
-		var/classes = list("Old Magick", "Godsblood", "Mystagogue")
-		classchoice = input(H, "How do your powers manifest?", "THE OLD WAYS") as anything in classes
-	if(!shapeshiftchoice)
-		var/shapeshifts = list("Zad", "Cat", "Cat (Black)", "Bat", "Lesser Volf", "Cabbit", "Small Rous", "Lesser Venard")
-		shapeshiftchoice = input(H, "What form does your second skin take?", "THE OLD WAYS") as anything in shapeshifts
-	if(!skillchoice)
-		var/skillsets = list("Herbalist", "Forager")
-		skillchoice = input(H, "Which practical skills have you learned?", "THE OLD WAYS") as anything in skillsets
+	backl = /obj/item/storage/backpack/rogue/satchel
+	backpack_contents = list(
+		/obj/item/reagent_containers/glass/mortar = 1,
+		/obj/item/pestle = 1,
+		/obj/item/candle/yellow = 2,
+	)
 
-	switch(skillchoice)
-		if("Herbalist")
-			H.adjust_skillrank_up_to(/datum/skill/craft/cooking, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/farming, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/carpentry, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/lumberjacking, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/tanning, SKILL_LEVEL_NOVICE, TRUE)
-		if("Forager")
-			H.adjust_skillrank_up_to(/datum/skill/labor/fishing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/labor/butchering, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/tracking, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/climbing, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/tanning, SKILL_LEVEL_NOVICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/craft/sewing, SKILL_LEVEL_NOVICE, TRUE)
+	var/list/witchprefs = H.client?.prefs?.job_subprefs?["Towner"]
+	var/list/presets = list()
+	if(witchprefs?["witch_type"])
+		presets["Witch Type"] = witchprefs["witch_type"]
+	if(witchprefs?["witch_form"])
+		presets["Second Form"] = witchprefs["witch_form"]
+	if(witchprefs?["witch_skills"])
+		presets["Practical Skills"] = witchprefs["witch_skills"]
+	if(length(presets))
+		given_class_answers = presets
+	var/list/answers = ask_class_choices(H)
 
-	switch (classchoice)
+	switch(answers["Witch Type"])
 		if("Old Magick")
-			ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/arcyne, SKILL_LEVEL_JOURNEYMAN, TRUE)
+			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV Edit - Now handled in main class
+			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Now handled in main class
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 1, "minor" = 1, "utilities" = 8, "ward" = TRUE))
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backr = choose_implement(H, "lesser")
-			backpack_contents = list(
-								/obj/item/rogueweapon/spellbook = 1,
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2,
-								/obj/item/chalk = 1,
-								/obj/item/trans_table_upgrade = 1
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_APPRENTICE, TRUE)
 		if("Godsblood")
 			//miracle witch: capped at t2 miracles. cannot pray to regain devo, but has high innate regen because of it (2 instead of 1 from major)
 			var/datum/devotion/D = new /datum/devotion/(H, H.patron)
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_APPRENTICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_APPRENTICE, TRUE) OV Edit - Moved to the new setup datum stuff
 			D.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WITCH, devotion_limit = CLERIC_REQ_2)
 			D.max_devotion *= 0.5
+			backr = /obj/item/rogueweapon/woodstaff/quarterstaff // OV Edit - godsblood gets a poking stick to go with their new staff skill
+			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
 			if (istype (H.patron, /datum/patron/inhumen/zizo))
 				if(H.mind)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
 					H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
-			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backr = /obj/item/rogueweapon/woodstaff/quarterstaff // OV Edit - godsblood gets a poking stick to go with their new staff skill
-			backpack_contents = list(
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
 		if("Mystagogue")
 			// hybrid arcane/holy witch with t1 arcane and t1 miracles
 			var/datum/devotion/D = new /datum/devotion/(H, H.patron)
-			H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
+			//H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE) OV Edit - moved to new setup datum stuff
 			D.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_1)
 			D.max_devotion *= 0.5
-			ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC)
-			H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
+			//ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) OV EDIT - now handled in the parent class
+			//H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE) OV edit - now handled in the parent class
+			backr = choose_implement(H, "lesser") // OV Edit - give mystagogues the choice of a magic staff because the qstaff impairs their magic
+			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
 			if(H.mind)
 				H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 5))
-			neck = apply_cleric_pre_equip(H) // OV Edit - give them a psycross that fits their god
-			backl = /obj/item/storage/backpack/rogue/satchel
-			backr = choose_implement(H, "lesser") // OV Edit - give mystagogues the choice of a magic staff because the qstaff impairs their magic
-			backpack_contents = list(
-								/obj/item/rogueweapon/spellbook = 1,
-								/obj/item/reagent_containers/glass/mortar = 1,
-								/obj/item/pestle = 1,
-								/obj/item/candle/yellow = 2,
-								/obj/item/chalk = 1,
-								/obj/item/trans_table_upgrade = 1
-								)
 			if (H.age == AGE_OLD)
 				H.adjust_skillrank(/datum/skill/magic/arcane, SKILL_LEVEL_NOVICE, TRUE)
 				H.adjust_skillrank(/datum/skill/magic/holy, SKILL_LEVEL_NOVICE, TRUE)
-	if(H.mind)
-		switch (shapeshiftchoice)
-			if("Zad")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/crow)
-			if("Cat")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat)
-			if("Cat (Black)")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat/black)
-			if("Bat")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/bat)
-			if("Lesser Volf")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_wolf)
-			if("Lesser Venard")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_vernard)
-			if("Small Rous")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/rous)
-			if("Cabbit")
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/targeted/shapeshift/witch/cabbit)
-		switch (classchoice)
-			if("Mystagogue")
-				grant_poke_spell(H)
 	if(H.gender == FEMALE)
 		armor = /obj/item/clothing/suit/roguetown/armor/corset
 		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/lowcut
 		pants = /obj/item/clothing/under/roguetown/skirt/red
 
-//	switch(H.patron?.type) OV Edit - removed unecessary patron music swap since apply_cleric_pre_equip(H) does it for them
-//		if(/datum/patron/inhumen/zizo)
-//			H.cmode_music = 'sound/music/combat_heretic.ogg'
-//			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
-//		if(/datum/patron/inhumen/matthios)
-//			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
-//		if(/datum/patron/inhumen/graggar)
-//			H.cmode_music = 'sound/music/combat_graggar.ogg'
-//			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
-//		if(/datum/patron/inhumen/baotha)
-//			H.cmode_music = 'sound/music/combat_baotha.ogg'
-//			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
+	switch(H.patron?.type)
+		if(/datum/patron/inhumen/zizo)
+			H.cmode_music = 'sound/music/combat_heretic.ogg'
+			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
+		if(/datum/patron/inhumen/matthios)
+			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
+		if(/datum/patron/inhumen/graggar)
+			H.cmode_music = 'sound/music/combat_graggar.ogg'
+			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
+		if(/datum/patron/inhumen/baotha)
+			H.cmode_music = 'sound/music/combat_baotha.ogg'
+			ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
+
+/datum/class_choice/witch_type
+	name = "Witch Type"
+	desc = "How do your powers manifest?"
+	options = list(
+		"Old Magick" = list(
+			"skills" = list(
+				/datum/skill/combat/arcyne = SKILL_LEVEL_JOURNEYMAN,
+				// /datum/skill/combat/staves = SKILL_LEVEL_JOURNEYMAN, OV Edit - moved to the parent class. Not like this was giving them expert or anything but its redundant with our changes
+			),
+			"backpack_contents" = list(
+				/obj/item/rogueweapon/spellbook = 1,
+				/obj/item/chalk = 1,
+				/obj/item/trans_table_upgrade = 1,
+			),
+		),
+		"Godsblood" = list(
+			"skills" = list(
+				/datum/skill/magic/holy = SKILL_LEVEL_APPRENTICE, //OV edit - modernization, moves class specific skill adjustments out of the mind setup procs
+			),
+			"backpack_contents" = list(
+				/obj/item/trans_table_upgrade = 1
+			),
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the switch case thing
+		),
+		"Mystagogue" = list(
+			"skills" = list(
+				/datum/skill/magic/holy = SKILL_LEVEL_NOVICE, //OV edit - modernization, moves class specific skill adjustments out of the mind setup procs
+			),
+			//"neck" = /obj/item/clothing/neck/roguetown/psicross/wood, OV edit - idk if this is the best way but we use a proc in the switch case thing
+			"backpack_contents" = list(
+				/obj/item/rogueweapon/spellbook = 1,
+				/obj/item/chalk = 1,
+				/obj/item/trans_table_upgrade = 1,
+			),
+		),
+	)
+
+/datum/class_choice/witch_form
+	name = "Second Form"
+	desc = "What form does your second skin take?"
+	options = list(
+		"Zad" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/crow)),
+		"Cat" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat)),
+		"Cat (Black)" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cat/black)),
+		"Bat" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/bat)),
+		"Lesser Volf" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_wolf)),
+		"Cabbit" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/cabbit)),
+		"Small Rous" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/rous)),
+		"Lesser Venard" = list("spells" = list(/obj/effect/proc_holder/spell/targeted/shapeshift/witch/lesser_vernard)),
+	)
+
+/datum/class_choice/witch_skills
+	name = "Practical Skills"
+	desc = "Which practical skills have you learned?"
+	options = list(
+		"Herbalist" = list(
+			"skills" = list(
+				/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/farming = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/sewing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/carpentry = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/lumberjacking = SKILL_LEVEL_NOVICE,
+				/datum/skill/craft/tanning = SKILL_LEVEL_NOVICE,
+			),
+		),
+		"Forager" = list(
+			"skills" = list(
+				/datum/skill/labor/fishing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/tracking = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/climbing = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/misc/swimming = SKILL_LEVEL_APPRENTICE,
+				/datum/skill/craft/tanning = SKILL_LEVEL_NOVICE,
+				/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
+			),
+		),
+	)
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/witch
 	die_with_shapeshifted_form = FALSE
@@ -309,6 +329,9 @@
 	melee_damage_upper = 5
 
 /mob/living/simple_animal/hostile/retaliate/rogue/fox/witch_shifted
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	name = "lesser vernard"
 	desc = "A smaller, runtier variant of the sneaky vernards that skulk the woods nearby. Rarely seen around these parts, and doesn't look nearly as dangerous as its larger counterparts. This one has a peculiar intelligence in its yellow eyes..."
 	defprob = 90
@@ -333,6 +356,9 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/mudcrab/cabbit/witch_shifted
 	name = "lesser cabbit"
 	desc = "Seeing one of these quick beasts is said to bring Xylix's fortune, along with their feet. It looks weak and innocent, and incredibly adorable."
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 	defprob = 90
 	STASPD = 20
 	STASTR = 1

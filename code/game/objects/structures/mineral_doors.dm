@@ -306,7 +306,7 @@
 	if(HAS_TRAIT(caller, TRAIT_BASHDOORS))
 		return TRUE // bash into it!
 	// it's openable
-	return ishuman(caller) && !locked // only humantype mobs can open doors, as funny as it'd be for a volf to walk in on you ERPing
+	return (ishuman(caller) || HAS_TRAIT(caller, TRAIT_HALTERED)) && !locked // only humantype mobs can open doors, as funny as it'd be for a volf to walk in on you ERPing
 
 /obj/structure/mineral_door/proc/TryToSwitchState(mob/living/user)
 	if(!isliving(user) || isSwitchingStates || !anchored)
@@ -318,7 +318,7 @@
 			return FALSE
 		if(human_user.handcuffed)
 			return FALSE
-	else if(!user.client) // simplemobs aren't allowed to pathfind through doors, currently
+	else if(!user.client && !HAS_TRAIT(user, TRAIT_HALTERED)) // simplemobs aren't allowed to pathfind through doors, currently
 		return FALSE
 	SwitchState(user.m_intent == MOVE_INTENT_SNEAK) // silent when sneaking
 	return TRUE
@@ -624,13 +624,6 @@
 		return
 	if(!keylock)
 		return
-	//OV edit
-	var/our_area = get_area(src)
-	if(istype(our_area, /area/rogue/indoors/town/bath) || istype(our_area, /area/rogue/indoors/town/tavern))
-		message_admins("[user.name]([key_name(user)]) was denied lockpicking [src.name]. [ADMIN_JMP(src)]")
-		to_chat(user, span_warning("This door can not be lockpicked."))
-		return
-	//OV edit end
 	if(lockbroken)
 		to_chat(user, "<span class='warning'>The lock to this door is broken.</span>")
 		user.changeNext_move(CLICK_CD_INTENTCAP)
@@ -1267,6 +1260,14 @@
 	resident_key_type = /obj/item/roguekey/townie
 	resident_role = /datum/job/roguetown/villager
 	lockid = null //Will be randomized
+
+// OV ADD BEGIN - Add breakin protection element
+/obj/structure/mineral_door/wood/towner/ComponentInitialize()
+	. = ..()
+	var/door_breakin_message = "Lockpicking this door is not allowed by the server rules and counts as breaking in to towner houses. Unless this is a house you've already claimed, stop breaking in now."
+	var/door_examine_message = "This is a towner house door. Unless you have claimed it, you are not allowed to break into the home it belongs to."
+	AddComponent(/datum/component/breakin_protection, breakin_prevented_message = door_breakin_message, examine_message = door_examine_message)
+// OV ADD END
 
 /obj/structure/mineral_door/wood/towner/generic
 

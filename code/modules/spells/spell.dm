@@ -148,6 +148,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 /obj/effect/proc_holder/spell
 	name = "Spell"
 	desc = ""
+	var/mechanics_desc = ""
 	panel = "Spells"
 	var/sound = null //The sound the spell makes when it is cast
 	anchored = TRUE // Crap like fireball projectiles are proc_holders, this is needed so fireballs don't get blown back into your face via atmos etc.
@@ -192,8 +193,6 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	var/spell_impact_intensity = SPELL_IMPACT_NONE // Visual impact intensity for on-hit effects. See SPELL_IMPACT defines.
 	var/source_aspect // Aspect type path this spell was granted by, if any.
 	var/zizo_spell = FALSE // If this spell is fucked up & evil and can only be learned by heretics.
-
-	var/animagus_incompatible = FALSE // For excluding certain spells from being castable by witches, and possibly other classes with access to the animagus spell
 
 	var/overlay = 0
 	var/overlay_icon = 'icons/obj/wizard.dmi'
@@ -431,7 +430,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 				return FALSE
 
 	else
-		if(clothes_req || human_req || animagus_incompatible) // CC Edit
+		if(clothes_req || human_req)
 			to_chat(user, span_warning("This spell can only be cast by humans!"))
 			return FALSE
 		if(nonabstract_req && (isbrain(user)))
@@ -790,7 +789,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 				//Adds a safety check post-input to make sure those targets are actually in range.
 				var/mob/M
 				if(!random_target)
-					M = input(user, "Choose the target for the spell.", "Targeting") as null|mob in sortNames(possible_targets)
+					M = tgui_input_list(user, "Choose the target for the spell.", "Targeting", null|sortNames(possible_targets))
 				else
 					switch(random_target_priority)
 						if(TARGET_RANDOM)
@@ -848,7 +847,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	perform(targets,user=user)
 
 /obj/effect/proc_holder/spell/proc/can_be_cast_by(mob/caster)
-	if((human_req || clothes_req || animagus_incompatible) && !ishuman(caster) || isanimagus(caster)) // CC Edit
+	if((human_req || clothes_req) && !ishuman(caster))
 		return 0
 	return 1
 
@@ -975,6 +974,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(length(invocations))
 		s_invocations = invocations.Join(", ")
 
+	var/s_mechanics_html = ""
+	if(mechanics_desc)
+		s_mechanics_html = "<details><summary>Full Description</summary><br>[mechanics_desc]</details>"
+
 	var/html = {"
 		<h2>[name]</h2>
 		[desc ? "<div class='recipe-desc'>[desc]</div>" : ""]
@@ -987,6 +990,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 			<tr><th>Invocations</th><td>[s_invocations]</td></tr>
 			<tr><th>Invocation Type</th><td>[s_invocation_type]</td></tr>
 		</table>
+		[s_mechanics_html]
 	"}
 	return html
 

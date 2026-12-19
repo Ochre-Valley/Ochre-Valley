@@ -26,7 +26,6 @@ GLOBAL_LIST_INIT(vheslyn_cult_aggro, world.file2list("modular_ochrevalley/string
 /mob/living/carbon/human/species/human/northern/infernal_cultist/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.vheslyn_cult_aggro, TRUE)
 	job = "Vheslyn Cultist"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -43,7 +42,6 @@ GLOBAL_LIST_INIT(vheslyn_cult_aggro, world.file2list("modular_ochrevalley/string
 	ADD_TRAIT(src, TRAIT_NOPAINSTUN, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_PSYCHOSIS, TRAIT_GENERIC)
 	equipOutfit(new infernal_cultist_outfit)
-	AddComponent(/datum/component/npc_death_line, null, 25)
 	dna.species.handle_body(src)
 	random_voice_NPC()
 	random_hair_NPC()
@@ -54,8 +52,6 @@ GLOBAL_LIST_INIT(vheslyn_cult_aggro, world.file2list("modular_ochrevalley/string
 		real_name = pick(world.file2list("strings/names/first_female.txt"))
 	else
 		real_name = pick(world.file2list("strings/names/first_male.txt"))
-	update_hair()
-	update_body()
 	src.regenerate_icons() //Fixes the weird body
 
 /datum/outfit/job/roguetown/human/northern/infernal_cultist/pre_equip(mob/living/carbon/human/H)

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { formatMammon } from './common/format';
 import {
   pageStyle,
   rulerStyle,
@@ -38,7 +39,7 @@ export const MeisterPanel = () => {
           <div style={subtitleStyle}>
             Day {data.day} &middot; Personal balance:{' '}
             <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
-              {data.account_balance}m
+              {formatMammon(data.account_balance)}m
             </span>
           </div>
           <hr style={rulerStyle} />

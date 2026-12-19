@@ -9,7 +9,6 @@
 	w_class = WEIGHT_CLASS_SMALL
 	resistance_flags = FLAMMABLE
 	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
-	sellprice = 8
 	dropshrink = 0.9
 	materia = list(/datum/materia_aspect/animal)
 
@@ -148,7 +147,7 @@
 	var/simple_detect_bonus = 0 // A flat percentage bonus to our ability to detect sneaking people only. Use in lieu of giving mobs huge STAPER bonuses if you want them to be observant.
 
 /mob/living/simple_animal/can_be_held(mob/by)
-	return mob_size <= MOB_SMALL // OV Edit - Changed from MOB_SIZE_SMALL
+	return mob_size <= MOB_SIZE_SMALL
 
 /obj/item/natural/bone
 	name = "bone"

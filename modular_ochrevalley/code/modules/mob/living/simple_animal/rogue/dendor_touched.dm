@@ -22,9 +22,7 @@
 	melee_damage_lower = 10
 	melee_damage_upper = 15
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list()
-	pooptype = null
 	STACON = 10
 	STASTR = 10
 	STASPD = 10

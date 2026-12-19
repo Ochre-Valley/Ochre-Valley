@@ -29,7 +29,7 @@
 		if(type_override)
 			emote_type = type_override
 
-	user.log_message("SUBTLE - " + message, LOG_EMOTE)
+	var/log_text = message
 	// OV Edit Start: Build the styled name for chat
 	var/mob/living/carbon/human/human
 	if(ishuman(user))
@@ -44,9 +44,9 @@
 	else
 		message = "[styled_name] " + message
 	// OV Edit End
-	user.do_subtle_emote(message)
+	user.do_subtle_emote(message, log_text)
 
-/mob/proc/do_subtle_emote(message)
+/mob/proc/do_subtle_emote(message, log_text)
 	var/distance = 4
 	var/list/ghostless = get_hearers_in_view(distance, src)
 	var/list/mobsinview = list()
@@ -57,6 +57,7 @@
 			if(!L.rogue_sneaking && L.name != "Unknown" && (L.ckey || L.aghosted)) //OV Edit: Why would we need to subtle to ckeyless mobs? do not let hidden/unknown targets be added to list
 				mobspickable += L
 	var/choice = input(src, "Pick a target?", "Subtle Emote") in mobspickable
+	log_message("SUBTLE ([ismob(choice) ? "to [key_name(choice)]" : choice]) - [log_text]", LOG_SUBTLE)
 	to_chat(src, "<i>[message]</i>")
 
 	var/user_loc

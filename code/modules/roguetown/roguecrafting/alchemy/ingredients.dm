@@ -324,7 +324,7 @@
 	if(!do_after(user, 5 SECONDS))
 		return
 
-	var/p_input = input(user, "Choose your character's pronouns", "Pronouns") as null|anything in GLOB.pronouns_list
+	var/p_input = tgui_input_list(user, "Choose your character's pronouns", "Pronouns", null|GLOB.pronouns_list)
 	if(p_input)
 		user.pronouns = p_input
 	if(alert(user, "Do you wish to change your frame?", "Body Type", "Yes", "No") == "Yes")
@@ -596,11 +596,27 @@
 	name = "manabloom powder"
 	icon_state = "bluepowder"
 	sellprice = SELLPRICE_ARCANE_DUST_HIGH
+	possible_item_intents = list(/datum/intent/food) //OV ADD
 
 	major_pot = /datum/alch_cauldron_recipe/mana_potion
 	med_pot = /datum/alch_cauldron_recipe/int_potion
 	minor_pot = /datum/alch_cauldron_recipe/big_mana_potion
 	materia = list(/datum/materia_aspect/arcyne)
+
+	//OV ADD START
+/obj/item/alch/manabloompowder/attack(mob/living/target, mob/living/user)
+
+	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
+		user.visible_message(span_notice("[user] begins sniffing [src]."), span_notice("I begin sniffing on [src]."))
+		if(!do_after(user, 2 SECONDS, target = src))
+			return
+		playsound(user.loc, 'sound/items/sniff.ogg', rand(30,60), TRUE)
+		user.visible_message(span_notice("[user] finishes sniffing [src]."), span_notice("I finish sniffing [src]. Teehee!"))
+		if(user.has_flaw(/datum/charflaw/addiction/manathirst))
+			user.sate_addiction(/datum/charflaw/addiction/manathirst)
+		if(user.has_flaw(/datum/charflaw/addiction/manabroken))
+			user.sate_addiction(/datum/charflaw/addiction/manabroken)
+	//OV ADD END
 
 /obj/item/alch/rosa
 	name = "rosa"
