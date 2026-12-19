@@ -2,7 +2,7 @@
 /datum/action/cooldown/spell/tsunami
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Tsunami"
-	desc = "onjure and send forth a massive wave of crushing waters, dealing significant damage to all targets caught in its path and knocking them back."
+	desc = "Conjure and send forth a massive wave of crushing waters, dealing significant damage to all targets caught in its path and knocking them back."
 	button_icon = 'icons/mob/actions/roguespells.dmi'
 	button_icon_state = "rune2"
 	sound = 'sound/combat/wooshes/bladed/wooshlarge (1).ogg'
