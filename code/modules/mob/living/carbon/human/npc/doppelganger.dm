@@ -65,6 +65,16 @@
 		TRAIT_COMBAT_AWARE,
 	)
 
+	//OV EDIT - These mobs should not be able to be used for ERP things naturally, otherwise very uncomfortable things can happen for the original
+	can_do_sex = FALSE //If people want to ERP with their clone, they can ahelp and this can be enabled
+	devourable = FALSE
+	feeding = FALSE
+	digestable = FALSE
+	allowmobvore = FALSE
+	can_be_drop_prey = FALSE
+	can_be_drop_pred = FALSE
+	//OV EDIT END
+
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
 	return ..()
@@ -184,6 +194,9 @@
 				ADD_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
 		if(controller_type)
 			upgrade_ai_controller(controller_type)
+	//OV EDIT
+	resize(target.size_multiplier)
+	//OV EDIT END
 	regenerate_icons()
 	return TRUE
 
