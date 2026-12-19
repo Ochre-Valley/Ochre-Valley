@@ -4,21 +4,21 @@
 /datum/magic_aspect/hydromancy
 	name = "Hydromancy"
 	latin_name = "Maior Aspectus Aqua"
-	desc = "A first-order school focused on wielding the air itself as a weapon. \
-			Utilizing arcyne force, Magi practicing Aeromancy conjure and shape vicious vicious winds to lacerate and devastate their foes. \
-			Historically, Aeromancy has its roots spread far across the eastern reaches of Psydonia, from the deserts of Raneshen to the grass sea of Lingyue — now mainland Kazengun."
+	desc = " Initially explored in depth by Etruscan magi, Hydromancy is a first-order school dedicated to the manipulation of water. \
+			Through the nation's many trade routes, the art has reached the coasts of both Western and Eastern Psydonia alike. \
+			Through conjuring up fleeting waves and pressurized bursts of water, Hydromancy assails foes and wards allies with crushing force."
 	aspect_type = ASPECT_MAJOR
 	attuned_name = ASPECT_NAME_HYDROMANCY
 	school_color = GLOW_COLOR_WATER
 	binding_chants = list(
-		"Invoco aeternos ventos!",
-		"I call upon the winds from on high, descend!",
-		"Aero, in me ligare!"
+		"Invoco aquas saevas!",
+		"I call upon the oceanic depths, swell! ",
+		"Aqua, in me ligare!"
 	)
 	unbinding_chants = list(
-		"Solvo ventos vinctam!",
-		"I release the winds that ravage without, be calm.",
-		"Aero, a me discede!"
+		"Solvo aquas vinctam!",
+		"I release the waves that batter all, be still.",
+		"Aqua, a me discede!"
 	)
 	fixed_spells = list(
 		/datum/action/cooldown/spell/projectile/aqueous_barrage,

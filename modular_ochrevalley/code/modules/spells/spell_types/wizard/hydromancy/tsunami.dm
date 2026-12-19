@@ -2,9 +2,9 @@
 /datum/action/cooldown/spell/tsunami
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Tsunami"
-	desc = "Channel to conjure up swirling windstorm of razor-sharp winds, devastating an area over a lengthy duration, save for a small zone of safety in the eye of the storm. \
-			While channeling, you cannot move or cast any other spells, and are susceptible to interruptions."
-	button_icon_state = "greater_thunderstrike"
+	desc = "onjure and send forth a massive wave of crushing waters, dealing significant damage to all targets caught in its path and knocking them back."
+	button_icon = 'icons/mob/actions/roguespells.dmi'
+	button_icon_state = "rune2"
 	sound = 'sound/combat/wooshes/bladed/wooshlarge (1).ogg'
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_VERY_HIGH
@@ -16,7 +16,7 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_ULTIMATE
 
-	invocations = list("Ventorum Letalium, Respondete Mihi!")
+	invocations = list("Unda Ingens!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
@@ -26,7 +26,7 @@
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_HEAVY
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 120 SECONDS
+	cooldown_time = 80 SECONDS
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_impact_intensity = SPELL_IMPACT_HIGH
@@ -76,6 +76,7 @@
 
 /datum/action/cooldown/spell/tsunami/proc/do_tsunami(list/offsets, turf/origin, dir, mob/living/carbon/human/caster, damage, aim_zone, delay = 2)
 	playsound(origin, 'sound/foley/water_land1.ogg', 100, TRUE, 5)
+	var/list/hit = list()
 	for(var/list/band in offsets)
 		var/list/turfs = telegraph_resolve_turfs(origin, dir, band, TRUE)
 		for(var/turf/T in turfs)
@@ -93,10 +94,10 @@
 				if(L.guard_deflect_spell("Flood", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 					continue
 				if(istype(caster) && !QDELETED(caster))
-					if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 						continue
 				else
-					L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
+					L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
 				var/push_dir = get_dir(origin, L) || dir
 				if(push_dir in GLOB.cardinals) //Keeps this spell from being super fucked up and evil
 					if(NSCOMPONENT(push_dir))
@@ -104,6 +105,8 @@
 					else
 						push_dir |= pick(NORTH, SOUTH)
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist + 1, 1, caster, force = MOVE_FORCE_STRONG) //+1 So that we can toss diagonally
+				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
+				hit |= L
 		sleep(delay)
 
 /datum/action/cooldown/spell/tsunami/proc/get_tsunami_bands()

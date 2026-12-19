@@ -1,11 +1,14 @@
+#define DEPTH_CHARGE_DELAY 1.5 SECONDS
 /datum/action/cooldown/spell/projectile/hydrosphere
 	name = "Hydrosphere"
-	desc = "Pending"
+	desc = "Hydrosphere: Launch a condensed sphere of water ready to burst violently upon impact with the first target hit. The target struck by the projectile directly will be left vulnerable. While at maximum stacks of Tidal Flow, both the damage and blast radius will be enhanced.\n\
+			Designate a 3x3 area to detonate with a violent, watery burst, followed by two aftershocks. Repeated hits against the same target to reduced damage. Being struck by the blast will briefly leave a target vulnerable. While at maximum stacks of Tidal Flow, both the damage and area of effect will be enhanced."
 	sound = 'sound/foley/water_land1.ogg'
+	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
+	button_icon_state = "thebends"
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_HIGH
 	attunement_school = ASPECT_NAME_HYDROMANCY
-
 
 	projectile_type = /obj/projectile/magic/hydrosphere
 	cast_range = SPELL_RANGE_PROJECTILE
@@ -27,10 +30,9 @@
 	cooldown_time = 16 SECONDS
 
 	var/waterfall_damage = SPELL_DMG(90)
-	var/waterfall_delay = 1.5 SECONDS
 	modes = list(
-		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aqua!", "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_MEDIUM),
-		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Cataracta!", "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY),
+		list("name" = "Hydrosphere", "tag" = "BALL", "invocation" = "Sphaera Aquae!", "charge" = CHARGETIME_MAJOR, "slowdown" = CHARGING_SLOWDOWN_MEDIUM),
+		list("name" = "Depth Charge", "tag" = "CHRG", "ground" = TRUE, "invocation" = "Eruptio Aquae!", "charge" = CHARGETIME_HEAVY, "slowdown" = CHARGING_SLOWDOWN_HEAVY),
 	)
 
 /datum/action/cooldown/spell/projectile/hydrosphere/apply_mode()
@@ -61,9 +63,9 @@
 	for(var/i in 0 to 2)
 		var/list/target_turfs = telegraph_resolve_turfs(aimed, dir, get_offsets(empowered), TRUE)
 		for(var/turf/T in target_turfs)
-			new /obj/effect/temp_visual/telegraph/pillar/fadein(T, 1.5 SECONDS)
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), target_turfs, hit, owner, waterfall_damage , owner.zone_selected), 1 SECONDS)
-		sleep(1.5 SECONDS)
+			new /obj/effect/temp_visual/telegraph/pillar/fadein(T, DEPTH_CHARGE_DELAY)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(waterfall_erupt), target_turfs, hit, owner, waterfall_damage , owner.zone_selected), DEPTH_CHARGE_DELAY)
+		sleep(DEPTH_CHARGE_DELAY)
 
 /datum/action/cooldown/spell/projectile/hydrosphere/proc/get_offsets(empowered)
 	var/list/offs = list()
@@ -105,7 +107,7 @@
 	name = "hydrosphere"
 	expose_caster_on_deflect = TRUE
 	icon = 'icons/obj/projectiles.dmi'
-	icon_state = "blue_laser"
+	icon_state = "ice_1"
 	speed = MAGE_PROJ_VERY_SLOW
 	damage = SPELL_DMG(90)
 	damage_type = BRUTE
@@ -182,3 +184,4 @@
 
 	qdel(src)
 	return TRUE
+#undef DEPTH_CHARGE_DELAY

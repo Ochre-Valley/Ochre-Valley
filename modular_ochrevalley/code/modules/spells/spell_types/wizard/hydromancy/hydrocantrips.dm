@@ -1,11 +1,12 @@
 #define STACK_COOLDOWN (2 SECONDS)
 #define STACK_KEY "tide_cooldown"
 /datum/action/cooldown/spell/projectile/aqueous_barrage
-	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Aqueous Barrage"
-	desc = "Advanced Offensive Magyck, refined over millennium and turned into a true Telomancer's ultimate thesis! Toggle firing mode (Shift+G) while the spell is active: \
-	Cascade looses a rapid stream of bolts at a single foe, Seeker sends homing orbs that pass harmlessly through all but their mark, and Soulshot fires a piercing beam through several foes."
-	button_icon_state = "arcyne_bolt"
+	desc = "Let loose a trio of watery bolts that bludgeon the first target struck. If at least one bolt hits an enemy, a stack of Tidal Flow will be gained. \
+			At five stacks, your next non-cantrip, offensive spell will be empowered. Can be arced to launch a single bolt instead. \
+			Only one stack of Tidal Flow may be gained per cast, regardless of how many bolts hit."
+	button_icon = 'icons/mob/actions/abyssormiracles.dmi'
+	button_icon_state = "paint_color"
 	sound = 'sound/foley/water_land1.ogg'
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_MEDIUM
@@ -19,7 +20,7 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
-	invocations = list("Impetus Aqua!")
+	invocations = list("Impetus Aquaticus!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE

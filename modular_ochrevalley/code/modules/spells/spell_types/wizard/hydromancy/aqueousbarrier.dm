@@ -1,10 +1,10 @@
-#define BARRIER_GRACE (2 SECONDS)
+#define BARRIER_GRACE (3 SECONDS)
 /datum/action/cooldown/spell/aqueous_barrier
-	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
+	button_icon = 'icons/mob/actions/mage_augmentation.dmi'
 	name = "Aqueous Barrier"
-	desc = "Surrounds an ally with warding orbs instantly. Each reduce an incoming blow's integrity damage by 25% before disintegrating."
-	button_icon_state = "circumdatum"
-	sound = 'sound/magic/vlightning.ogg'
+	desc = "Ward yourself or an ally with three spheres of arcyne-charged waters. Upon being struck with an attack, one orb will detonate in a delayed, 3x3 ringed AOE around the protected target. There is a short cooldown between detonations."
+	button_icon_state = "nondetection"
+	sound = 'sound/foley/water_land1.ogg'
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_MEDIUM
 	attunement_school = ASPECT_NAME_HYDROMANCY
@@ -15,7 +15,7 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MINOR_PROJECTILE
 
-	invocations = list("Aegis Aquae!")
+	invocations = list("Scutum Aquae!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_time = CHARGETIME_MAJOR
@@ -54,7 +54,7 @@
 	var/list/orb_visuals
 	var/datum/weakref/caster_ref
 	var/last_struck_time = 0
-	var/damage = SPELL_DMG(40)
+	var/damage = SPELL_DMG(30)
 
 /datum/status_effect/buff/aqueous_barrier/on_creation(mob/living/new_owner, mob/living/caster, count = 3)
 	orbs = count

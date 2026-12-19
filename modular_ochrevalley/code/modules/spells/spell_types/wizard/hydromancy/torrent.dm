@@ -1,11 +1,12 @@
 #define LOCKDOWN_CAST "usingspell"
 /datum/action/cooldown/spell/torrent
-	button_icon = 'icons/mob/actions/mage_telomancy.dmi'
 	name = "Flood"
 	expose_caster_on_deflect = FALSE
-	desc = "Fire a lance of raw arcyne force that exposes your foe. It is well telegraphed and does a decent amount of damage."
-	button_icon_state = "void_beam"
-	sound = 'sound/magic/soulshot.ogg'
+	desc = "Flood: After a short delay, cast forth a violent wave in a 3x4 area before you, damaging and knocking back targets struck. While at maximum stacks of Tidal Flow, both the wave's damage and distance traveled will increase.\n\
+			Torrent: Briefly channel a high-pressured torrent of water in a straight line ahead of you, dealing significant damage to targets caught in the way. Repeat hits against the same target do reduced damage. While at maximum stacks of Tidal Flow, the length and duration of the torrent is increased, and hits cause an additional burst of damage centered on targets struck."
+	button_icon = 'icons/mob/actions/roguespells.dmi'
+	button_icon_state = "rune0"
+	sound = 'sound/foley/water_land1.ogg'
 	spell_color = GLOW_COLOR_WATER
 	glow_intensity = GLOW_INTENSITY_HIGH
 	attunement_school = ASPECT_NAME_HYDROMANCY
@@ -42,8 +43,8 @@
 	var/push_dist = 1
 	var/torrent_iterations = 3
 	modes = list(
-		list("name" = "Flood", "tag" = "FLOOD", "invocation" = "Diluvium Aquae!"),
-		list("name" = "Torrent", "tag" = "TRNT", "invocation" = "Torrens Aquae!"),
+		list("name" = "Flood", "tag" = "FLOOD", "invocation" = "Inundatio!"),
+		list("name" = "Torrent", "tag" = "TRNT", "invocation" = "Caput Fluminis!"),
 	)
 
 /datum/action/cooldown/spell/torrent/apply_mode()
@@ -65,6 +66,7 @@
 
 /datum/action/cooldown/spell/torrent/proc/do_flood(list/offsets, turf/origin, dir, mob/living/carbon/human/caster, damage, aim_zone, delay = 2)
 	playsound(origin, 'sound/foley/water_land1.ogg', 100, TRUE, 5)
+	var/list/hit = list()
 	for(var/list/band in offsets)
 		var/list/turfs = telegraph_resolve_turfs(origin, dir, band, TRUE)
 		for(var/turf/T in turfs)
@@ -82,16 +84,18 @@
 				if(L.guard_deflect_spell("Flood", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 					continue
 				if(istype(caster) && !QDELETED(caster))
-					if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 						continue
 				else
-					L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
+					L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
+				hit |= L
 				var/push_dir = get_dir(origin, L) || dir
 				if(push_dir in GLOB.cardinals) //Keeps this spell from being super fucked up and evil
 					if(NSCOMPONENT(push_dir))
 						push_dir |= pick(EAST, WEST)
 					else
 						push_dir |= pick(NORTH, SOUTH)
+				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 5 SECONDS)
 				L.safe_throw_at(get_ranged_target_turf(L, push_dir, push_dist), push_dist + 1, 1, caster, force = MOVE_FORCE_STRONG) //+1 So that we can toss diagonally
 		sleep(delay)
 
@@ -100,6 +104,7 @@
 		var/list/turfs = telegraph_resolve_turfs(get_turf(caster), dir, offsets, TRUE)
 		var/index = 0
 		var/last_explosion = -2 //Saves us an equivalence check
+		var/list/hit = list()
 		for(var/turf/T in turfs)
 			index++
 			var/obj/effect/temp_visual/geyser/seg = new(T)
@@ -119,10 +124,12 @@
 					if(L.guard_deflect_spell((empowered ? "Geyser" : "Torrent"), TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 						continue
 					if(istype(caster) && !QDELETED(caster))
-						if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+						if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 							continue
 					else
-						L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
+						L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
+					hit |= L
+					L.apply_status_effect(/datum/status_effect/debuff/vulnerable, 3 SECONDS) //Shorter duration since you'll still get 6-7 seconds total to exploit it in total.
 					if(empowered && i%10 == 0 && index - last_explosion > 2)
 						last_explosion = index
 						for(var/turf/E in range(1, T))
@@ -135,10 +142,11 @@
 								if(Le.guard_deflect_spell("Geyser", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 									continue
 								if(istype(caster) && !QDELETED(caster))
-									if(arcyne_strike(caster, Le, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Geyser", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+									if(arcyne_strike(caster, Le, null, damage * (Le in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Geyser", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 										continue
 								else
-									L.adjustBruteLoss(SPELL_DMG_VS(L, damage))
+									Le.adjustBruteLoss(SPELL_DMG_VS(Le, damage * (Le in hit ? 0.5 : 1)))
+								hit |= Le
 		sleep(2)
 
 /datum/action/cooldown/spell/torrent/proc/windup_flood(mob/living/H, atom/cast_on, mode, empowered)
