@@ -122,6 +122,7 @@
 
 /datum/bubble_beam
 	var/landed = FALSE
+	var/riposted = FALSE
 
 /datum/action/cooldown/spell/depth_charge
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
