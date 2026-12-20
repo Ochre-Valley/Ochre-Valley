@@ -95,7 +95,7 @@
 				continue
 			if(L.guard_deflect_spell("Depth Charge", TRUE, caster, punish_caster = FALSE))
 				continue
-			if(istype(caster) && !QDELETED(caster))
+			if(istype(caster) && !QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, damage * mult, aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Depth Charge", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else

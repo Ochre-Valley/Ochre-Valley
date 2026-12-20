@@ -17,7 +17,7 @@
 	primary_resource_type = SPELL_COST_STAMINA
 	primary_resource_cost = SPELLCOST_MAJOR_AOE
 
-	invocations = list("Scintilla Magistra!")
+	invocations = list("Inundatio!")
 	invocation_type = INVOCATION_SHOUT
 
 	charge_required = TRUE
@@ -83,7 +83,7 @@
 					continue
 				if(L.guard_deflect_spell("Flood", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 					continue
-				if(istype(caster) && !QDELETED(caster))
+				if(istype(caster) && !QDELETED(caster) && ishuman(L))
 					if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 						continue
 				else
@@ -122,7 +122,7 @@
 						continue
 					if(L.guard_deflect_spell((empowered ? "Geyser" : "Torrent"), TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 						continue
-					if(istype(caster) && !QDELETED(caster))
+					if(istype(caster) && !QDELETED(caster) && ishuman(L))
 						if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 							continue
 					else
