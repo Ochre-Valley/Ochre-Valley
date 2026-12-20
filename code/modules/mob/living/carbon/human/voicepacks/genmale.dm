@@ -213,6 +213,8 @@
 				used = list('sound/vo/impresswhistle1.ogg', 'sound/vo/impresswhistle2.ogg')
 			if("coo") // OV Add: Coo emote
 				used = list('modular_ochrevalley/sounds/vo/mobs/bird/dovecoo.ogg') // OV Add: Coo emote
+			if("huff") // OV Add: Huff emote
+				used = list('modular_ochrevalley/sounds/vo/huff.ogg') // OV Add: Huff emote
 			if("stomach_growl") //OV ADD
 				used = list('sound/vo/hungry1.ogg','sound/vo/hungry2.ogg','sound/vo/hungry3.ogg','sound/vo/hungry4.ogg') //OV ADD
 			if("wurble") //OV ADD
