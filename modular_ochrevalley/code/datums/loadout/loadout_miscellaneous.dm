@@ -12,3 +12,8 @@
     name = "Consolidation Chalk"
     path = /obj/item/item_tf_chalk
     sort_category = "Misc"
+
+/datum/loadout_item/size_change_pouch
+    name = "Size Potion Pouch"
+    path = /obj/item/storage/belt/rogue/pouch/size_change
+    sort_category = "Misc"

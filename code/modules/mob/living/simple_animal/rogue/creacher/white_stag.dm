@@ -6,7 +6,7 @@
 	icon_dead = "stag_dead"
 	pixel_x = -32
 	gender = NEUTER
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/quadruped/white_stag
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	faction = list("White Stag")
@@ -32,7 +32,6 @@
 	aggressive = 1
 	deaggroprob = 0
 	food = 0
-	pooptype = null
 	emote_hear = null
 	emote_see = null
 	deathmessage = "lets out a final, haunting bell as its spirit departs, leaving a heavy carcass behind."

@@ -53,7 +53,7 @@
 	icon_dead = "boar_dead"
 	pixel_x = -16
 	gender = NEUTER
-	mob_size = MOB_LARGE //OV EDIT
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/quadruped/undead/terrorhog
 	mob_biotypes = MOB_UNDEAD|MOB_BEAST
 	blood_toll_bucket = STATS_KILLED_DEADITES
@@ -79,7 +79,6 @@
 	aggressive = 1
 	deaggroprob = 0
 	food = 0
-	pooptype = null
 	emote_hear = null
 	emote_see = null
 	footstep_type = FOOTSTEP_MOB_BAREFOOT

@@ -85,6 +85,14 @@
 	name = "Gift - Kit, Elegant Shield"
 	path = /obj/item/enchantingkit/donator_universal_shield
 
+/datum/loadout_item/donator/universal/woadshield
+	name = "Gift - Kit, Rossan Shield"
+	path = /obj/item/enchantingkit/donator_woadshield
+
+/datum/loadout_item/donator/universal/woadblade
+	name = "Gift - Kit, Heirloom Woadblade"
+	path = /obj/item/enchantingkit/weapon/donator_woadblade
+
 /datum/loadout_item/donator/universal/grenzshortsword
 	name = "Gift - Kit, Katzbalger Shortsword"
 	path = /obj/item/enchantingkit/weapon/donator_universal_grenzshortsword
@@ -1430,6 +1438,11 @@
 	path = /obj/item/clothing/mask/rogue/lunarmuzzle
 	ckeywhitelist = list("clemtheduck", "persephoneq")
 
+/datum/loadout_item/donator/cmuzzle
+	name = "Donator Item - Basic Muzzle"
+	path = /obj/item/clothing/mask/rogue/cmuzzle
+	ckeywhitelist = list("clemtheduck", "ryan180602")
+
 /datum/loadout_item/donator/bloakplate
 	name = "Donator Kit - Woad Blessed Cuirass"
 	path = /obj/item/enchantingkit/bloakplate
@@ -1443,7 +1456,7 @@
 /datum/loadout_item/donator/easternpipe
 	name = "Donator Item - Ornate Eastern Pipe"
 	path = /obj/item/clothing/mask/cigarette/pipe/donator_eastern
-	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes")
+	ckeywhitelist = list("eldritchlullaby", "ryan180602", "thestripes", "clemtheduck", "ceehaw")
 
 /datum/loadout_item/donator/forgefiendrobe
 	name = "Donator Item - Forgefiend Robes"
@@ -1470,11 +1483,21 @@
 	ckeywhitelist = list("nooriginality")
 
 /datum/loadout_item/donator/norgi_burgeonet
-	name = "Gift - Kit, Visored Burgeonet"
+	name = "Donator Kit, Visored Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonet
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
 
 /datum/loadout_item/donator/norgi_burgeonetdec
-	name = "Gift - Kit, Decorated Burgeonet"
+	name = "Donator Kit, Decorated Burgeonet"
 	path = /obj/item/enchantingkit/donator_norgi_burgeonetdec
 	ckeywhitelist = list("nooriginality", "elox2000", "bloom77")
+
+/datum/loadout_item/donator/grasshand_gobstaff
+	name = "Donator Kit, Goblin Warstaff"
+	path = /obj/item/enchantingkit/weapon/grasshand_gobstaff
+	ckeywhitelist = list("grasshand")
+
+/datum/loadout_item/donator/litepurple_longsword
+	name = "Donator Kit, Swept-hilt Longsword"
+	path = /obj/item/enchantingkit/weapon/litepurple_longsword
+	ckeywhitelist = list("purplepineapple")

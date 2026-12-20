@@ -33,6 +33,7 @@
 	capture_difficulty = 2
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/major
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_ELITE
 	icon = 'icons/mob/abyssal_medium.dmi'
 	name = "major dream fiend"
@@ -53,6 +54,7 @@
 	capture_difficulty = 4 //OV ADD
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient
+	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_APEX
 	icon = 'icons/mob/abyssal_large.dmi'
 	name = "ancient dream fiend"
@@ -189,6 +191,12 @@
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/death() // don't use these to farm dreamweapons, please
 	new /obj/effect/decal/cleanable/dreamfiend_ichor/huge(loc)
 	qdel(src)
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/summoned/return_to_abyssor() // we don't want these to vanish if their target goes down, as that makes them unusable in PVE
+	pass()
+
+/mob/living/simple_animal/hostile/rogue/dreamfiend/major/summoned/return_to_abyssor() // ditto
+	pass()
 
 /obj/effect/decal/cleanable/dreamfiend_ichor
 	name = "vile ichor"

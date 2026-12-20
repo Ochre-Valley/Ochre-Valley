@@ -63,12 +63,22 @@
 	if(HAS_TRAIT(src, TRAIT_NOPAIN) && !HAS_TRAIT(src, TRAIT_LYCANRESILENCE) && (!has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder) || !has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder/blessed)))
 		return
 	//OV edit
+	var/silentdigestionpain = FALSE //used for making completely quiet pain
 	if(isbelly(loc))
 		if(!digest_pain)
 			return
 		var/obj/belly/their_belly = loc
 		if(their_belly.mode_flags & DM_FLAG_NUMBING)
 			return
+		//the fun of checks:
+		// if the belly they're in has eating_privacy_local set to subtle, it's always silent
+		//if either pred or prey has eating_privacy_global set to subtle, it's silent
+		if(their_belly.eating_privacy_local != "subtle")
+			if(src.eating_privacy_global || their_belly.owner.eating_privacy_global)
+				silentdigestionpain = TRUE
+		else
+			silentdigestionpain = TRUE
+
 	//OV edit end
 	if(!stat)
 		var/painpercent = get_complex_pain() / pain_threshold
@@ -80,7 +90,7 @@
 			probby = max(probby, 10)
 			if(lying || IsKnockdown())
 				if(prob(3) && (painpercent >= 80) )
-					emote("painmoan")
+					emote("painmoan", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 			else
 				if(painpercent >= 100)
 					if(prob(25) && (HAS_TRAIT(src, TRAIT_PSYDONIAN_GRIT) || STAWIL >= 15) && (!HAS_TRAIT(src, TRAIT_NOPAINSTUN) && !HAS_TRAIT(src, TRAIT_IRONMAN))) // PSYDONIC WEIGHTED COINFLIP. TWEAK THIS AS THOU WILT. DON'T LET THEM BE BROKEN, PSYDON WILLING. THROW CON-MAXXERS A BONE, TOO.
@@ -90,18 +100,18 @@
 						else
 							visible_message(span_info("[src] trembles for a moment, but [src.p_they()] remain standing."), span_info("My strong constitution keeps me upright."))
 						stuttering += 5
-						emote("painmoan")
+						emote("painmoan", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 						return
 					if(prob(probby) && !HAS_TRAIT(src, TRAIT_NOPAINSTUN) && !has_status_effect(/datum/status_effect/buff/psyhealing))
 						Immobilize(10)
-						emote("painscream")
+						emote("painscream", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 						stuttering += 5
 						addtimer(CALLBACK(src, PROC_REF(Stun), 110), 10)
 						addtimer(CALLBACK(src, PROC_REF(Knockdown), 110), 10)
 						mob_timers["painstun"] = world.time + 160
 					if(prob(probby) && HAS_TRAIT(src, TRAIT_NOPAINSTUN) && !HAS_TRAIT(src, TRAIT_LYCANRESILENCE)	&& (has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder) || has_status_effect(/datum/status_effect/fire_handler/fire_stacks/sunder/blessed)))
 						Immobilize(10)
-						emote("superagony")
+						emote("superagony", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 						to_chat(src, span_userdanger("THE SACRED FLAMES, I FEEL PAIN AGAIN!"))
 						stuttering += 5
 						cultslurring += 10 //To indicate this isn't a natural kind of agony
@@ -109,12 +119,12 @@
 						addtimer(CALLBACK(src, PROC_REF(Knockdown), 110), 10)
 						mob_timers["painstun"] = world.time + 160
 					else
-						emote("painmoan")
+						emote("painmoan", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 						stuttering += 5
 				else
 					if(painpercent >= 80)
 						if(probby)
-							emote("painmoan")
+							emote("painmoan", quiet = silentdigestionpain) //OV edit. Like a lot of these, lmao
 
 		if(painpercent >= 100)
 			add_stress(/datum/stressevent/painmax)

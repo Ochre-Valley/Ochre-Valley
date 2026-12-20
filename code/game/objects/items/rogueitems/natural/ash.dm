@@ -61,6 +61,8 @@
 	maxamount = 10
 	stacktype = /obj/item/natural/ash
 	stackname = "portions of ash"
+	bundle_verb = "heap"
+	bundle_noun = "pile"
 	icon1 = "ash2"
 	icon1step = 5
 	icon2 = "ash3"

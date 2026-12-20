@@ -78,7 +78,7 @@
 
 /datum/component/storage/concrete/roguetown/armor/skin
 
-/datum/component/storage/concrete/roguetown/armor/update_icon()
+/datum/component/storage/concrete/roguetown/armor/skin/update_icon()
 	var/obj/item/clothing/suit/roguetown/armor/our_parent = parent
 	if(length(our_parent.contents))
 		for(var/obj/item/clothing/suit/roguetown/our_coverage in our_parent.contents)
@@ -88,7 +88,7 @@
 	. = ..()
 
 /obj/item/clothing/suit/roguetown/armor/regenerating/skin
-	attachment_component = /datum/component/storage/concrete/roguetown/armor
+	attachment_component = /datum/component/storage/concrete/roguetown/armor/skin
 
 /obj/item/clothing/suit/roguetown/armor/manual
-	attachment_component = /datum/component/storage/concrete/roguetown/armor
+	attachment_component = /datum/component/storage/concrete/roguetown/armor/skin

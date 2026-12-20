@@ -767,8 +767,6 @@
 						head.add_bodypart_feature(new_hair)
 						should_update = TRUE
 	if(should_update)
-		target.update_hair()
-		target.update_body()
-		target.update_body_parts()
+		target.rebuild_obscured_flags()
 		return TRUE
 

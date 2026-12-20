@@ -8,6 +8,12 @@
 	color_key_names = list("Ears","Lower")
 	relevant_layers = list(BODY_ADJ_LAYER)
 
+/datum/sprite_accessory/ears/ochre/floppy
+	icon_state = "floppy"
+	name = "Floppy"
+	color_keys = 3
+	color_key_names = list("Primary","Secondary","Tertiary")
+
 /datum/sprite_accessory/ears/big/ochre/
 	icon = 'modular_ochrevalley/icons/mob/sprite_accessory/ears/ears_32x64.dmi'
 

@@ -189,7 +189,7 @@
 
 	//OV ADD START
 /obj/item/soap/mana/attack(mob/living/target, mob/living/user)
-
+	. = ..() ///Mana Vice users, you will instantly start to eat the soap after using it. Be warned.
 	if (istype(user.used_intent, /datum/intent/food) && (user.has_flaw(/datum/charflaw/addiction/manathirst) || user.has_flaw(/datum/charflaw/addiction/manabroken)))
 		user.visible_message(span_notice("[user] begins nibbling on [src]."), span_notice("I begin nibbling on [src]."))
 		if(!do_after(user, 2 SECONDS, target = src))

@@ -1,0 +1,4 @@
+author: "SatinIsle"
+delete-after: True
+changes:
+  - qol: "Expands random options for fates fool. Makes it display better on description page. Makes it so it has a higher chance to have minimal literacy. Make it so that if it gets magic, it also gets a random (capped at expert) level of arcyne armaments."
