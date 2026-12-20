@@ -77,6 +77,6 @@
 	living_thing.forceMove(cocoon)
 
 		// Very gentle healing effect that restores a lot of bloodloss. Allows the target to break out later.
-	living_thing.apply_status_effect(/datum/status_effect/buff/healing/spider_cocoon, 0.25)
+	living_thing.apply_status_effect(/datum/status_effect/buff/healing/spider_cocoon, 0.10)
 
 	return
