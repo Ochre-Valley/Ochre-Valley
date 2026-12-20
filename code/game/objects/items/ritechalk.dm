@@ -133,7 +133,7 @@
 			to_chat(user,span_cultsmall("I begin inscribing the rune of His presence..."))
 			if(do_after(user, 30, src))
 				playsound(src, 'sound/foley/scribble.ogg', 40, TRUE)
-				new /obj/structure/ritualcircle/(step_turf)
+				new /obj/effect/decal/cleanable/roguerune/god/psydon(step_turf)
 		if("Rune of Divinity")
 			to_chat(user,span_cultsmall("I begin inscribing the rune of Their divinity..."))
 			if(do_after(user, 30, src))

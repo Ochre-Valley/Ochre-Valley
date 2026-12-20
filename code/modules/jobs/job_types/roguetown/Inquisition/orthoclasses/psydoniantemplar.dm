@@ -11,7 +11,10 @@
 		/datum/class_choice/psydoniantemplar_helm,
 		/datum/class_choice/psydoniantemplar_weapon,
 	)
-	traits_applied = list(TRAIT_HEAVYARMOR)
+	traits_applied = list(
+		TRAIT_HEAVYARMOR,
+		TRAIT_RITUALIST // OV EDIT
+	)
 	subclass_stats = list(
 		STATKEY_WIL = 3,
 		STATKEY_CON = 3,
@@ -58,6 +61,7 @@
 	backpack_contents = list(
 		/obj/item/roguekey/inquisitionmanor = 1,
 		/obj/item/paper/inqslip/arrival/ortho = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/rogueweapon/huntingknife/idagger/stake/inq = 1,
 		/obj/item/clothing/ring/signet/psy = 1
 		)
