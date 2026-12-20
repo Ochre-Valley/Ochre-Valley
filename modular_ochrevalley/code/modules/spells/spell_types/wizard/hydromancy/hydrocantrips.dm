@@ -104,8 +104,7 @@
 		if(!istype(caster))
 			return
 		if(bubbles)
-			if(bubbles.landed)
-				visible_message(span_warning("[src] fizzles on contact with [target]!"))
+			if(bubbles.riposted)
 				playsound(get_turf(target), 'sound/magic/magic_nulled.ogg', 100)
 				return BULLET_ACT_BLOCK
 			bubbles.landed = TRUE
@@ -119,10 +118,13 @@
 		return TRUE
 	if(bubbles?.landed)
 		expose_caster_on_deflect = FALSE
+	if(bubbles)
+		bubbles.riposted = TRUE
 	..()
 
 /datum/bubble_beam
 	var/landed = FALSE
+	var/riposted = FALSE
 
 /datum/action/cooldown/spell/depth_charge
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
