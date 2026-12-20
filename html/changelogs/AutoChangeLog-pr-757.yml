@@ -1,0 +1,5 @@
+author: "NickBelmont"
+delete-after: True
+changes:
+  - rscadd: "Player spawn portal for event/admin purposes"
+  - refactor: "Made most of player spawn code that doesn't require input its own proc."
