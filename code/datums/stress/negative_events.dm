@@ -358,23 +358,7 @@
 	timer = 1 MINUTES
 	stressadd = 1
 	desc = span_red("The horrid wails of the dead call for relief! I can ENDURE such calls...")
-/// OV edit
-/datum/stressevent/psygangtennite
-	timer = 10 MINUTES
-	stressadd = 2
-	desc = span_red("This devotion borders on insanity. How can they worship a corpse with such fervor?")
 
-/datum/stressevent/psygangascendant
-	timer = 10 MINUTES
-	stressadd = 2
-	desc = span_red("Insane wretches. How deluded must you get to worship scraps of a failure?")
-
-/datum/stressevent/psygangmossmother
-	timer = 10 MINUTES
-	stressadd = 5
-	desc = span_red("Someone help me think something up for this, Hag stuff makes no sense.")
-
-/// OV edit end
 /datum/stressevent/sewertouched
 	timer = 5 MINUTES
 	stressadd = 2
