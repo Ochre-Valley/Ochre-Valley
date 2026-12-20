@@ -100,7 +100,7 @@
 			return BULLET_ACT_BLOCK
 		if(out_of_effective_range())
 			return
-		if(blocked >= 100 || . == BULLET_ACT_BLOCK)
+		if(blocked >= 100 || . == BULLET_ACT_BLOCK || bubbles?.riposted)
 			return
 		if(!istype(caster))
 			return
