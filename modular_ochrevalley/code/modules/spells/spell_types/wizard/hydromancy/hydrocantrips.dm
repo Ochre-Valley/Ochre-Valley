@@ -70,6 +70,7 @@
 /obj/projectile/magic/bubble
 	name = "bubble"
 	icon_state = "gumball"
+	expose_caster_on_deflect = TRUE
 	color = GLOW_COLOR_WATER
 	damage = SPELL_DMG(20)
 	nodamage = FALSE
@@ -104,9 +105,6 @@
 		if(!istype(caster))
 			return
 		if(bubbles)
-			if(bubbles.riposted)
-				playsound(get_turf(target), 'sound/magic/magic_nulled.ogg', 100)
-				return BULLET_ACT_BLOCK
 			bubbles.landed = TRUE
 		if(!caster.mob_timers[STACK_KEY] || world.time > caster.mob_timers[STACK_KEY])
 			apply_tide_stack(caster, 1)
@@ -124,7 +122,6 @@
 
 /datum/bubble_beam
 	var/landed = FALSE
-	var/riposted = FALSE
 
 /datum/action/cooldown/spell/depth_charge
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
