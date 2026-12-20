@@ -49,11 +49,15 @@
 	return TRUE
 
 /datum/action/cooldown/spell/projectile/aqueous_barrage/proc/fire_stream(atom/target)
+	var/datum/bubble_beam/bubbles = new
 	for(var/i in 1 to flurry_shots)
 		if(QDELETED(src) || QDELETED(owner) || !isturf(owner.loc))
 			return
 		var/obj/projectile/to_fire = new projectile_type(owner.loc)
 		ready_projectile(to_fire, target, owner, i)
+		if(istype(to_fire, /obj/projectile/magic/bubble))
+			var/obj/projectile/magic/bubble/bubble = to_fire
+			bubble.bubbles = bubbles
 		if(flurry_spread)
 			var/base_angle = to_fire.Angle
 			if(isnull(base_angle))
@@ -73,10 +77,15 @@
 	woundclass = BCLASS_BLUNT
 	speed = MAGE_PROJ_MEDIUM
 	hitsound = 'sound/foley/water_land2.ogg'
+	var/datum/bubble_beam/bubbles
 
 /obj/projectile/magic/bubble/arced
 	damage = SPELL_DMG(40)
 	arcshot = TRUE
+
+/obj/projectile/magic/bubble/Destroy()
+	bubbles = null
+	return ..()
 
 /obj/projectile/magic/bubble/on_hit(atom/target, blocked)
 	..()
@@ -90,13 +99,30 @@
 			return BULLET_ACT_BLOCK
 		if(out_of_effective_range())
 			return
-		if(blocked >= 100)
+		if(blocked >= 100 || . == BULLET_ACT_BLOCK)
 			return
 		if(!istype(caster))
 			return
+		if(bubbles)
+			if(bubbles.landed)
+				visible_message(span_warning("[src] fizzles on contact with [target]!"))
+				playsound(get_turf(target), 'sound/magic/magic_nulled.ogg', 100)
+				return BULLET_ACT_BLOCK
+			bubbles.landed = TRUE
 		if(!caster.mob_timers[STACK_KEY] || world.time > caster.mob_timers[STACK_KEY])
 			apply_tide_stack(caster, 1)
 		caster.mob_timers[STACK_KEY] = world.time + STACK_COOLDOWN
+
+/obj/projectile/magic/bubble/on_guard_deflect(mob/living/defender, silent = FALSE)
+	if(silent)
+		qdel(src)
+		return TRUE
+	if(bubbles?.landed)
+		expose_caster_on_deflect = FALSE
+	..()
+
+/datum/bubble_beam
+	var/landed = FALSE
 
 /datum/action/cooldown/spell/depth_charge
 	button_icon = 'icons/mob/actions/mage_kinesis.dmi'
