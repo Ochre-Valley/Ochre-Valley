@@ -1,6 +1,0 @@
-author: "zeskorion"
-delete-after: True
-changes:
-  - qol: "tinkerer bronze limbs option now allows for individual limb customization"
-  - balance: "tinkerer bronze limbs option no longer makes wood prosthetics a free vice"
-  - bugfix: "tinkerers now use modal loadout"

@@ -1,0 +1,5 @@
+author: "Ryumi"
+delete-after: True
+changes:
+  - bugfix: "Shrine Guardian now uses choice modals like other classes"
+  - balance: "Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER."

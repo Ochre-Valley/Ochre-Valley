@@ -1,5 +1,0 @@
-author: "Voidastra"
-delete-after: True
-changes:
-  - rscadd: "4 new cowbell sounds"
-  - code_imp: "changed current code of cowbell collars to reflect the new sounds"
