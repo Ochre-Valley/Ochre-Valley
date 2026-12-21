@@ -77,7 +77,7 @@
 	return offs
 
 /proc/waterfall_erupt(list/turfs, list/hit, mob/living/caster, damage, aim_zone)
-	playsound(epicenter, 'sound/foley/jumpland/waterland.ogg', 100, TRUE, 6)
+	playsound(turfs[round(turfs.len/2)], 'sound/foley/jumpland/waterland.ogg', 100, TRUE, 6)
 	for(var/turf/T in turfs)
 		new /obj/effect/temp_visual/hydro_burst(T)
 		for(var/obj/structure/S in T)
