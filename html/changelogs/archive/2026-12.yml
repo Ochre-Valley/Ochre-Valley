@@ -498,3 +498,23 @@
 2026-12-18:
   NickBelmont:
   - bugfix: apply_full_job_loadout now actually offers choices for modal classes
+2026-12-21:
+  Myrrin:
+  - rscadd: Painted Knife now a part of Herald of the Deep and Painter's equipment.
+  NickBelmont:
+  - rscadd: Player spawn portal for event/admin purposes
+  - refactor: Made most of player spawn code that doesn't require input its own proc.
+  SatinIsle:
+  - qol: Expands random options for fates fool. Makes it display better on description
+      page. Makes it so it has a higher chance to have minimal literacy. Make it so
+      that if it gets magic, it also gets a random (capped at expert) level of arcyne
+      armaments.
+  - bugfix: Fixes skin armour showing as leather armour on taurs.
+  Voidastra:
+  - rscadd: 4 new cowbell sounds
+  - code_imp: changed current code of cowbell collars to reflect the new sounds
+  zeskorion:
+  - qol: tinkerer bronze limbs option now allows for individual limb customization
+  - balance: tinkerer bronze limbs option no longer makes wood prosthetics a free
+      vice
+  - bugfix: tinkerers now use modal loadout
