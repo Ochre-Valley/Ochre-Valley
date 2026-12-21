@@ -84,10 +84,10 @@
 				if(L.guard_deflect_spell("Flood", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 					continue
 				if(istype(caster) && !QDELETED(caster) && ishuman(L))
-					if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					if(arcyne_strike(caster, L, null, damage * ((L in hit) ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Flood", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 						continue
 				else
-					L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
+					L.adjustBruteLoss(SPELL_DMG_VS(L, damage * ((L in hit) ? 0.5 : 1)))
 				hit |= L
 				var/push_dir = get_dir(origin, L) || dir
 				if(push_dir in GLOB.cardinals) //Keeps this spell from being super fucked up and evil
@@ -123,10 +123,10 @@
 					if(L.guard_deflect_spell((empowered ? "Geyser" : "Torrent"), TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 						continue
 					if(istype(caster) && !QDELETED(caster) && ishuman(L))
-						if(arcyne_strike(caster, L, null, damage * (L in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+						if(arcyne_strike(caster, L, null, damage * ((L in hit) ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = (empowered ? "Geyser" : "Torrent"), damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 							continue
 					else
-						L.adjustBruteLoss(SPELL_DMG_VS(L, damage * (L in hit ? 0.5 : 1)))
+						L.adjustBruteLoss(SPELL_DMG_VS(L, damage * ((L in hit) ? 0.5 : 1)))
 					hit |= L
 					if(empowered && i%10 == 0 && index - last_explosion > 2)
 						last_explosion = index
@@ -140,10 +140,10 @@
 								if(Le.guard_deflect_spell("Geyser", TRUE, caster, punish_caster = FALSE)) //Punish the initial hit, not any riders
 									continue
 								if(istype(caster) && !QDELETED(caster))
-									if(arcyne_strike(caster, Le, null, damage * (Le in hit ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Geyser", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+									if(arcyne_strike(caster, Le, null, damage * ((Le in hit) ? 0.5 : 1), aim_zone || BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = "Geyser", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 										continue
 								else
-									Le.adjustBruteLoss(SPELL_DMG_VS(Le, damage * (Le in hit ? 0.5 : 1)))
+									Le.adjustBruteLoss(SPELL_DMG_VS(Le, damage * ((Le in hit) ? 0.5 : 1)))
 								hit |= Le
 		sleep(2)
 
