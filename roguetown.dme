@@ -4262,6 +4262,8 @@
 #include "modular_ochrevalley\code\modules\mob\dead\new_player\sprite_accessory\snout.dm"
 #include "modular_ochrevalley\code\modules\mob\dead\new_player\sprite_accessory\tails.dm"
 #include "modular_ochrevalley\code\modules\mob\dead\new_player\sprite_accessory\wings.dm"
+#include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\xylix_heretic.dm"
+#include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\xylix_heretic_AI.dm"
 #include "modular_ochrevalley\code\modules\mob\dead\observer\observer.dm"
 #include "modular_ochrevalley\code\modules\mob\living\become_deadite.dm"
 #include "modular_ochrevalley\code\modules\mob\living\dancing.dm"
