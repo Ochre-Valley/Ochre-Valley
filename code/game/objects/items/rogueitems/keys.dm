@@ -669,6 +669,9 @@
 	icon_state = "ekey"
 	lockid = "shop"
 
+/obj/item/roguekey/apartments
+	abstract_type = /obj/item/roguekey/apartments
+
 /obj/item/roguekey/apartments/stall1
 	name = "stall i key"
 	icon_state = "brownkey"
@@ -1130,6 +1133,9 @@
 	desc = "A ancient, rusty key."
 	icon_state = "rustkey"
 	lockid = "admin_event_door"
+
+/obj/item/roguekey/zhurch
+	abstract_type = /obj/item/roguekey/zhurch
 
 /obj/item/roguekey/zhurch/onmap
 	name = "brass key"
