@@ -53,8 +53,7 @@ GLOBAL_LIST_INIT(xylix_heretic_aggro, world.file2list("modular_ochrevalley/strin
 /mob/living/carbon/human/species/human/northern/xylix_heretic/proc/draw_card()
 	var/chosen_card = pick(tarot_cards)
 	last_tarot = chosen_card
-	message_admins("[src] drew [last_tarot]")
-	visible_message("[src] draws a card from their tarot deck, briefly holding it aloft!")
+	playsound(our_loc, pick('sound/magic/ahh1.ogg', 'sound/magic/ahh2.ogg'), 120, TRUE, 8)
 	switch(chosen_card)
 		if("magician")
 			say("I draw the Magician! Grant onto me creation manifest!")
