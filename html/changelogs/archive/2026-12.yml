@@ -518,3 +518,9 @@
   - balance: tinkerer bronze limbs option no longer makes wood prosthetics a free
       vice
   - bugfix: tinkerers now use modal loadout
+2026-12-22:
+  Myrrin:
+  - rscadd: Spinneret Virtue
+  Ryumi:
+  - bugfix: Shrine Guardian now uses choice modals like other classes
+  - balance: Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER.
