@@ -65,6 +65,16 @@
 		TRAIT_COMBAT_AWARE,
 	)
 
+	//OV EDIT - These mobs should not be able to be used for ERP things naturally, otherwise very uncomfortable things can happen for the original
+	can_do_sex = FALSE //If people want to ERP with their clone, they can ahelp and this can be enabled
+	devourable = FALSE
+	feeding = FALSE
+	digestable = FALSE
+	allowmobvore = FALSE
+	can_be_drop_prey = FALSE
+	can_be_drop_pred = FALSE
+	//OV EDIT END
+
 /mob/living/carbon/human/species/human/northern/doppelganger/Destroy()
 	release_form()
 	return ..()
@@ -184,6 +194,9 @@
 				ADD_TRAIT(weapon, TRAIT_NODROP, TRAIT_GENERIC)
 		if(controller_type)
 			upgrade_ai_controller(controller_type)
+	//OV EDIT
+	resize(target.size_multiplier)
+	//OV EDIT END
 	regenerate_icons()
 	return TRUE
 
@@ -208,6 +221,7 @@
 	don_shroud()
 	fade_from_sight()
 	to_chat(src, span_notice("You are a doppelganger. You are unseen until you attack, are struck or take a form. Use Take Form to pick someone within [DOPPEL_TAKE_FORM_RANGE] paces and copy them. You get one form."))
+	to_chat(src, span_warning("Under no circumstances should you engage in ERP or vore without the explicit consent of the person you have copied.")) //OV ADD
 
 /mob/living/carbon/human/species/human/northern/doppelganger/proc/fade_from_sight()
 	mob_timers[MT_INVISIBILITY] = world.time + DOPPEL_UNSEEN_TIME
