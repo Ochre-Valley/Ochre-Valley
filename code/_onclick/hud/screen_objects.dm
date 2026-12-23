@@ -418,7 +418,9 @@
 		petrified_user = L.IsPetrified()
 	if(usr.stat == CONSCIOUS && !petrified_user)
 	// OV Edit End
-		usr.dropItemToGround(usr.get_active_held_item())
+		var/obj/item/held = usr.get_active_held_item()
+		if(held && !held.on_drop_key(usr))
+			usr.dropItemToGround(held)
 
 /atom/movable/screen/act_intent
 	name = "intent"
