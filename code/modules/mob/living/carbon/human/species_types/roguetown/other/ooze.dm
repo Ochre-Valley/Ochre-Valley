@@ -70,6 +70,12 @@
 		/obj/item/bodypart/taur/satyr, //OV ADD
 		/obj/item/bodypart/taur/sloog, //OV ADD
 		/obj/item/bodypart/taur/saiga, //OV ADD
+		/obj/item/bodypart/taur/spidergiantcolorable, // OV Add
+		/obj/item/bodypart/taur/spidercarrier, // OV Add
+		/obj/item/bodypart/taur/spiderphorogenic, // OV Add
+		/obj/item/bodypart/taur/spidervoltaic, // OV Add
+		/obj/item/bodypart/taur/spiderfrost, // OV Add
+		/obj/item/bodypart/taur/spiderant, // OV Add
 	)
 	//OV Add End
 	enflamed_icon = "widefire"

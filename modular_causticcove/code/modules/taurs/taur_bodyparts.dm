@@ -242,4 +242,58 @@
 
 	has_taur_color = TRUE
 
-/// OV edit end
+// OV Add: Spider taurs
+/obj/item/bodypart/taur/spidergiantcolorable
+	name = "Giant Spider dual-color (Taur)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "giantspidertaur-colorable"
+
+	has_taur_color = TRUE
+
+/obj/item/bodypart/taur/spidercarrier
+	name = "Carrier Spider (Taur)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "carrierspidertaur"
+
+	has_taur_color = FALSE
+
+/obj/item/bodypart/taur/spiderphorogenic
+	name = "Phorogenic Spider (Taur)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "phoronspidertaur"
+
+	has_taur_color = FALSE
+
+/obj/item/bodypart/taur/spidervoltaic
+	name = "Voltaic Spider (Taur)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "sparkspidertaur"
+
+	has_taur_color = FALSE
+
+/obj/item/bodypart/taur/spiderfrost
+	name = "Frost Spider (Taur)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "frostspidertaur"
+
+	has_taur_color = FALSE
+
+/obj/item/bodypart/taur/spiderant
+	name = "Ant (dual color)"
+
+	offset_x = -16
+	taur_clothing_category = "spider" //OV ADD
+	taur_icon_state = "ant_s"
+
+	has_taur_color = TRUE
+/// OV Add End
