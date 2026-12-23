@@ -204,6 +204,9 @@
 		W.internal_organs_slot[ORGAN_SLOT_VAGINA] = getorganslot(ORGAN_SLOT_VAGINA)
 	if(getorganslot(ORGAN_SLOT_PENIS))
 		W.internal_organs_slot[ORGAN_SLOT_PENIS] = getorganslot(ORGAN_SLOT_PENIS)
+
+	if(pronouns)
+		W.pronouns = pronouns
 	//OV EDIT END
 
 /mob/living/carbon/human/proc/werewolf_untransform(dead,gibbed)
