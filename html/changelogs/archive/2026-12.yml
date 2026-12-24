@@ -524,3 +524,17 @@
   Ryumi:
   - bugfix: Shrine Guardian now uses choice modals like other classes
   - balance: Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER.
+2026-12-24:
+  ShadowLarkens:
+  - rscadd: Egg mode is back and better than ever! You can now create eggs on demand
+      with a new Create Egg button in the vore panel, encase people in eggs as a process
+      option, as well as the classic belly mode that automatically eggs everything
+      it can in your belly. Mobs are prioritized in egging mode, and eggs can contain
+      up to 5 unique things, so you can create eggs with 5 hapless preythings in them!
+  - rscadd: Also you can see egging process in the vore panel with a complicated and
+      magical method of updating an otherwise static UI!
+  - rscdel: Muffling and Complete Absorption has been disabled pending a say rewrite
+      due to being just completely broken.
+  - bugfix: THE VORE HOLE IS DEFEATED. Mobs are now actually deleted when appropriate,
+      and otherwise stored inside their own ghost.  This is a convenient spot to store
+      them and doesn't seem to break anything!
