@@ -266,6 +266,11 @@
 	/// Bypasses positioning and exposure checks entirely
 	var/freeuse = FALSE
 
+	//OV EDIT
+	/// Bypasses positioning and exposure checks entirely
+	var/erp_damage = FALSE
+	//OV EDIT END
+
 	/// ass list [id] = /datum/status_effect.
 	var/alist/status_effects_by_id // Now hopefully /living will lead to this again.
 

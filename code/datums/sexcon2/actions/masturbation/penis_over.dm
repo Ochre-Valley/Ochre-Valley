@@ -60,6 +60,10 @@
 	playsound(user, 'sound/misc/mat/fingering.ogg', 30, TRUE, (do_subtle ? -6 : -2), ignore_walls = FALSE, quiet = TRUE) //OV EDIT
 
 	sex_session.perform_sex_action(user, 2, 4, TRUE, sex_session.speed, sex_session.force)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_GROIN, 0)
+	//OV EDIT END
 
 /datum/sex_action/masturbate/penis_over/handle_climax_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_love("[user] cums over [target]'s body!"))
