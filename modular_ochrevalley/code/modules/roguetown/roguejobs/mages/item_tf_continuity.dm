@@ -111,12 +111,17 @@ GLOBAL_LIST_EMPTY(consolidation_stock_holders)
 		LAZYOR(consolidation_extras, the_mob)
 
 /obj/proc/remove_consolidation_occupant(mob/living/the_mob)
+	var/was_stock = the_mob && consolidation_stock == the_mob
 	if(the_mob == mob_possession)
 		mob_possession = null
 	else
 		LAZYREMOVE(consolidation_extras, the_mob)
 	if(!has_consolidation_occupants())
 		clear_consolidation()
+		return
+	// The stock record follows whoever is the main occupant now, so it never points at someone who left.
+	if(was_stock)
+		consolidation_stock = mob_possession
 
 /// Forgets every occupant without moving them.
 /obj/proc/clear_consolidation()
@@ -210,6 +215,10 @@ GLOBAL_LIST_EMPTY(consolidation_stock_holders)
 
 /mob/living/Destroy()
 	QDEL_NULL(consolidation_watch)
+	// Deleted while inside an object (admin delete, death by other means): leave no references behind in it.
+	if(isobj(loc))
+		var/obj/holder = loc
+		holder.remove_consolidation_occupant(src)
 	return ..()
 
 /datum/consolidation_watch

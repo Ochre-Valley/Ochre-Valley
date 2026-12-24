@@ -748,4 +748,21 @@
 	TEST_ASSERT(istype(seated.loc, /obj/structure/chair), "player should be in the chair, not [seated.loc]")
 	allocated += seated.loc
 
+/// A player deleted while inside an object (admin delete, any other death) leaves no references to them in it.
+/datum/unit_test/consolidation_deleted_player
+
+/datum/unit_test/consolidation_deleted_player/Run()
+	var/obj/item/bucket = allocate(/obj/item/reagent_containers/glass/bucket, run_loc_floor_bottom_left)
+	var/mob/living/first = consolidate_new(bucket)
+	var/mob/living/second = consolidate_new(bucket)
+	bucket.consolidation_stock = first
+	qdel(first)
+	TEST_ASSERT_EQUAL(bucket.mob_possession, second, "the remaining player should become the main occupant")
+	TEST_ASSERT_EQUAL(bucket.consolidation_stock, second, "the stock record should move to the remaining player")
+	TEST_ASSERT(!(first in bucket.consolidation_extras), "the deleted player should not be listed")
+	qdel(second)
+	TEST_ASSERT_NULL(bucket.mob_possession, "no main occupant should be left")
+	TEST_ASSERT_NULL(bucket.consolidation_extras, "no extra occupants should be left")
+	TEST_ASSERT_NULL(bucket.consolidation_stock, "no stock record should be left")
+
 #undef CONSOLIDATION_TEST_HUMAN
