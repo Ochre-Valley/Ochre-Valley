@@ -326,8 +326,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	/// aspects of prima materia for alchemical use. see prima_materia.dm
 	var/list/materia = list()
 
-	var/mob/living/mob_possession = null //OV ADD
-
 /obj/item/Initialize(mapload)
 	. = ..()
 	if(mapload)

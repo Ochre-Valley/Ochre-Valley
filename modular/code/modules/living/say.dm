@@ -1,10 +1,10 @@
 /mob/proc/check_subtler(message, forced)
 	//OV edit
-	if(isitem(loc) && (copytext_char(message, 1, 2) == "@"))
-		var/obj/item/the_item = loc
-		if(the_item.mob_possession == src)
+	if(isobj(loc) && (copytext_char(message, 1, 2) == "@"))
+		var/obj/the_item = loc
+		if(the_item.is_consolidation_occupant(src))
 			message = copytext_char(message, 2)
-			do_subtle_emote("[the_item] [message]")
+			do_subtle_emote("[the_item.consolidation_display_name()] [message]")
 			log_talk(message, LOG_EMOTE)
 			return 1
 	if(muffled && (copytext_char(message, 1, 2) == "*")) //muffled by belly but trying to emote

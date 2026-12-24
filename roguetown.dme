@@ -4303,6 +4303,7 @@
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\blacksmith\anvil_recipes\armor.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\engineer\anvil_recipes\mechanical.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguejobs\mages\item_tf.dm"
+#include "modular_ochrevalley\code\modules\roguetown\roguejobs\mages\item_tf_continuity.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguemachine\gm_quest.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguestock\stockpile_venisoncuts.dm"
 #include "modular_ochrevalley\code\modules\roguetown\roguestock\trade_goods\food_venisoncuts.dm"

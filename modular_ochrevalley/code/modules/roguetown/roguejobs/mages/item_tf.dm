@@ -14,7 +14,9 @@
 	. = ..()
 	. += span_info("Use the rune with ONE item and ONE humen on it to merge the humen into the item.")
 	. += span_info("This can be reversed by putting the possessed item back onto the rune and using it again.")
-	. += span_info("Be wary that destroying the item in any way (including using it in crafting) will KILL the mob inside.")
+	. += span_info("Be wary that destroying the item in any way will kill the mob inside.")
+	. += span_info("Any sort of crafting, production, or processing will result in the humen being passed to the resulting item.")
+	. += span_info("If two players are added to the same item, they will both be contained in the result.")
 
 /obj/effect/decal/cleanable/roguerune/arcyne/item_tf/invoke(list/invokers, datum/runeritual/runeritual)
 	if(!..())	//VERY important. Calls parent and checks if it fails. parent/invoke has all the checks for ingredients
@@ -58,12 +60,12 @@
 	for(var/obj/item/our_item in items_to_use)
 		the_item = our_item
 
-	if(the_item.mob_possession)
-		if(the_item.mob_possession in the_item.contents)
-			var/our_loc = get_turf(the_item)
-			the_item.mob_possession.forceMove(our_loc)
-			visible_message(src, span_warning("[the_item.mob_possession] is separated from [the_item]!"))
-		the_item.mob_possession = null
+	if(the_item.mob_possession || length(the_item.consolidation_extras))
+		var/our_loc = get_turf(the_item)
+		for(var/mob/living/freed as anything in the_item.consolidation_occupants())
+			freed.forceMove(our_loc)
+			visible_message(src, span_warning("[freed] is separated from [the_item]!"))
+		the_item.clear_consolidation()
 		return
 
 	if(humans_to_use.len != 1)

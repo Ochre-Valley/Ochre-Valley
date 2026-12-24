@@ -177,9 +177,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			return
 
 	//OV edit
-	if(isitem(loc))
-		var/obj/item/the_item = loc
-		if(the_item.mob_possession == src)
+	if(isobj(loc))
+		var/obj/the_item = loc
+		if(the_item.is_consolidation_occupant(src))
 			the_item.say(message, message_mode = message_mode)
 			return
 	//OV edit end

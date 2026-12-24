@@ -111,10 +111,10 @@
 	if(check_subtler(message, FALSE))
 		return
 	//OV edit
-	if(isitem(loc))
-		var/obj/item/the_item = loc
-		if(the_item.mob_possession == src)
-			the_item.visible_message(span_italics("[the_item] [message]"), vision_distance = 7)
+	if(isobj(loc))
+		var/obj/the_item = loc
+		if(the_item.is_consolidation_occupant(src))
+			the_item.visible_message(span_italics("[the_item.consolidation_display_name()] [message]"), vision_distance = 7)
 			log_talk(message, LOG_EMOTE)
 			return
 	//OV edit end
@@ -132,11 +132,11 @@
 		if(!forced && try_dice_emote(copytext_char(message, 2)))
 			return 1
 		//OV edit
-		if(isitem(loc) && (copytext_char(message, 1, 2) == "*"))
-			var/obj/item/the_item = loc
-			if(the_item.mob_possession == src)
+		if(isobj(loc) && (copytext_char(message, 1, 2) == "*"))
+			var/obj/the_item = loc
+			if(the_item.is_consolidation_occupant(src))
 				message = copytext_char(message, 2)
-				the_item.visible_message("[the_item] [message]", vision_distance = 7)
+				the_item.visible_message("[the_item.consolidation_display_name()] [message]", vision_distance = 7)
 				log_talk(message, LOG_EMOTE)
 				return 1
 		//OV edit end
