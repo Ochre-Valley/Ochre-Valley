@@ -35,7 +35,8 @@
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/staves = SKILL_LEVEL_APPRENTICE //awww yeah
 	)
-	extra_context = "This subclass is race-limited to: Drakian, Zardman, and Kobold. This subclass locks you to Matthios or Astrata-worship."
+	// OV Edit: Changed desc to include reptilian Half-Kin
+	extra_context = "This subclass is race-limited to: Drakian, Zardman, Kobold, and REPTILIAN Half/Wildkins. Non-reptilian Half/Wildkins playing this will constitute a rule break. This subclass locks you to Matthios or Astrata-worship."
 
 /datum/outfit/job/roguetown/mercenary/lirvanmerc
 	allowed_patrons = list(/datum/patron/divine/astrata, /datum/patron/inhumen/matthios)
