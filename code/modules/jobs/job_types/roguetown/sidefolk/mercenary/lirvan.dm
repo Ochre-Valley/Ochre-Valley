@@ -35,7 +35,7 @@
 		/datum/skill/combat/swords = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/combat/staves = SKILL_LEVEL_APPRENTICE //awww yeah
 	)
-	/// OV Edit: Changed desc to include reptilian Half-Kin
+	// OV Edit: Changed desc to include reptilian Half-Kin
 	extra_context = "This subclass is race-limited to: Drakian, Zardman, Kobold, and REPTILIAN Half-Kins. Non-reptilian Half-Kins playing this will constitute a rule break. This subclass locks you to Matthios or Astrata-worship."
 
 /datum/outfit/job/roguetown/mercenary/lirvanmerc
