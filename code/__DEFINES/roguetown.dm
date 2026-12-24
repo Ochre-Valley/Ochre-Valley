@@ -247,7 +247,7 @@ Balloon Alert / Floating Text defines
 	/datum/species/ooze,\
 
 
-// All but Dracon, Lizardfolk, Kobolds. OV Edit: Also Half-Kin, specifically reptilan ones.
+// All but Dracon, Lizardfolk, Kobolds. OV Edit: Also Half/Wildkin, specifically reptilan ones.
 #define RACES_LIRVAS\
 	/datum/species/human/northern,\
 	/datum/species/human/halfelf,\
@@ -263,7 +263,6 @@ Balloon Alert / Floating Text defines
 	/datum/species/vulpkanin,\
 	/datum/species/akula,\
 	/datum/species/moth,\
-	/datum/species/anthromorph,\
 	/datum/species/anthromorphsmall,\
 	/datum/species/halforc,\
 	/datum/species/goblinp,\
