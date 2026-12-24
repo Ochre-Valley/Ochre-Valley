@@ -17,6 +17,7 @@
 		TRAIT_CIVILIZEDBARBARIAN,
 		TRAIT_BLOOD_RESISTANCE,
 		TRAIT_ARCYNE,
+		TRAIT_RITUALIST, // OV EDIT
 		TRAIT_NALEDI
 	)
 	subclass_stats = list(
@@ -107,6 +108,7 @@
 	backpack_contents = list(
 		/obj/item/roguekey/inquisitionmanor = 1,
 		/obj/item/paper/inqslip/arrival/ortho = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/roguegem/amethyst/naledi = 1,
 		(naledi_book) = 1,
 		/obj/item/rogueweapon/spellbook = 1,

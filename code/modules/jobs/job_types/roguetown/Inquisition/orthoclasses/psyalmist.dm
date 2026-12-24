@@ -13,6 +13,7 @@
 	)
 	traits_applied = list(
 		TRAIT_DODGEEXPERT,
+		TRAIT_RITUALIST, // OV EDIT
 		TRAIT_EMPATH
 	)
 	subclass_stats = list(
@@ -60,6 +61,7 @@
 	backpack_contents = list(
 		/obj/item/roguekey/inquisitionmanor = 1,
 		/obj/item/paper/inqslip/arrival/ortho = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy,
 		/obj/item/rogueweapon/scabbard/sheath
 		)

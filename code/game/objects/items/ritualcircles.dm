@@ -1459,19 +1459,19 @@
 		target.apply_status_effect(/datum/status_effect/eoranaura)
 		playsound(target, 'sound/magic/undivided_solemnity.ogg', 90, FALSE, -1)
 		to_chat(target, span_boldred("My body is susceptible to CRITICAL STRIKES for as long as I maintain the AURA."))
-
+/// OV edit
 //UNDIVIDED
 /obj/structure/ritualcircle/undivided
 	name = "Rune of Divinity"
 	desc = "A holy rune of the <font color='6bb7a0'>Undivided</font> <font color='e1c562'>Pantheon.</font> </br> <i>United, we stand. Divided, we fall.</i>"
 	icon_state = "undivided_chalky"
-	//var/decarites = list()
-/*
+	var/decarites = list("Rite of Communion")
+
 /obj/structure/ritualcircle/undivided/attack_hand(mob/living/user)
 	if(!..())
 		return
 	if((user.patron?.type) != /datum/patron/divine/undivided)
-		to_chat(user,span_smallred("I don't know the proper rites for this..."))
+		to_chat(user,span_smallred("The rune lights up, but sputters right away. Something is missing, there is no balance in me..."))
 		return
 	if(!HAS_TRAIT(user, TRAIT_RITUALIST))
 		to_chat(user,span_smallred("I don't know the proper rites for this..."))
@@ -1481,8 +1481,45 @@
 		return
 	var/riteselection = tgui_input_list(user, "Rituals of Divinity", src, null|decarites)
 	switch(riteselection) // put ur rite selection here
-		if()
-*/
+		if("Rite of Communion")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("I beseech the gaze of the Ten!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Grant me a sliver of your clarity!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("So that I may Unite them!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			user.say("Together we stand, as One!!")
+			if(!do_after(user, 5 SECONDS))
+				return
+			icon_state = "undivided_active"
+			communion(src)
+			playsound(loc, 'sound/magic/undivided_bless.ogg', 70)
+			user.apply_status_effect(/datum/status_effect/debuff/ritesexpended)
+			spawn(120)
+				icon_state = "undivided_chalky"
+
+/obj/structure/ritualcircle/undivided/proc/communion(src)
+	var/ritualtargets = view(0, loc)
+	for(var/mob/living/carbon/human/target in ritualtargets)
+		loc.visible_message(span_warning("[target] glows alight with teal and gold, just for a moment."))
+		target.visible_message(span_green("My Lux swells up with compassion, my mind expands with understanding. Through me, They will unite us all."))
+		ADD_TRAIT(target, TRAIT_TRUESPEECH, TRAIT_GENERIC)
+		target.grant_language(/datum/language/orcish)
+		target.grant_language(/datum/language/elvish)
+		target.grant_language(/datum/language/dwarvish)
+		target.grant_language(/datum/language/grenzelhoftian)
+		target.grant_language(/datum/language/kazengunese)
+		target.grant_language(/datum/language/lingyuese)
+		target.grant_language(/datum/language/common)
+		target.grant_language(/datum/language/etruscan)
+		target.grant_language(/datum/language/aavnic)
+		target.grant_language(/datum/language/oldazurian)
+/// OV edit end
 // TIME FOR THE ASCENDANT. These can be stronger. As they are pretty much antag exclusive - Iconoclast for Matthios, Lich for ZIZO. ZIZO!
 
 /*
@@ -2267,6 +2304,9 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	if(!H.mind.has_spell(/datum/action/cooldown/spell/miracle/intervention) && H.devotion.max_devotion == CLERIC_REQ_4)	// Devotion check to make sure we give it to the HWretch not some Guy
 		H.mind.AddSpell(new /datum/action/cooldown/spell/miracle/intervention)
 
+/// OV edit, new rite and made it so that only PsyHeretic can perform Rite of Anointment.
+
+
 /obj/effect/decal/cleanable/roguerune/god/psydon
 	name = "Rune of Perseverance"
 	desc = "A holy rune of the Weeping God. </br> <i>It depicts His holy symbol, yet nothing stirs within you.</i>"
@@ -2277,11 +2317,14 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 /datum/runeritual/silver_blessing
 	name = "Rite of Anointment"
 	required_atoms = list(/obj/item/rogueweapon = 1)
-	mechanics_desc = "Requires an eligible, unblessed rogue weapon. After about 11 seconds, gives it Psydon's blessing, strengthening its silver effect against silver-weak enemies. On success, the ritualist is weakened for 5 minutes, losing 1 Strength, Willpower, Constitution, Speed, and Luck, and must wait 30 minutes before performing another rite."
 
 /datum/runeritual/silver_blessing/on_finished_recipe(mob/living/user, list/selected_atoms, turf/loc)
 	var/obj/item/rogueweapon/weapon = selected_atoms[1]
 	var/datum/component/silverbless/comp = weapon.GetComponent(/datum/component/silverbless) // comp = component
+
+	if(HAS_TRAIT(user, TRAIT_INQUISITION))
+		to_chat(user, span_warning("My faith in HIM is stronger than my need for this rite."))
+		return
 
 	if(!comp || comp.is_blessed)
 		loc.visible_message(span_warning("His rune pulses with a small flash of light, then falls dark. This weapon is not pure enough to be anointed."))
@@ -2312,3 +2355,4 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 	user.apply_status_effect(/datum/status_effect/debuff/devitalised/lesser)
 
 	return TRUE
+
