@@ -26,6 +26,13 @@
 	mob_overlay_icon = 'modular_ochrevalley/icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "cowbell_collar"
 
+/obj/item/clothing/neck/roguetown/leather/collar/bell/cow/Initialize(mapload)
+	. = ..()
+	var/datum/component/item_equipped_movement_rustle/rustle = GetComponent(/datum/component/item_equipped_movement_rustle)
+	if(rustle)
+		qdel(rustle)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_COWBELL)
+
 
 
 //Iron, inherits from iron gorget
@@ -55,6 +62,13 @@
 	mob_overlay_icon = 'modular_ochrevalley/icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "cowbell_collar"
 
+/obj/item/clothing/neck/roguetown/gorget/collar/bell/cow/Initialize(mapload)
+	. = ..()
+	var/datum/component/item_equipped_movement_rustle/rustle = GetComponent(/datum/component/item_equipped_movement_rustle)
+	if(rustle)
+		qdel(rustle)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_COWBELL)
+
 
 //Bronze, ingerits from bronze gorget
 /obj/item/clothing/neck/roguetown/gorget/bronze/collar
@@ -82,6 +96,13 @@
 	icon = 'modular_ochrevalley/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_ochrevalley/icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "cowbell_collar"
+
+/obj/item/clothing/neck/roguetown/gorget/bronze/collar/bell/cow/Initialize(mapload)
+	. = ..()
+	var/datum/component/item_equipped_movement_rustle/rustle = GetComponent(/datum/component/item_equipped_movement_rustle)
+	if(rustle)
+		qdel(rustle)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_COWBELL)
 
 
 
@@ -111,6 +132,13 @@
 	icon = 'modular_ochrevalley/icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'modular_ochrevalley/icons/roguetown/clothing/onmob/neck.dmi'
 	icon_state = "cowbell_collar"
+
+/obj/item/clothing/neck/roguetown/gorget/steel/collar/bell/cow/Initialize(mapload)
+	. = ..()
+	var/datum/component/item_equipped_movement_rustle/rustle = GetComponent(/datum/component/item_equipped_movement_rustle)
+	if(rustle)
+		qdel(rustle)
+	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_COWBELL)
 
 
 

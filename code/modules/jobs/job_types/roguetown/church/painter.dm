@@ -81,6 +81,7 @@
 	shoes = /obj/item/clothing/shoes/roguetown/footwraps/padded
 	backpack_contents = list(
 		/obj/item/ritechalk = 1,
+		/obj/item/rogueweapon/huntingknife/paint, ///OV edit
 		/obj/item/mini_flagpole/church,
 		/obj/item/storage/keyring/acolyte
 		)

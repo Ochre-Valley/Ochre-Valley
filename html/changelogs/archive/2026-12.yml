@@ -482,3 +482,59 @@
 2026-12-15:
   NickBelmont:
   - bugfix: Twister mode switching now actually works
+2026-12-16:
+  DunnBunV:
+  - bugfix: Werewolves now retain their OOC and ERP notes when transformed
+  SatinIsle:
+  - rscadd: Adds a pouch containing the 3 size change potions to loadout, each one
+      labelled to avoid mistakes for people who can't view reagents.
+  TankTheBirb:
+  - bugfix: restore the OV specific changes to witch
+  - rscadd: some extra context to the class selection screen for witch + fixed some
+      of the skill displays
+2026-12-17:
+  Myrrin:
+  - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
+2026-12-18:
+  NickBelmont:
+  - bugfix: apply_full_job_loadout now actually offers choices for modal classes
+2026-12-21:
+  Myrrin:
+  - rscadd: Painted Knife now a part of Herald of the Deep and Painter's equipment.
+  NickBelmont:
+  - rscadd: Player spawn portal for event/admin purposes
+  - refactor: Made most of player spawn code that doesn't require input its own proc.
+  SatinIsle:
+  - qol: Expands random options for fates fool. Makes it display better on description
+      page. Makes it so it has a higher chance to have minimal literacy. Make it so
+      that if it gets magic, it also gets a random (capped at expert) level of arcyne
+      armaments.
+  - bugfix: Fixes skin armour showing as leather armour on taurs.
+  Voidastra:
+  - rscadd: 4 new cowbell sounds
+  - code_imp: changed current code of cowbell collars to reflect the new sounds
+  zeskorion:
+  - qol: tinkerer bronze limbs option now allows for individual limb customization
+  - balance: tinkerer bronze limbs option no longer makes wood prosthetics a free
+      vice
+  - bugfix: tinkerers now use modal loadout
+2026-12-22:
+  Myrrin:
+  - rscadd: Spinneret Virtue
+  Ryumi:
+  - bugfix: Shrine Guardian now uses choice modals like other classes
+  - balance: Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER.
+2026-12-24:
+  ShadowLarkens:
+  - rscadd: Egg mode is back and better than ever! You can now create eggs on demand
+      with a new Create Egg button in the vore panel, encase people in eggs as a process
+      option, as well as the classic belly mode that automatically eggs everything
+      it can in your belly. Mobs are prioritized in egging mode, and eggs can contain
+      up to 5 unique things, so you can create eggs with 5 hapless preythings in them!
+  - rscadd: Also you can see egging process in the vore panel with a complicated and
+      magical method of updating an otherwise static UI!
+  - rscdel: Muffling and Complete Absorption has been disabled pending a say rewrite
+      due to being just completely broken.
+  - bugfix: THE VORE HOLE IS DEFEATED. Mobs are now actually deleted when appropriate,
+      and otherwise stored inside their own ghost.  This is a convenient spot to store
+      them and doesn't seem to break anything!
