@@ -317,3 +317,11 @@ GLOBAL_LIST_INIT(dendor_touched_animals, list(
 				if(H.energy + H.max_energy/30 >= H.max_energy/2)
 					to_chat(user, span_warning("I feel enough of my mana return to change back to my usual state."))
 				H.energy_add(H.max_energy/30)
+
+/datum/charflaw/feyblood
+	name = "Feyblooded"
+	desc = "Somewhere in my ancestry lies a drop of fey blood. By unfortunate circumstance, this has been passed on to me, along with their aversion to iron."
+
+/datum/charflaw/feyblood/on_mob_creation(mob/user)
+	ADD_TRAIT(user, TRAIT_LESSER_FAE, TRAIT_GENERIC)
+	ADD_TRAIT(user, TRAIT_IRON_WEAK, TRAIT_GENERIC)
