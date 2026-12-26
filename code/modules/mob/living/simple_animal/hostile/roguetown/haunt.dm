@@ -168,6 +168,9 @@
 	AddComponent(/datum/component/ai_aggro_system)
 	set_light(2, 2, 2, l_color = "#c0523f")
 	ADD_TRAIT(src, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_GENERIC)
+	///OV edit these critters are undead and should qualify for silverweak like Skeletons and Zombies, they're weak enough where it probably doesn't matter but I like consistency
+	ADD_TRAIT(src, TRAIT_SILVER_WEAK, TRAIT_GENERIC)
+	///OV edit end
 	ADD_TRAIT(src, TRAIT_NOPAINSTUN, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOZIZORECRUIT, TRAIT_GENERIC) //Respawns constantly from their bonepile, no point + axes cheese
 
