@@ -14,12 +14,13 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	blood_toll_bucket = STATS_KILLED_GRONNMEN
 
 /datum/npc_archetype/searaider/legendary
-	name = "Sea Raider"
+	name = "Legendary Sea Raider"
 	job = "Sea Raider"
 	threat_point = THREAT_LEGENDARY
 	melee = SKILL_LEVEL_LEGENDARY
 	magic = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_LEGENDARY
+	body = /datum/npc_body/northern_commoner/searaider
 	statpack = /datum/npc_statpack/legendary/t0
 	loadouts = list(
 		/datum/npc_loadout/armor/searaider_legendary,
@@ -47,7 +48,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 /mob/living/carbon/human/species/human/northern/searaider_legendary/after_creation()
 	..()
-	job = "Sea Raider"
+	job = "Legendary Sea Raider"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
@@ -111,7 +112,7 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	cmode_music = FALSE
 
 /datum/npc_archetype/orc/legendary
-	name = "Savage Orc"
+	name = "Legendary Savage Orc"
 	threat_point = THREAT_LEGENDARY
 	melee = SKILL_LEVEL_LEGENDARY
 	magic = SKILL_LEVEL_JOURNEYMAN
@@ -202,16 +203,24 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	blood_toll_bucket = STATS_KILLED_HIGHWAYMEN
 
 /datum/npc_archetype/legendary_wildman
-	name = "Wildsoul"
+	name = "Legendary Wildsoul"
 	threat_point = THREAT_LEGENDARY
 	melee = SKILL_LEVEL_LEGENDARY
 	magic = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_LEGENDARY
 	armor_training = ARMOR_CLASS_HEAVY
+	body = /datum/npc_body/northern_commoner/legendary_wildman
 	statpack = /datum/npc_statpack/legendary/t2
 	loadouts = list(
 		/datum/npc_loadout/armor/wildman_legendary,
 		/datum/npc_loadout/weapon/wildman_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_wildman
+	voice = /datum/npc_voice/legendary_wildman
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/wildman_legendary/Initialize()
@@ -319,17 +328,25 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 
 
 /datum/npc_archetype/legendary_psydonite
-	name = "Wildsoul"
+	name = "Legendary Psydonite Heretic"
 	threat_point = THREAT_LEGENDARY
 	melee = SKILL_LEVEL_LEGENDARY
 	magic = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_LEGENDARY
 	armor_training = ARMOR_CLASS_HEAVY
 	patron = /datum/patron/old_god
+	body = /datum/npc_body/northern_commoner/legendary_psydonite
 	statpack = /datum/npc_statpack/legendary/t3
 	loadouts = list(
 		/datum/npc_loadout/armor/psydonite_legendary,
 		/datum/npc_loadout/weapon/psydonite_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_psydonite
+	voice = /datum/npc_voice/legendary_psydonite
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/psydonite_heretic_legendary/after_creation()
@@ -419,10 +436,18 @@ GLOBAL_LIST_INIT(searaider_aggro, world.file2list("strings/rt/searaideraggroline
 	magic = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_LEGENDARY
 	armor_training = ARMOR_CLASS_HEAVY
+	body = /datum/npc_body/northern_commoner/legendary_bogbunny
 	statpack = /datum/npc_statpack/legendary/t3
 	loadouts = list(
 		/datum/npc_loadout/armor/bogbun_legendary,
 		/datum/npc_loadout/weapon/bogbun_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_bogbunny
+	voice = /datum/npc_voice/legendary_bogbunny
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/bogbun_legendary/Initialize()
