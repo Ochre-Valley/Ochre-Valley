@@ -144,6 +144,14 @@
 	if(mob.buckled)							//if we're buckled to something, tell it we moved.
 		return mob.buckled.relaymove(mob, direct)
 
+	//OV EDIT
+	if(ishuman(mob) && HAS_TRAIT(mob, TRAIT_MOUNTABLE))
+		var/mob/living/carbon/human/mount = mob
+		var/datum/component/riding/human/riding_datum = mount.GetComponent(/datum/component/riding/human)
+		if(riding_datum && riding_datum.rider_controls_mount && mount.has_buckled_mobs())
+			return FALSE
+	//OV EDIT END
+
 	if(!(L.mobility_flags & MOBILITY_MOVE))
 		return FALSE
 
