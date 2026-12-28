@@ -69,6 +69,8 @@
 	if(!caster?.mind)
 		CRASH("Dendor Touched transformation called without a mind")
 	var/datum/mind/transforming_mind = caster.mind
+	for(/obj/item/I in caster.contents)
+		dropItemToGround(I) //Drop every single item, bellies should be safe as they're not obj/item, and this proc does not force drop cursed stuff
 	caster.wildshape_transformation(/mob/living/carbon/human/species/wildshape/dendor_touched, null, null, FALSE)
 	var/mob/living/carbon/human/species/wildshape/dendor_touched/animal_form = transforming_mind.current
 	if(!istype(animal_form))
