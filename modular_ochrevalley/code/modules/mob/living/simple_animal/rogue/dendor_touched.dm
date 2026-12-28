@@ -1,42 +1,80 @@
-/mob/living/simple_animal/hostile/retaliate/rogue/dendor_touched
-	icon = 'modular_ochrevalley/icons/roguetown/mob/dendor_touched.dmi'
-	name = "mouse"
-	desc = "A feral animal of some sorts!"
-	icon_state = "mouse"
-	icon_living = "mouse"
-	icon_dead = "mouse_dead"
-	gender = MALE
-	emote_hear = null
-	emote_see = null
-	speak_chance = 1
-	see_in_dark = 15
-	base_intents = list(/datum/intent/simple/bite/volf)
-	botched_butcher_results = list()
-	butcher_results = list()
-	perfect_butcher_results = list()
-	head_butcher = null
-	faction = list("zombie")
-	mob_biotypes = MOB_ORGANIC|MOB_BEAST
-	health = WOLF_HEALTH
-	maxHealth = WOLF_HEALTH
-	melee_damage_lower = 10
-	melee_damage_upper = 15
-	environment_smash = ENVIRONMENT_SMASH_NONE
-	food_type = list()
+/mob/living/carbon/human/species/wildshape/dendor_touched
+	name = "animal"
+	race = /datum/species/shapedendor_touched
+	footstep_type = FOOTSTEP_MOB_CLAW
+	ambushable = FALSE
+	var/dendor_animal = "mouse"
+
+/mob/living/carbon/human/species/wildshape/dendor_touched/proc/set_dendor_animal(animal, animal_colour)
+	if(!(animal in GLOB.dendor_touched_animals))
+		CRASH("Invalid Dendor Touched animal form: [animal]")
+	dendor_animal = animal
+	real_name = animal
+	name = animal
+	color = animal_colour
+	regenerate_icons()
+
+/mob/living/carbon/human/species/wildshape/dendor_touched/gain_inherent_skills()
+	. = ..()
+	if(!mind)
+		return
 	STACON = 10
 	STASTR = 10
 	STASPD = 10
-	simple_detect_bonus = 20
-	deaggroprob = 0
-	defprob = 40
-	food = 0
-	dodgetime = 30
-	aggressive = 1
-//	stat_attack = UNCONSCIOUS
-	remains_type = null
-	eat_forever = TRUE
-	var/chomp_cd = 0
-	var/chomp_roll = 0
+
+/datum/species/shapedendor_touched
+	name = "Dendor Touched animal"
+	id = "shapedendor_touched"
+	species_traits = list(NO_UNDERWEAR, NO_ORGAN_FEATURES, NO_BODYPART_FEATURES)
+	inherent_traits = list(
+		TRAIT_KNEESTINGER_IMMUNITY,
+		TRAIT_WILD_EATER,
+		TRAIT_HARDDISMEMBER,
+		TRAIT_NOFALLDAMAGE1,
+		TRAIT_WEAPONLESS,
+	)
+	inherent_biotypes = MOB_HUMANOID
+	no_equip = list(SLOT_SHIRT, SLOT_HEAD, SLOT_WEAR_MASK, SLOT_ARMOR, SLOT_GLOVES, SLOT_SHOES, SLOT_PANTS, SLOT_CLOAK, SLOT_BELT, SLOT_BACK_R, SLOT_BACK_L, SLOT_S_STORE, SLOT_RING)
+	nojumpsuit = TRUE
+	sexes = 1
+	organs = list(
+		ORGAN_SLOT_BRAIN = /obj/item/organ/brain,
+		ORGAN_SLOT_HEART = /obj/item/organ/heart,
+		ORGAN_SLOT_LUNGS = /obj/item/organ/lungs,
+		ORGAN_SLOT_EYES = /obj/item/organ/eyes/night_vision,
+		ORGAN_SLOT_EARS = /obj/item/organ/ears,
+		ORGAN_SLOT_TONGUE = /obj/item/organ/tongue/wild_tongue,
+		ORGAN_SLOT_LIVER = /obj/item/organ/liver,
+		ORGAN_SLOT_STOMACH = /obj/item/organ/stomach,
+		ORGAN_SLOT_APPENDIX = /obj/item/organ/appendix,
+		ORGAN_SLOT_GUTS = /obj/item/organ/guts,
+	)
+	languages = list(
+		/datum/language/beast,
+		/datum/language/common,
+	)
+
+/datum/species/shapedendor_touched/regenerate_icons(mob/living/carbon/human/H)
+	var/mob/living/carbon/human/species/wildshape/dendor_touched/dendor_form = H
+	H.icon = 'modular_ochrevalley/icons/roguetown/mob/dendor_touched.dmi'
+	H.icon_state = dendor_form.dendor_animal
+	H.update_damage_overlays()
+	return TRUE
+
+/datum/species/shapedendor_touched/update_damage_overlays(mob/living/carbon/human/H)
+	H.remove_overlay(DAMAGE_LAYER)
+	return TRUE
+
+/proc/dendor_touched_transform(mob/living/carbon/human/caster, animal, animal_colour)
+	if(!caster?.mind)
+		CRASH("Dendor Touched transformation called without a mind")
+	var/datum/mind/transforming_mind = caster.mind
+	caster.wildshape_transformation(/mob/living/carbon/human/species/wildshape/dendor_touched, null, null, FALSE)
+	var/mob/living/carbon/human/species/wildshape/dendor_touched/animal_form = transforming_mind.current
+	if(!istype(animal_form))
+		CRASH("Dendor Touched transformation did not create its carbon animal form")
+	animal_form.set_dendor_animal(animal, animal_colour)
+	return animal_form
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/dendor_touched
 	name = "Animal Form"
@@ -47,142 +85,22 @@
 	recharge_time = 5 MINUTES
 	cooldown_min = 5 MINUTES
 	die_with_shapeshifted_form = FALSE
-	shapeshift_type = /mob/living/simple_animal/hostile/retaliate/rogue/dendor_touched
+	shapeshift_type = /mob/living/carbon/human/species/wildshape/dendor_touched
 	convert_damage = FALSE
 	do_gib = FALSE
 
 /obj/effect/proc_holder/spell/targeted/shapeshift/dendor_touched/Shapeshift(mob/living/caster)
-	var/cursed_animal
-	var/cursed_animal_colour
-	if(caster.mind)
-		if(caster.client.prefs?.cursed_animal)
-			cursed_animal = caster.client.prefs?.cursed_animal
-			cursed_animal_colour = caster.client.prefs?.cursed_animal_colour
-	if(!cursed_animal)
+	if(istype(caster, /mob/living/carbon/human/species/wildshape/dendor_touched))
+		var/mob/living/carbon/human/species/wildshape/dendor_touched/dendor_form = caster
+		dendor_form.wildshape_untransform()
 		return
-
-	var/obj/shapeshift_holder/H = locate(/obj/shapeshift_holder) in caster
-	if(H)
-		to_chat(caster, span_warning("You're already shapeshifted!"))
+	if(istype(caster, /mob/living/carbon/human/species/wildshape))
+		to_chat(caster, span_warning("I cannot change form while already transformed."))
 		return
-
-	if(do_gib)
-		playsound(caster.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
-
-	// Create the new form
-	var/mob/living/shape = new shapeshift_type(get_turf(caster))
-	shape.name = "[cursed_animal]"
-	shape.icon_state = "[cursed_animal]"
-	if(cursed_animal_colour)
-		shape.color = cursed_animal_colour
-
-	// Create holder INSIDE the new form, passing shape explicitly
-	H = new /obj/shapeshift_holder(shape, src, caster, shape)
-
-	if(do_gib)
-		caster.spawn_gibs(FALSE)
-
-/obj/shapeshift_holder/dendor_touched/Initialize(mapload, obj/effect/proc_holder/spell/targeted/shapeshift/source, mob/living/caster, mob/living/new_shape)
-	if(!caster)
-		return ..()
-	src.source = source
-	stored = caster
-	shape = new_shape
-
-	if(!stored || !shape)
-		to_chat(caster, "Initialize failure: invalid mobs | stored=[stored] shape=[shape]")
-		CRASH("shapeshift holder initialized without valid mobs")
-
-	if(!isliving(shape))
-		to_chat(caster, "Initialize failure: shape not living | shape=[shape]")
-		CRASH("shapeshift holder received non-living shape")
-
-	if(stored.mind)
-		stored.mind.transfer_to(shape)
-
-	rebuild_perception(shape)
-	hard_reset_spatial(shape)
-
-	stored.forceMove(src)
-	stored.notransform = TRUE
-
-	shape.visible_message(span_warning("[stored] has twisted brutally into an animal form."),span_warningbig("Shrouded within the darkness, you have been forced to transform into your cursed animal form."))
-	playsound(shape.loc, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
-
-	slink = soullink(/datum/soullink/shapeshift, stored, shape)
-	if(slink)
-		slink.source = src
-
-	shape.mob_belly_transfer(stored)
-	VORE_PREF_TRANSFER(shape, stored)
-
-/obj/shapeshift_holder/dendor_touched/restore(death=FALSE, knockout=0)
-	if(restoring || QDELETED(src))
+	var/mob/living/carbon/human/human_caster = caster
+	if(!istype(human_caster))
 		return
-
-	restoring = TRUE
-
-	if(slink)
-		qdel(slink)
-		slink = null
-
-	if(!stored)
-		qdel(src)
-		return
-
-	var/mob/living/temp = stored
-	stored = null
-
-	var/turf/original_turf = get_turf(src)
-
-	if(original_turf)
-		temp.forceMove(original_turf)
-		hard_reset_spatial(temp)
-
-	if(isbelly(shape.loc))
-		var/obj/belly/B = shape.loc
-		temp.forceMove(B)
-
-	temp.notransform = FALSE
-
-	var/datum/mind/M = temp?.mind || shape?.mind
-	if(M)
-		M.transfer_to(temp)
-
-	rebuild_perception(temp)
-
-	var/obj/effect/track/the_evidence = new(temp.loc)
-	the_evidence.handle_creation(temp)
-
-	if(ishuman(temp))
-		var/mob/living/carbon/human/us = temp
-		for(var/datum/charflaw/dendor_touched/touched in us.charflaws)
-			touched.last_transform = world.time
-
-	if(knockout)
-		temp.Unconscious(knockout, TRUE, TRUE)
-
-	if(death)
-		temp.death()
-	else if(source?.convert_damage && shape)
-		temp.revive(full_heal = TRUE, admin_revive = FALSE)
-
-		var/damage_percent = (shape.maxHealth - shape.health) / max(shape.maxHealth, 1)
-		var/damapply = temp.maxHealth * damage_percent
-		temp.apply_damage(damapply, source.convert_damage_type, forced = TRUE)
-
-	temp.mob_belly_transfer(shape)
-	VORE_PREF_TRANSFER(temp, shape)
-
-	if(shape)
-		var/mob/living/old_shape = shape
-		shape = null
-		qdel(old_shape)
-
-	stored = temp
-
-
-	qdel(src)
+	dendor_touched_transform(human_caster, caster.client?.prefs?.cursed_animal, caster.client?.prefs?.cursed_animal_colour)
 
 /datum/stressevent/dendor_touched
 	timer = 6 MINUTES

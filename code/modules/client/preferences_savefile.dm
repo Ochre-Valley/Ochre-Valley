@@ -883,6 +883,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.tgui_themes, initial(examine_theme))
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
 	averse_chosen_faction = sanitize_inlist(averse_chosen_faction, GLOB.averse_factions, initial(averse_chosen_faction))
+	cursed_animal = sanitize_inlist(cursed_animal, GLOB.dendor_touched_animals, initial(cursed_animal)) //OV EDIT
 	// these are fine: null isn't in list -> becomes null again
 	preset_bounty_poster_key		= sanitize_inlist_no_pick(preset_bounty_poster_key, GLOB.bounty_posters, null)
 	preset_bounty_severity_key		= sanitize_inlist_no_pick(preset_bounty_severity_key, GLOB.wretch_severities, null)

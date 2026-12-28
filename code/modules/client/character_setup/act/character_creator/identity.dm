@@ -236,6 +236,15 @@
 				averse_chosen_faction = choice
 			return CHARACTER_ACT_DATA_UPDATE
 
+		//OV EDIT
+		if("charflaw_dendor_touched_choice")
+			var/choice = tgui_input_list(user, "Which animal will you transform into?", "DENDOR TOUCHED", GLOB.dendor_touched_animals, cursed_animal)
+			if(choice && (choice in GLOB.dendor_touched_animals))
+				verbose_pref_log_change(user, "notice", "Dendor Touched Cursed Animal", cursed_animal, choice)
+				cursed_animal = choice
+			return CHARACTER_ACT_DATA_UPDATE
+		//OV EDIT END
+
 		if("charflaw_subchoice")
 			return ui_act_character_creator_identity_subcharflaw(params, user)
 

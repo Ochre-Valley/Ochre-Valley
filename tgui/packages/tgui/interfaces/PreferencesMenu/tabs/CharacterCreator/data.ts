@@ -291,6 +291,8 @@ export type IdentityData = {
   charflaws: CharFlaw[]; // look at constant.MAX_VICES
   has_averse: BooleanLike;
   averse_chosen_faction: string;
+  has_dendor_touched: BooleanLike; // OV EDIT
+  cursed_animal: string; // OV EDIT
 };
 
 export type VirtueWithMetadata = {
