@@ -675,7 +675,7 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 
 			if(host.vore_selected.contents.len)
 				failure_msg += "You cannot delete bellies with contents! " //These end with spaces, to be nice looking. Make sure you do the same.
-			if(host.vore_selected.belly_data.immutable)
+			if(host.vore_selected.immutable)
 				failure_msg += "This belly is marked as undeletable. "
 			if(host.vore_organs.len == 1)
 				failure_msg += "You must have at least one belly. "

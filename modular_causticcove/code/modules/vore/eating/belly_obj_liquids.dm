@@ -2,12 +2,12 @@
 
 /obj/belly/proc/HandleBellyReagents()
 	if(belly_data.show_liquids && belly_data.reagentbellymode && belly_data.reagent_mode_flags & DM_FLAG_REAGENTSNUTRI && reagents.total_volume < belly_data.custom_max_volume && !isnewplayer(owner))
-		if(owner.nutrition >= belly_data.gen_cost && belly_data.gen_interval >= belly_data.gen_time)
+		if(owner.nutrition >= gen_cost && gen_interval >= belly_data.gen_time)
 			if(owner.nutrition_percent() >= belly_data.reagent_gen_cost_limit)
 				GenerateBellyReagents()
-			belly_data.gen_interval = 0
+			gen_interval = 0
 			return
-		belly_data.gen_interval++
+		gen_interval++
 
 /obj/belly/proc/HandleBellyReagentEffects(var/list/touchable_atoms)
 	if(LAZYLEN(contents))
@@ -20,12 +20,12 @@
 					if(!L.apply_reagents || L.absorbed)
 						continue
 					if((L.digestable && belly_data.digest_mode == DM_DIGEST))
-						if(!L.permit_healbelly && belly_data.is_beneficial) // Healing reagents turned off in preferences!
+						if(!L.permit_healbelly && is_beneficial) // Healing reagents turned off in preferences!
 							continue
 						if(reagents.total_volume)
 							reagents.trans_to(L, affecting_amt, 1, FALSE)
 					if(L.permit_healbelly && belly_data.digest_mode == DM_HEAL)
-						if(belly_data.is_beneficial && reagents.total_volume)
+						if(is_beneficial && reagents.total_volume)
 							reagents.trans_to(L, affecting_amt, 1, FALSE)
 				for(var/obj/item/I in touchable_atoms)
 					if(is_type_in_list(I, GLOB.item_digestion_blacklist))
@@ -39,48 +39,48 @@
 		vore_fx(owner, reagents.total_volume)
 
 /obj/belly/proc/GenerateBellyReagents()
-	owner.adjust_nutrition(-belly_data.gen_cost)
-	for(var/reagent in belly_data.generated_reagents)
-		reagents.add_reagent(reagent, belly_data.generated_reagents[reagent])
+	owner.adjust_nutrition(-gen_cost)
+	for(var/reagent in generated_reagents)
+		reagents.add_reagent(reagent, generated_reagents[reagent])
 	if(LAZYLEN(belly_surrounding))
 		SEND_SIGNAL(src, COMSIG_BELLY_UPDATE_VORE_FX, reagents.total_volume) // Signals vore_fx() reagents updates.
 
 //////////////////////////// REAGENT_DIGEST ////////////////////////
 
 /obj/belly/proc/GenerateBellyReagents_digesting()	//The rate isnt based on selected reagent, due to the fact that the price of the reagent is already paid by nutrient not gained.
-	if(reagents.total_volume + (belly_data.digest_nutri_gain * belly_data.gen_amount) <= belly_data.custom_max_volume) //By default a reagent with an amount of 1 should result in pred getting 100 units from a full health prey
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] * belly_data.digest_nutri_gain / belly_data.gen_cost)
+	if(reagents.total_volume + (digest_nutri_gain * gen_amount) <= belly_data.custom_max_volume) //By default a reagent with an amount of 1 should result in pred getting 100 units from a full health prey
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] * digest_nutri_gain / gen_cost)
 	else
-		owner_adjust_nutrition(belly_data.digest_nutri_gain * owner.get_digestion_efficiency_modifier())
-	belly_data.digest_nutri_gain = 0
+		owner_adjust_nutrition(digest_nutri_gain * owner.get_digestion_efficiency_modifier())
+	digest_nutri_gain = 0
 
 /obj/belly/proc/GenerateBellyReagents_digested()
-	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * belly_data.gen_amount)
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] * 25)
+	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * gen_amount)
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] * 25)
 	else
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] / belly_data.gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
-	belly_data.digest_nutri_gain = 0
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
+	digest_nutri_gain = 0
 
 //////////////////////////// REAGENT_ABSORB ////////////////////////
 
 /obj/belly/proc/GenerateBellyReagents_absorbing()
-	if(reagents.total_volume <= belly_data.custom_max_volume - 1.5 * belly_data.gen_amount) //Going for 1.5 amount of reagent per cycle, can be adjusted in future if need adjustments
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] * 1.5)
+	if(reagents.total_volume <= belly_data.custom_max_volume - 1.5 * gen_amount) //Going for 1.5 amount of reagent per cycle, can be adjusted in future if need adjustments
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] * 1.5)
 	else
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] / belly_data.gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
 
 /obj/belly/proc/GenerateBellyReagents_absorbed()
-	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * belly_data.gen_amount) //Going for 25 amount of reagent for absorbing the prey, can be adjusted in future if need adjustments
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] * 10)
+	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * gen_amount) //Going for 25 amount of reagent for absorbing the prey, can be adjusted in future if need adjustments
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] * 10)
 	else
-		for(var/reagent in belly_data.generated_reagents)
-			reagents.add_reagent(reagent, belly_data.generated_reagents[reagent] / belly_data.gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
+		for(var/reagent in generated_reagents)
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
 
 //////////////////////////// REAGENT_DRAIN ///////////////////////// //Currently not needed, maybe later a specific proc for drain needs to be made - Jack
 

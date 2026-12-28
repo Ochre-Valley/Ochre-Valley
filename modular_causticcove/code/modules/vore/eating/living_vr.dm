@@ -64,7 +64,7 @@
 		LAZYINITLIST(vore_organs)
 		var/obj/belly/B = new /obj/belly(src)
 		vore_selected = B
-		B.belly_data.immutable = TRUE
+		B.immutable = TRUE
 		B.set_name("Stomach")
 		B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
 		B.belly_data.can_taste = TRUE
@@ -293,7 +293,7 @@
 		if(!vore_organs.len)
 			var/obj/belly/B = new /obj/belly(src)
 			vore_selected = B
-			B.belly_data.immutable = TRUE
+			B.immutable = TRUE
 			B.set_name("Stomach")
 			B.belly_data.desc = "It appears to be rather warm and wet. Makes sense, considering it's inside \the [name]."
 			B.belly_data.can_taste = TRUE

@@ -30,8 +30,6 @@
 	var/digest_tox = 0
 	/// Clone damage per tick in digestion mode
 	var/digest_clone = 0
-	/// Prevents this belly from being deleted
-	var/immutable = FALSE
 	/// Belly can be resisted out of at any time
 	var/escapable = B_ESCAPABLE_NONE
 	/// Deciseconds, how long to escape this belly
@@ -46,8 +44,6 @@
 	var/escapechance = 0
 	/// % Chance of absorbed prey finishing an escape. Requires a successful escape roll against the above as well.
 	var/escapechance_absorbed = 0
-	/// AI controlled mobs with a number here will be weakened by the provided var when someone escapes, to prevent endless nom loops
-	var/escape_stun = 0
 	/// % Chance of prey being trasnsfered, goes from 0-100%
 	var/transferchance = 0
 	/// % Chance of prey being transfered to transferchance_secondary, also goes 0-100%
@@ -90,8 +86,6 @@
 	var/emote_time = 60
 	/// Are we even giving emotes out at all or not?
 	var/emote_active = TRUE
-	/// When we're supposed to print our next emote, as a world.time
-	var/next_emote = 0
 	/// Which type of selective bellymode do we default to?
 	var/selective_preference = DM_DIGEST
 	/// Overrides eating_privacy_global if not "default". Determines if attempt/success messages are subtle/loud
@@ -171,6 +165,10 @@
 	/// Maximum amount of things to pass at once.
 	var/autotransfer_max_amount = 0
 	// Liquid belly vars
+	/// Time it takes in seconds to produce one cycle of reagents, technically add 1 second to it for the tick where the fluid is produced
+	var/gen_time = 5
+	/// The displayed time it takes from a belly to go from 0 to 100
+	var/gen_time_display = "1 hour"
 	/// Our lower percentage limit of nutrition / charge until which we produce liquids
 	var/reagent_gen_cost_limit = 10
 	/// Belly has abilities to make liquids from digested/absorbed/drained prey and/or nutrition
@@ -205,40 +203,20 @@
 	var/metabolism_mush_ratio = 15
 	/// How much metabolism content for full overlay.
 	var/max_ingested = 500
-	/// Normal color holder for ingested layer. Blended from existing reagent colors.
-	var/ingested_color = "#664330"
 	/// Custom color for ingested reagent layer.
 	var/custom_ingested_color = null
 	/// Custom alpha for ingested reagent layer if not using normal mush layer.
 	var/custom_ingested_alpha = 255
-	/// if belly produces reagent over time using nutrition, needs to be optimized to use subsystem - Jack
-	var/nutri_reagent_gen = FALSE
-	/// Sets a reagent as a beneficial one / healing reagents
-	var/is_beneficial = FALSE
 	/// What is shown when reagents are removed, doesn't need to be an actual reagent
 	var/reagent_name = REAGENT_WATER
 	/// Selected reagent's id, for use in puddle system currently
 	var/reagent_chosen = REAGENT_WATER
-	/// Selected reagent's color, for use in puddle system currently
-	var/reagentcolor = "#0064C877"
 	/// Custom reagent color. Blank for normal reagent color
 	var/custom_reagentcolor
 	/// Custom reagent alpha. Blank for capacity based alpha
 	var/custom_reagentalpha
-	/// amount of nutrient taken from the host everytime nutrition is used to make reagents
-	var/gen_cost = 1
-	/// Does not actually influence amount produced, but is used as a way to tell the system how much total reagent it has to take into account when filling a belly
-	var/gen_amount = 1
-	/// Interval in seconds for generating fluids, once it reaches the value of gen_time one cycle of reagents generation will occur
-	var/gen_interval = 0
-	/// Time it takes in seconds to produce one cycle of reagents, technically add 1 second to it for the tick where the fluid is produced
-	var/gen_time = 5
-	/// The displayed time it takes from a belly to go from 0 to 100
-	var/gen_time_display = "1 hour"
 	/// Variable for people to limit amount of liquid they can receive/produce in a belly
 	var/custom_max_volume = 100
-	/// variable to store temporary nutrition gain from digestion and allow a seperate proc to ease up on the wall of code
-	var/digest_nutri_gain = 0
 	/// verb for transfer of reagent from a vore belly
 	var/reagent_transfer_verb = "injects"
 
@@ -260,9 +238,6 @@
 	var/vorespawn_blacklist = FALSE
 	/// Whether or not prey vorespawn already absorbed
 	var/vorespawn_absorbed = 0
-
-	/// Mob specific custom entry sound set by mob's init_vore when applicable
-	var/special_entrance_sound
 	/// Gradual corpse digestion
 	var/slow_digestion = FALSE
 	/// Gradual corpse digestion: Stumpy's Special
@@ -271,10 +246,6 @@
 	var/sound_volume = 100
 	/// Independent belly processing to utilize SSobj instead of SSbellies 3x speed.
 	var/speedy_mob_processing = FALSE
-	/// Has vorgan entrance made a wet slosh this cycle? Soundspam prevention for multiple items entered.
-	var/cycle_sloshed = FALSE
-	/// Process egg mode after 10 cycles.
-	var/egg_cycles = 0
 	/// Recycling mode.
 	var/recycling = FALSE
 	/// Belly-specific entry message toggle.
@@ -291,12 +262,6 @@
 	var/bellytemperature = T20C
 	/// Does temperature damage prey?
 	var/temperature_damage = FALSE
-	/// Prevent server message spam!
-	var/last_transfer_log = 0
-	/// Prevent server message spam!
-	var/next_transfer_log = 0
-	/// Entrance count before spawm
-	var/entrance_log_count = 0
 
 	// Reference types that require special handling
 	/// Idle emotes that happen on their own, depending on the bellymode. Contains lists of strings indexed by bellymode
@@ -305,8 +270,6 @@
 	var/list/autotransferextralocation = list()
 	/// List of extra places the secondary transfer could go
 	var/list/autotransferextralocation_secondary = list()
-	/// Any number of reagents, the associated value is how many units are generated per process()
-	var/list/generated_reagents = list(REAGENT_ID_WATER = 1)
 	/// White or blacklist of ckeys that can join/not join in a given tummy
 	var/vorespawn_whitelist = list()
 
@@ -512,7 +475,6 @@
 		nameof(digest_oxy),
 		nameof(digest_tox),
 		nameof(digest_clone),
-		nameof(immutable),
 		nameof(escapable),
 		nameof(escapetime),
 		nameof(selectchance),
@@ -520,7 +482,6 @@
 		nameof(absorbchance),
 		nameof(escapechance),
 		nameof(escapechance_absorbed),
-		nameof(escape_stun),
 		nameof(transferchance),
 		nameof(transferchance_secondary),
 		nameof(save_digest_mode),
@@ -542,7 +503,6 @@
 		nameof(egg_size),
 		nameof(emote_time),
 		nameof(emote_active),
-		nameof(next_emote),
 		nameof(selective_preference),
 		nameof(eating_privacy_local),
 		nameof(is_feedable),
@@ -582,6 +542,8 @@
 		nameof(belly_fullscreen_color3),
 		nameof(belly_fullscreen_color4),
 		nameof(belly_fullscreen_alpha),
+		nameof(gen_time),
+		nameof(gen_time_display),
 		nameof(reagent_gen_cost_limit),
 		nameof(reagentbellymode),
 		nameof(reagent_mode_flags),
@@ -599,23 +561,13 @@
 		nameof(metabolism_overlay),
 		nameof(metabolism_mush_ratio),
 		nameof(max_ingested),
-		nameof(ingested_color),
 		nameof(custom_ingested_color),
 		nameof(custom_ingested_alpha),
-		nameof(nutri_reagent_gen),
-		nameof(is_beneficial),
 		nameof(reagent_name),
 		nameof(reagent_chosen),
-		nameof(reagentcolor),
 		nameof(custom_reagentcolor),
 		nameof(custom_reagentalpha),
-		nameof(gen_cost),
-		nameof(gen_amount),
-		nameof(gen_interval),
-		nameof(gen_time),
-		nameof(gen_time_display),
 		nameof(custom_max_volume),
-		nameof(digest_nutri_gain),
 		nameof(reagent_transfer_verb),
 		nameof(vorefootsteps_sounds),
 		nameof(liquid_fullness1_messages),
@@ -626,13 +578,10 @@
 		nameof(displayed_message_flags),
 		nameof(vorespawn_blacklist),
 		nameof(vorespawn_absorbed),
-		nameof(special_entrance_sound),
 		nameof(slow_digestion),
 		nameof(slow_brutal),
 		nameof(sound_volume),
 		nameof(speedy_mob_processing),
-		nameof(cycle_sloshed),
-		nameof(egg_cycles),
 		nameof(recycling),
 		nameof(entrance_logs),
 		nameof(noise_freq),
@@ -641,9 +590,6 @@
 		nameof(belchchance),
 		nameof(bellytemperature),
 		nameof(temperature_damage),
-		nameof(last_transfer_log),
-		nameof(next_transfer_log),
-		nameof(entrance_log_count),
 	)
 
 	if(save_digest_mode)
@@ -656,7 +602,6 @@
 		nameof(emote_lists),
 		nameof(autotransferextralocation),
 		nameof(autotransferextralocation_secondary),
-		nameof(generated_reagents),
 		nameof(vorespawn_whitelist),
 		nameof(fullness1_messages),
 		nameof(fullness2_messages),

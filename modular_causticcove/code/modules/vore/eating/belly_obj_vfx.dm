@@ -149,7 +149,7 @@
 	if(belly_data.custom_reagentcolor)
 		overlay_image.color = belly_data.custom_reagentcolor
 	else
-		overlay_image.color = belly_data.reagentcolor
+		overlay_image.color = reagentcolor
 	if(belly_data.custom_reagentalpha)
 		overlay_image.alpha = belly_data.custom_reagentalpha
 	else

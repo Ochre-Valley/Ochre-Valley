@@ -99,7 +99,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 		if(offset && damage_gain > 0) // If any different than default weight, multiply the % of offset.
 			if(B.belly_data.show_liquids && B.belly_data.reagent_mode_flags & DM_FLAG_REAGENTSDIGEST && B.reagents.total_volume < B.reagents.maximum_volume) //digestion producing reagents
 				B.owner_adjust_nutrition(offset * (3 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier()) //Uncertain if balanced fairly, can adjust by multiplier for the cost of reagent, dont go below 1 or else it will result in more nutrition than normal - Jack
-				B.belly_data.digest_nutri_gain += offset * (1.5 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier() //for transfering nutrition value over to GenerateBellyReagents_digesting()
+				B.digest_nutri_gain += offset * (1.5 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier() //for transfering nutrition value over to GenerateBellyReagents_digesting()
 				B.GenerateBellyReagents_digesting()
 			else
 				B.owner_adjust_nutrition(offset * (4.5 * damage_gain / difference) * L.get_digestion_nutrition_modifier() * B.owner.get_digestion_efficiency_modifier()) //4.5 nutrition points per health point. Normal same size 100+100 health prey with average weight would give 900 points if the digestion was instant. With all the size/weight offset taxes plus over time oxyloss+hunger taxes deducted with non-instant digestion, this should be enough to not leave the pred starved.
@@ -211,12 +211,12 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 	id = DM_EGG
 
 /datum/digest_mode/egg/handle_atoms(obj/belly/B, list/touchable_atoms)
-	if(B.belly_data.egg_cycles < 10)
-		B.belly_data.egg_cycles ++
+	if(B.egg_cycles < 10)
+		B.egg_cycles ++
 		return
 
 	// 10 cycles, egg time!
-	B.belly_data.egg_cycles = 0
+	B.egg_cycles = 0
 
 	// Build a list of things going in the egg
 	var/list/potential_egg_contents = list()

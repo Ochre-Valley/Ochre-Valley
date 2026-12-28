@@ -1,7 +1,7 @@
 // Process the predator's effects upon the contents of its belly (i.e digestion/transformation etc)
 /obj/belly/process(wait) //Passed by controller
 	recent_sound = FALSE
-	belly_data.cycle_sloshed = FALSE
+	cycle_sloshed = FALSE
 
 	if(loc != owner)
 		if(istype(owner))
@@ -155,8 +155,8 @@
 		if(islist(belly_data.emote_lists))
 			EL = belly_data.emote_lists[belly_data.digest_mode]
 
-		if((LAZYLEN(EL) || LAZYLEN(belly_data.emote_lists[DM_HOLD_ABSORBED]) || (belly_data.digest_mode == DM_DIGEST && LAZYLEN(belly_data.emote_lists[DM_HOLD])) || (belly_data.digest_mode == DM_SELECT && (LAZYLEN(belly_data.emote_lists[DM_HOLD])||LAZYLEN(belly_data.emote_lists[DM_DIGEST])||LAZYLEN(belly_data.emote_lists[DM_ABSORB])) )) && belly_data.next_emote <= world.time)
-			belly_data.next_emote = world.time + (belly_data.emote_time SECONDS)
+		if((LAZYLEN(EL) || LAZYLEN(belly_data.emote_lists[DM_HOLD_ABSORBED]) || (belly_data.digest_mode == DM_DIGEST && LAZYLEN(belly_data.emote_lists[DM_HOLD])) || (belly_data.digest_mode == DM_SELECT && (LAZYLEN(belly_data.emote_lists[DM_HOLD])||LAZYLEN(belly_data.emote_lists[DM_DIGEST])||LAZYLEN(belly_data.emote_lists[DM_ABSORB])) )) && next_emote <= world.time)
+			next_emote = world.time + (belly_data.emote_time SECONDS)
 			for(var/mob/living/M in contents)
 				if(M.absorbed)
 					EL = belly_data.emote_lists[DM_HOLD_ABSORBED]

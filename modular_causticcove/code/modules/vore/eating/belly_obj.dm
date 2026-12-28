@@ -14,10 +14,44 @@
 
 /obj/belly
 	name = "Belly"
-	desc = "YOU SHOULD NOT SEE THIS MESSAGE. PLEASE REPORT TO THE DEVS WHERE AND HOW YOU SAW IT."
+	desc = "YOU SHOULD NOT SEE THIS DESC. PLEASE REPORT THIS TO THE DEVS."
 
 	/// Holder that handles decode/encode/storage for our many many fields
 	var/datum/belly_data/belly_data = new()
+
+	// Temporary processing variables
+	/// When we're supposed to print our next emote, as a world.time
+	var/next_emote = 0
+	/// Prevents this belly from being deleted
+	var/tmp/immutable = FALSE
+	/// Has vorgan entrance made a wet slosh this cycle? Soundspam prevention for multiple items entered.
+	var/tmp/cycle_sloshed = FALSE
+	/// Process egg mode after 10 cycles.
+	var/tmp/egg_cycles = 0
+	/// AI controlled mobs with a number here will be weakened by the provided var when someone escapes, to prevent endless nom loops
+	var/tmp/escape_stun = 0
+	/// Selected reagent's color, for use in puddle system currently
+	var/reagentcolor = "#0064C877"
+	/// Normal color holder for ingested layer. Blended from existing reagent colors.
+	var/tmp/ingested_color = "#664330"
+	/// Sets a reagent as a beneficial one / healing reagents
+	var/tmp/is_beneficial = FALSE
+	/// Does not actually influence amount produced, but is used as a way to tell the system how much total reagent it has to take into account when filling a belly
+	var/tmp/gen_amount = 1
+	/// amount of nutrient taken from the host everytime nutrition is used to make reagents
+	var/tmp/gen_cost = 1
+	/// Interval in seconds for generating fluids, once it reaches the value of gen_time one cycle of reagents generation will occur
+	var/tmp/gen_interval = 0
+	/// Any number of reagents, the associated value is how many units are generated per process()
+	var/tmp/list/generated_reagents = list(REAGENT_ID_WATER = 1)
+	/// variable to store temporary nutrition gain from digestion and allow a seperate proc to ease up on the wall of code
+	var/tmp/digest_nutri_gain = 0
+	/// Prevent server message spam!
+	var/tmp/last_transfer_log = 0
+	/// Prevent server message spam!
+	var/tmp/next_transfer_log = 0
+	/// Entrance count before spawm
+	var/tmp/entrance_log_count = 0
 
 	var/tmp/list/autotransfer_queue = list()// Reserve for above things.
 	//Auto-transfer flags for whitelist
@@ -155,11 +189,11 @@
 		thing.forceMove(get_turf(src))
 		return
 	thing.enter_belly(src) // Atom movable proc, does nothing by default. Overridden in children for special behavior.
-	if(owner && istype(owner.loc,/turf/open) && !belly_data.cycle_sloshed && reagents.total_volume > 0)
+	if(owner && istype(owner.loc,/turf/open) && !cycle_sloshed && reagents.total_volume > 0)
 		var/S = pick(GLOB.slosh)
 		if(S)
 			playsound(owner.loc, S, belly_data.sound_volume * (reagents.total_volume / 100), FALSE, frequency = belly_data.noise_freq, pref_toggle = "digestion_noises")
-			belly_data.cycle_sloshed = TRUE
+			cycle_sloshed = TRUE
 	thing.belly_cycles = 0 //reset cycle count
 	if(istype(thing, /mob/dead/observer)) //Ports CHOMPStation PR#3072
 		if(belly_data.desc) //Ports CHOMPStation PR#4772
@@ -174,15 +208,15 @@
 	//Generic entered message
 	if(!owner.mute_entry && belly_data.entrance_logs)
 		if(!istype(thing, /mob/dead/observer))	//Don't have ghosts announce they're reentering the belly on death
-			if(world.time - belly_data.last_transfer_log > ENTRY_MESSAGE_INTERVAL)
-				belly_data.last_transfer_log = world.time
-				belly_data.entrance_log_count = 0
-			if(world.time >= belly_data.next_transfer_log)
+			if(world.time - last_transfer_log > ENTRY_MESSAGE_INTERVAL)
+				last_transfer_log = world.time
+				entrance_log_count = 0
+			if(world.time >= next_transfer_log)
 				to_chat(owner,span_notice("[thing] slides into your [lowertext(name)]."))
-				belly_data.entrance_log_count++
-				if(belly_data.entrance_log_count >= MAX_ENTRY_MESSAAGES)
-					belly_data.next_transfer_log = world.time + ENTRY_MESSAGE_INTERVAL
-					belly_data.last_transfer_log = world.time
+				entrance_log_count++
+				if(entrance_log_count >= MAX_ENTRY_MESSAAGES)
+					next_transfer_log = world.time + ENTRY_MESSAGE_INTERVAL
+					last_transfer_log = world.time
 
 	//Sound w/ antispam flag setting
 	if(belly_data.vore_sound && !recent_sound && !istype(thing, /mob/dead/observer))
@@ -191,8 +225,6 @@
 			soundfile = GLOB.classic_vore_sounds[belly_data.vore_sound]
 		else
 			soundfile = GLOB.fancy_vore_sounds[belly_data.vore_sound]
-		if(belly_data.special_entrance_sound) // Custom sound set by mob's init_vore or ingame varedits.
-			soundfile = belly_data.special_entrance_sound
 		if(soundfile)
 			playsound(src, soundfile, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, pref_toggle = "eating_noises", channel = VOLUME_CHANNEL_VORE)
 			recent_sound = TRUE
@@ -410,8 +442,8 @@
 		if(soundfile)
 			playsound(src, soundfile, vol = belly_data.sound_volume, vary = 1, falloff = VORE_SOUND_FALLOFF, frequency = belly_data.noise_freq, pref_toggle = "eating_noises")
 
-	if(!owner.ckey && belly_data.escape_stun)
-		owner.Stun(belly_data.escape_stun)
+	if(!owner.ckey && escape_stun)
+		owner.Stun(escape_stun)
 
 	return 1
 

@@ -720,7 +720,7 @@
 			"liq_gen_cost_limit" = selected.belly_data.reagent_gen_cost_limit,
 			"liq_sloshing" = selected.belly_data.vorefootsteps_sounds,
 			"liq_reagent_addons" = liquid_addon_list,
-			"custom_reagentcolor" = (selected.belly_data.custom_reagentcolor ? selected.belly_data.custom_reagentcolor : selected.belly_data.reagentcolor),
+			"custom_reagentcolor" = (selected.belly_data.custom_reagentcolor ? selected.belly_data.custom_reagentcolor : selected.reagentcolor),
 			"custom_reagentalpha" = selected.belly_data.custom_reagentalpha,
 			"liquid_overlay" = selected.belly_data.liquid_overlay,
 			"max_liquid_level" = selected.belly_data.max_liquid_level,

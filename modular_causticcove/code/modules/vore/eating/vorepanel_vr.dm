@@ -124,7 +124,7 @@
 	data["max_egg_cycles"] = 10
 
 	var/obj/belly/selected = host.vore_selected
-	data["selected_egg_cycles"] = selected?.belly_data.egg_cycles
+	data["selected_egg_cycles"] = selected?.egg_cycles
 
 	return data
 
@@ -170,7 +170,7 @@
 
 			// has to be a root data element for partial updates
 			var/obj/belly/selected = host.vore_selected
-			data["partial_selected_egg_cycles"] = selected?.belly_data.egg_cycles
+			data["partial_selected_egg_cycles"] = selected?.egg_cycles
 
 		if(VORE_INSIDE_TAB)
 			// Content Data
