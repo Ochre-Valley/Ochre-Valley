@@ -875,7 +875,7 @@
 	var/datum/component/riding/human/riding_datum = LoadComponent(/datum/component/riding/human)
 	. = ..(target, force, check_loc)
 	if(. && riding_datum.driver == target)
-		riding_datum.vehicle_move_delay = 2
+		riding_datum.vehicle_move_delay = 2 //OV EDIT
 
 /mob/living/carbon/human/proc/is_shove_knockdown_blocked() //If you want to add more things that block shove knockdown, extend this
 	var/list/body_parts = list(head, wear_mask, wear_armor, wear_pants, back, gloves, shoes, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
