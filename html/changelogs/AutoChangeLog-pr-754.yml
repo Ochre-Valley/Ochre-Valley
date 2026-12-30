@@ -1,0 +1,5 @@
+author: "SatinIsle"
+delete-after: True
+changes:
+  - rscadd: "Added a new intensity option and preferences to the ERP panel to allow you to enable damage between characters."
+  - rscadd: "Added aural ERP action."

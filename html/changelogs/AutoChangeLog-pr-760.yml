@@ -1,0 +1,4 @@
+author: "Myrrin"
+delete-after: True
+changes:
+  - rscadd: "Added the ability for constructs in the inquisition to sign arrival slips, and possibly confessions."

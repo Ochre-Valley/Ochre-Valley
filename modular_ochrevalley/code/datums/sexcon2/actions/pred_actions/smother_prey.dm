@@ -30,6 +30,8 @@
 		if(SEX_FORCE_HIGH)
 			prey_effect = "buries"
 		if(SEX_FORCE_EXTREME)
+			prey_effect = "submerges"
+		if(SEX_FORCE_DANGEROUS)
 			prey_effect = "suffocates"
 	user.visible_message(sex_session.spanify_force("[user] [sex_session.get_generic_force_adjective(do_subtle)] [prey_effect] [target] within [user.p_their()] [belly_name]..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
@@ -46,6 +48,8 @@
 			pain_level = 2
 		if(SEX_FORCE_EXTREME)
 			pain_level = 10
+		if(SEX_FORCE_DANGEROUS)
+			pain_level = 12
 
 	sex_session.perform_sex_action(user, 0.5, 0, TRUE, sex_session.speed, sex_session.force)
 	if(target.digest_pain)
@@ -54,6 +58,10 @@
 		sex_session.perform_sex_action(target, 0, 0, FALSE, sex_session.speed, sex_session.force)
 
 	sex_session.handle_passive_ejaculation(target)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 0, BODY_ZONE_CHEST, 5)
+	//OV EDIT END
 
 /datum/sex_action/vore/smother/handle_climax_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)
