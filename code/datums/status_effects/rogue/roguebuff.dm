@@ -119,7 +119,7 @@
 /atom/movable/screen/alert/status_effect/buff/snackbuff
 	name = "Good Snack"
 	desc = "Better than plain bread. Tasty."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/snackbuff/on_apply() //can't stack two snack buffs, it'll keep the highest one
 	. = ..()
@@ -147,7 +147,7 @@
 /atom/movable/screen/alert/status_effect/buff/greatsnackbuff
 	name = "Great Snack!"
 	desc = "Nothing like a great and nutritious snack to help you on that final stretch. I feel invigorated."
-	icon_state = "foodbuff"
+	icon_state = "snackbuff"
 
 /datum/status_effect/buff/greatsnackbuff/on_apply()
 	. = ..()
@@ -226,7 +226,7 @@
 /atom/movable/screen/alert/status_effect/buff/sweet
 	name = "Sweet Embrace"
 	desc = "Sweets are always a sign of good luck, everything goes well when you eat some of them."
-	icon_state = "foodbuff"
+	icon_state = "sweetbuff"
 
 /datum/status_effect/buff/sweet/on_apply()
 	. = ..()
@@ -237,6 +237,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 5,STATKEY_SPD = 3,STATKEY_LCK = -5)
 	duration = 2 MINUTES
+	examine_text = "They're high as a kite! They seem wired, with blown pupils and words tumbling out too fast."
 
 /datum/status_effect/buff/druqks/on_apply()
 	. = ..()
@@ -277,6 +278,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_PER = 2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem dull-eyed and sluggish, numb to any pain."
 
 /datum/status_effect/buff/ozium/on_apply()
 	. = ..()
@@ -293,6 +295,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 2, STATKEY_WIL = 2, STATKEY_INT = -2)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem twitchy, sniffling and unable to keep still."
 
 /datum/status_effect/buff/moondust/on_apply()
 	. = ..()
@@ -303,6 +306,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = 3, STATKEY_WIL = 3, STATKEY_INT = -2)
 	duration = 40 SECONDS
+	examine_text = "They're high as a kite! They seem violently jittery, jaw grinding and eyes darting everywhere."
 
 /datum/status_effect/buff/moondust_purest/on_apply()
 	. = ..()
@@ -314,6 +318,7 @@
 	effectedstats = list(STATKEY_SPD = -5, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = 3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem heavy-lidded and slow, as if transcending reality in their own lenses."
 
 /datum/status_effect/buff/herozium/on_apply()
 	. = ..()
@@ -336,6 +341,7 @@
 	effectedstats = list(STATKEY_SPD = 4, STATKEY_WIL = 4, STATKEY_INT = -3, STATKEY_CON = -3)
 	duration = 80 SECONDS
 	var/originalcmode = ""
+	examine_text = "They're high as a kite! They seem frantic, with huge pupils and a body that won't stop moving."
 
 /datum/status_effect/buff/starsugar/on_apply()
 	. = ..()
@@ -360,6 +366,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/weed
 	effectedstats = list(STATKEY_INT = 2,STATKEY_SPD = -2,STATKEY_LCK = 2)
 	duration = 10 SECONDS
+	examine_text = "They're high as a kite! They seem mellow and red-eyed, lost in slow thought."
 
 /datum/status_effect/buff/weed/on_apply()
 	. = ..()
@@ -415,6 +422,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_SPD = -1, STATKEY_PER = 1)
 	duration = 30 SECONDS
+	examine_text = "They're high as a kite! They seem paranoid, staring at things that aren't there."
 
 /datum/status_effect/buff/abyss/on_apply()
 	. = ..()
@@ -1329,8 +1337,7 @@
 	owner.adjustCloneLoss(-healing_on_tick, 0)
 
 /obj/effect/temp_visual/flies
-	name = "Flylord's triage"
-	icon_state = "flies"
+	name = "Flylord's Triage"
 	duration = 15
 	plane = GAME_PLANE_UPPER
 	layer = ABOVE_ALL_MOB_LAYER
@@ -1542,7 +1549,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/druqks
 	effectedstats = list(STATKEY_INT = 2, STATKEY_WIL = 4, STATKEY_SPD = -3)
 	duration = 20 SECONDS
-
+	examine_text = "They're high as a kite! They seem dreamy and faraway."
 
 /datum/status_effect/buff/clash
 	id = "clash"

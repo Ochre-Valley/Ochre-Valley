@@ -1519,7 +1519,7 @@
 	sheathe_icon = "decbollockdagger"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/donator_longsword
+/obj/item/rogueweapon/example/donator_longsword
 	name = "elegant longsword"
 	desc = "A lethal and perfectly balanced weapon, endowed with regional flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
@@ -1801,7 +1801,7 @@
 	icon_state = "donator_urumi"
 	icon = 'icons/obj/items/donor_weapons.dmi'
 
-/obj/item/rogueweapon/donator_imbuedlongsword
+/obj/item/rogueweapon/example/donator_imbuedlongsword
 	name = "imbued longsword"
 	desc = "A lethal and perfectly balanced weapon, imbued with decorative flair. The longsword is the protagonist of endless tales and myths \
 	all across Psydonia, seen in the hands of noblemen and an ever-decreasing quantity of master duelists. \
@@ -1908,6 +1908,50 @@
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 
+/obj/item/clothing/head/roguetown/donator_scholar_beret
+	name = "scholar's beret"
+	desc = "A flat-crowned beret of deep violet wool, banded in pale silver, with a silver tassel hanging at the back."
+	icon_state = "scholar_beret"
+	item_state = "scholar_beret"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sewrepair = TRUE
+
+/obj/item/clothing/suit/roguetown/shirt/undershirt/donator_scholar_top
+	name = "scholar's blouse and corset"
+	desc = "A white blouse with elbow-length sleeves and a violet bow at the throat, laced under a black corset threaded with silver. It is cut so close that the buttons look braced for the worst, and one has to wonder how anyone ever got into it."
+	icon_state = "scholar_top"
+	item_state = "scholar_top"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
+
+/obj/item/storage/belt/rogue/leather/donator_scholar_skirt
+	name = "scholar's skirt"
+	desc = "A close-cut black skirt, belted at the waist with a narrow band of violet."
+	icon_state = "scholar_skirt"
+	item_state = "scholar_skirt"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/clothing/gloves/roguetown/fingerless/donator_scholar_gloves
+	name = "scholar's gloves"
+	desc = "Snug violet gloves that fit close to the hand."
+	icon_state = "scholar_gloves"
+	item_state = "scholar_gloves"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+
+/obj/item/clothing/shoes/roguetown/boots/leather/donator_scholar_boots
+	name = "scholar's boots"
+	desc = "Violet boots with silver at the cuff and a black toe cap."
+	icon_state = "scholar_boots"
+	item_state = "scholar_boots"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
 // Strudle
 /obj/item/clothing/cloak/tabard/stabard/surcoat/sofiavest
 	name = "grenzelhoftian mages vest"
@@ -2010,6 +2054,54 @@
 	item_state = "gildedsallet_visor"
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/rogueweapon/sword/sabre/tribute
+	name = "'Tribute'"
+	desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
+	The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
+	<br><br> \
+	This is accompanied by a strange crimson gem embedded in the handle of the blade, setting forth a red, shimmering light upon reflection."
+	icon_state = "tribute_sabre"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "tribute_sabre"
+	bigboy = TRUE
+	inhand_x_dimension = 64
+	inhand_y_dimension = 64
+	var/unpossessed_desc
+
+/obj/item/rogueweapon/sword/sabre/tribute/Initialize(mapload)
+	. = ..()
+	RegisterSignal(src, COMSIG_COMPONENT_ADDED, PROC_REF(on_component_added))
+	RegisterSignal(src, COMSIG_COMPONENT_REMOVING, PROC_REF(on_component_removing))
+
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/on_component_added(datum/source, datum/component/possessed_item/possession)
+	SIGNAL_HANDLER
+	if(istype(possession) && istype(possession.spirit, /mob/living/carbon/human/species/familiar/infernal))
+		set_sprite_state("[initial(icon_state)]_alt")
+		unpossessed_desc = desc
+		desc = "A sabre that has been crafted and refined with unmatched care; a testament to the skill and dedication of its maker. \
+		The word <i>'Tribute'</i> is inscribed along the fuller of the blade. The inscription itself written in a flowing, elegant script. \
+		<br><br> \
+		This is accompanied by a strange crimson gem embedded in the handle of the blade, setting forth a red, shimmering light upon reflection. \
+		When holding the blade you swear you can almost hear an odd whisper emenating from the gem itself. Like a low-toned whistle of the wind.."
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/on_component_removing(datum/source, datum/component/removed)
+	SIGNAL_HANDLER
+	if(!istype(removed, /datum/component/possessed_item))
+		return
+	set_sprite_state(null)
+	if(unpossessed_desc)
+		desc = unpossessed_desc
+		unpossessed_desc = null
+
+/obj/item/rogueweapon/sword/sabre/tribute/proc/set_sprite_state(new_state)
+	override_state = new_state
+	icon_state = "[new_state || initial(icon_state)]"
+	update_transform()
+	if(ismob(loc))
+		var/mob/holder = loc
+		holder.regenerate_icons()
 
 // Bigfoot
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/gilded
@@ -2170,6 +2262,62 @@
 	block2add = FOV_BEHIND
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+
+/obj/item/rogueweapon/shovel/zoe_silence
+	name = "Silence"
+	desc = "This relic, bestowed on the Order of the Veiled Lady, is cold to the touch. Faint whispers of the lost and the damned can be heard in its presence, and an inscription on the handle reads the Order's motto: \"Rest to the Restless, Death to the Deathless\""
+	icon_state = "zoe_silence"
+	icon = 'icons/obj/items/donor_weapons_48.dmi'
+
+/obj/item/rogueweapon/shovel/zoe_silence/getonmobprop(tag)
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.4,
+"sx" = 0,
+"sy" = -10,
+"nx" = -6,
+"ny" = -8,
+"wx" = -9,
+"wy" = -8,
+"ex" = 5,
+"ey" = -11,
+"northabove" = 0,
+"southabove" = 1,
+"eastabove" = 1,
+"westabove" = 0,
+"nturn" = 195,
+"sturn" = -180,
+"wturn" = -90,
+"eturn" = 0,
+"nflip" = 0,
+"sflip" = 8,
+"wflip" = 8,
+"eflip" = 1)
+			if("wielded")
+				return list("shrink" = 0.5,
+"sx" = 6,
+"sy" = -7,
+"nx" = -8,
+"ny" = -5,
+"wx" = -6,
+"wy" = -3,
+"ex" = 6,
+"ey" = -5,
+"northabove" = 0,
+"southabove" = 1,
+"eastabove" = 1,
+"westabove" = 1,
+"nturn" = 225,
+"sturn" = -225,
+"wturn" = -45,
+"eturn" = -45,
+"nflip" = 0,
+"sflip" = 8,
+"wflip" = 8,
+"eflip" = 1)
+			if("onbelt")
+				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 // DasFox
 /obj/item/rogueweapon/spear/lance/dasfox
@@ -3357,6 +3505,17 @@
 	grid_height = 64
 	grid_width = 64
 	bigboy = TRUE
+
+/obj/item/clothing/suit/roguetown/armor/leather/druid/kade
+	name = "shortened druidic robes"
+	desc = "A set of armor, more akin to robes than anything. Layers of bark, cloth, branches, and leather coat the body, as is traditional. Though, these appear to be more personalized to fit a user seeking more mobility and less restriction on the body."
+	icon_state = "kadedruidarmor"
+	item_state = "kadedruidarmor"
+	icon = 'icons/clothing/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	flags_inv = null
+
 
 // Racobio
 /obj/item/rogueweapon/woodstaff/implement/racobio
@@ -5638,3 +5797,4 @@
 	icon_state = "litepurple_longsword"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "litepurple_longsword"
+

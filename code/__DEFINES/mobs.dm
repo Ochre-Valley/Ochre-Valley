@@ -645,6 +645,7 @@
 #define SKIN_COLOR_VELOTHEL "87a665"
 #define SKIN_COLOR_XIR "dbb189"
 #define SKIN_COLOR_ESSE "886537"
+#define SKIN_COLOR_SAPHYRA "332e81"
 
 //Caustic edit
 #define SKIN_COLOR_SEEKER "6e5d50"

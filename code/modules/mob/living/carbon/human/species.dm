@@ -728,7 +728,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 #ifdef MATURESERVER
 		if(H.dna.species.hairyness)
 			var/mutable_appearance/bodyhair_overlay = mutable_appearance(H.dna.species.get_limbs_icon(H), "[H.dna.species.hairyness]", -BODY_LAYER)
-			bodyhair_overlay.color = "#" + H.hair_color
+			var/hairycolor = H.get_hair_color()
+			bodyhair_overlay.color = hairycolor
 			standing += bodyhair_overlay
 #endif
 
@@ -1128,12 +1129,16 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	if(H.nutrition > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 		var/hunger_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE)) // default hunger rate has proven way too high for hemophages
+			hunger_rate *= 0.7
 		if(!H.mind || world.time < H.time_of_last_move + 10 MINUTES)
 			H.adjust_nutrition(-hunger_rate)
 
 	if(H.hydration > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 
 		var/hydration_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE))
+			hydration_rate *= 0.7
 		if(!H.mind || world.time < H.time_of_last_move + 10 MINUTES)
 			H.adjust_hydration(-hydration_rate)
 
@@ -1430,6 +1435,12 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		if(!affecting)
 			to_chat(user, span_warning("Unfortunately, there's nothing there."))
 			return 0
+
+		var/datum/status_effect/buff/clash/limbguard/LG = target.has_status_effect(/datum/status_effect/buff/clash/limbguard)
+		if(LG)
+			if(LG.protected_zone == selzone && LG.is_active)    // We "missed" into limbguard's protected zone.
+				LG.process_touch(target, user, target)
+				return
 
 		if(!target.lying_attack_check(user))
 			return 0

@@ -143,6 +143,14 @@
 	if(mob_effect)
 		owner.clear_overhead_indicator(mob_effect, mob_effect_layer)
 
+/datum/status_effect/proc/renew_mob_effect()
+	if(!mob_effect_icon_state || !owner || duration == -1)
+		return
+	if(mob_effect)
+		owner.clear_overhead_indicator(mob_effect, mob_effect_layer)
+	mob_effect = owner.play_overhead_indicator_flick(mob_effect_icon, mob_effect_icon_state, max(1, duration - world.time - 1), mob_effect_layer, null, mob_effect_offset_y, mob_effect_offset_x)
+	mob_effect.plane = ABOVE_LIGHTING_PLANE
+
 // OV Edit Start
 /datum/status_effect/proc/can_remove_status_effect()
 	return TRUE

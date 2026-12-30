@@ -2086,6 +2086,14 @@
 		/obj/item/natural/cloth = 1
 	)
 
+/datum/crafting_recipe/roguetown/structure/easel
+	name = "easel"
+	category = "Misc"
+	result = /obj/structure/easel
+	reqs = list(/obj/item/natural/wood/plank = 2)
+	verbage_simple = "construct"
+	verbage = "constructs"
+
 //OV edit
 /datum/crafting_recipe/roguetown/structure/bookcase
 	name = "bookcase"
