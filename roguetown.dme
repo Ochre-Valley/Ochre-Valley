@@ -4338,7 +4338,6 @@
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\human_defines.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\update_icons.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\doppel_surgery.dm"
-#include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\drider_drow.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\legendary_beasts.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\legendary_mages.dm"
 #include "modular_ochrevalley\code\modules\mob\living\carbon\human\npc\legendary_npcs.dm"

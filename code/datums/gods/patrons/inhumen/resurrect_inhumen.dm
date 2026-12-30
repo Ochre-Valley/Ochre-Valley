@@ -128,7 +128,7 @@
 	target.mind.remove_antag_datum(/datum/antagonist/zombie)
 	target.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)
 	target.apply_status_effect(/datum/status_effect/debuff/revived)
-	addtimer(CALLBACK(target, GLOBAL_PROC_REF(deathmark), target), DEATHMARK_GRACE_PERIOD)
+	//addtimer(CALLBACK(target, GLOBAL_PROC_REF(deathmark), target), DEATHMARK_GRACE_PERIOD) //OV EDIT - No Deathmarks
 
 	// any additional flavortext goes here
 	if(choice == "Waiver")

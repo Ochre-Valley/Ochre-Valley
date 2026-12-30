@@ -531,9 +531,6 @@
 // AMMO AND LOADING HARDWARE
 // ------------
 
-/obj/item/powderflask
-	icon = 'icons/roguetown/weapons/ammo.dmi'
-
 /obj/item/quiver/bulletpouch
 	max_storage = 18 //slightly higher than crossbow, but you must juggle slots with this and a powderflask
 
