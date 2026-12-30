@@ -7,7 +7,6 @@
 	var/weight = 137					// Weight for mobs for weightgain system
 	var/weight_gain = 1 				// How fast you gain weight
 	var/weight_loss = 0.5 				// How fast you lose weight
-	var/vore_egg_type = "egg" 			// Default egg type.	// Only used for creatures that have the xenochimera regen ability, so far.
 	var/metabolism = 0.0015
 	var/no_vore = FALSE					// If the character/mob can vore.
 	var/restrict_vore_ventcrawl = FALSE // Self explanatory
@@ -547,7 +546,7 @@
 			return
 		//Actual escaping
 		absorbed = FALSE	//Make sure we're not absorbed
-		muffled = FALSE		//Removes Muffling
+		// muffled = FALSE		//Removes Muffling
 		forceMove(get_turf(src)) //Just move me up to the turf, let's not cascade through bellies, there's been a problem, let's just leave.
 		SetSleeping(0) //Wake up instantly if asleep
 		/*for(var/mob/living/simple_animal/SA in range(10)) //Commented out Simplemob stuff for now, just to get the rest working
@@ -1569,7 +1568,7 @@
 			return
 
 		absorbed = FALSE
-		muffled = FALSE
+		// muffled = FALSE
 		clear_fullscreen("belly")
 		clear_fullscreen(ATOM_BELLY_FULLSCREEN)
 		stop_sound_channel(CHANNEL_PREYLOOP)

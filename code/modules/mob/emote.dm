@@ -3,7 +3,8 @@
 	// OV Edit Start
 	if(QDELETED(src)) //potential bugfixing?
 		return
-
+	if(isobserver(loc)) // don't make emotes when you're "dead"...
+		return
 	if(intentional && !custom_me && isliving(src))
 		var/mob/living/living_user = src
 		if(living_user.IsPetrified() && living_user.get_message_origin() == living_user)

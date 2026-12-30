@@ -20,8 +20,6 @@
 	var/vore_sound = "Gulp"					// Sound when ingesting someone
 	var/vore_verb = "ingest"				// Verb for eating with this in messages
 	var/release_verb = "expels"				// Verb for releasing something from a stomach
-	var/human_prey_swallow_time = 100		// Time in deciseconds to swallow /mob/living/carbon/human
-	var/nonhuman_prey_swallow_time = 30		// Time in deciseconds to swallow anything else
 	var/nutrition_percent = 100				// Nutritional percentage per tick in digestion mode
 	var/digest_max = 36						// maximum total damage across all types
 	var/digest_brute = 0.5					// Brute damage per tick in digestion mode
@@ -54,9 +52,7 @@
 	var/fancy_vore = FALSE					// Using the new sounds?
 	var/is_wet = TRUE						// Is this belly's insides made of slimy parts?
 	var/wet_loop = TRUE						// Does the belly have a fleshy loop playing?
-	var/obj/item/storage/vore_egg/ownegg	// Is this belly creating an egg?
-	var/egg_type = "Egg"					// Default egg type and path.
-	var/egg_path = /obj/item/storage/vore_egg
+	var/egg_type = "Egg"					// Default egg type in GLOB.tf_vore_egg_types
 	var/egg_name = null						// Custom egg name
 	var/egg_size = 0						// Custom egg size
 	var/list/list/emote_lists = list()			// Idle emotes that happen on their own, depending on the bellymode. Contains lists of strings indexed by bellymode
@@ -131,7 +127,22 @@
 	//Actual full digest modes
 	var/tmp/static/list/digest_modes = list(DM_HOLD,DM_DIGEST,DM_ABSORB,DM_DRAIN,DM_SELECT,DM_UNABSORB,DM_HEAL,DM_SHRINK,DM_GROW,DM_SIZE_STEAL,DM_EGG)
 	//Digest mode addon flags
-	var/tmp/static/list/mode_flag_list = list("Numbing" = DM_FLAG_NUMBING, "Stripping" = DM_FLAG_STRIPPING, "Leave Remains" = DM_FLAG_LEAVEREMAINS, "Muffles" = DM_FLAG_THICKBELLY, "Affect Worn Items" = DM_FLAG_AFFECTWORN, "Complete Absorb" = DM_FLAG_FORCEPSAY, "Spare Prosthetics" = DM_FLAG_SPARELIMB, "Slow Body Digestion" = DM_FLAG_SLOWBODY, "Muffle Items" = DM_FLAG_MUFFLEITEMS, "TURBO MODE" = DM_FLAG_TURBOMODE, "Absorbed Prey Can Devour" = DM_FLAG_ABSORBEDVORE, "Makes Prey Wet" = DM_FLAG_WETTENS, "Strip Digest" = DM_FLAG_STRIP_DIGEST, "Lewd Struggles" = DM_FLAG_LEWD_STRUGGLES, "Mana Drain" = DM_FLAG_MANA_DRAIN) //OV EDIT
+	var/tmp/static/list/mode_flag_list = list(
+		"Numbing" = DM_FLAG_NUMBING,
+		"Stripping" = DM_FLAG_STRIPPING,
+		"Leave Remains" = DM_FLAG_LEAVEREMAINS,
+		// "Muffles" = DM_FLAG_THICKBELLY,
+		"Affect Worn Items" = DM_FLAG_AFFECTWORN,
+		// "Complete Absorb" = DM_FLAG_FORCEPSAY,
+		"Spare Prosthetics" = DM_FLAG_SPARELIMB,
+		"Slow Body Digestion" = DM_FLAG_SLOWBODY,
+		// "Muffle Items" = DM_FLAG_MUFFLEITEMS,
+		"TURBO MODE" = DM_FLAG_TURBOMODE,
+		"Absorbed Prey Can Devour" = DM_FLAG_ABSORBEDVORE,
+		"Makes Prey Wet" = DM_FLAG_WETTENS,
+		"Strip Digest" = DM_FLAG_STRIP_DIGEST,
+		"Lewd Struggles" = DM_FLAG_LEWD_STRUGGLES,
+		"Mana Drain" = DM_FLAG_MANA_DRAIN)
 	//Item related modes
 	var/tmp/static/list/item_digest_modes = list(IM_HOLD,IM_DIGEST_FOOD,IM_DIGEST,IM_DIGEST_PARALLEL,IM_SMELTING)
 	//drain modes
@@ -328,9 +339,6 @@
 	"vore_sound",
 	"vore_verb",
 	"release_verb",
-	"human_prey_swallow_time",
-	"nonhuman_prey_swallow_time",
-	"emote_time",
 	"nutrition_percent",
 	"digest_brute",
 	"digest_burn",
@@ -466,9 +474,6 @@
 	"absorbed_multiplier",
 	"count_liquid_for_sprite",
 	"liquid_multiplier",
-	"undergarment_chosen",
-	"undergarment_if_none",
-	"undergarment_color",
 	"autotransferchance",
 	"autotransferwait",
 	"autotransferlocation",
@@ -766,13 +771,13 @@
 	if (!(M in contents))
 		return 0 // They weren't in this belly anyway
 
-	for(var/mob/living/L in M.contents)
-		L.muffled = FALSE
-		L.forced_psay = FALSE
+	// for(var/mob/living/L in M.contents)
+	// 	L.muffled = FALSE
+	// 	L.forced_psay = FALSE
 
-	for(var/obj/item/holder/H in M.contents)
-		H.held_mob.muffled = FALSE
-		H.held_mob.forced_psay = FALSE
+	// for(var/obj/item/holder/H in M.contents)
+	// 	H.held_mob.muffled = FALSE
+	// 	H.held_mob.forced_psay = FALSE
 
 	if(isliving(M))
 		var/mob/living/slip = M
@@ -787,8 +792,8 @@
 		var/mob/living/OW = owner
 		if(ML.client)
 			ML.stop_sound_channel(CHANNEL_PREYLOOP) //Stop the internal loop, it'll restart if the isbelly check on next tick anyway
-		if(ML.muffled)
-			ML.muffled = FALSE
+		// if(ML.muffled)
+		// 	ML.muffled = FALSE
 		/*if(ML.forced_psay)
 			ML.forced_psay = FALSE*/
 		if(ML.absorbed)
@@ -932,65 +937,35 @@
 
 	//Incase they have the loop going, let's double check to stop it.
 	M.stop_sound_channel(CHANNEL_PREYLOOP)
-	// OV Edit Start
 	if(M.IsPetrified())
 		M.petrification_statue_death("digested", owner)
-	// OV Edit End
 	M.set_light(0)
-	// Delete the digested mob
-	// Changed qdel to a forceMove to allow reforming, and... handled robots special.
-	/*if(isrobot(M))
-		var/mob/living/silicon/robot/R = M
-		if(R.mmi && R.mind && R.mmi.brainmob)
-			if((R.soulcatcher_pref_flags & SOULCATCHER_ALLOW_CAPTURE) && owner.soulgem && owner.soulgem.flag_check(SOULGEM_ACTIVE | NIF_SC_CATCHING_OTHERS, TRUE))
-				owner.soulgem.catch_mob(R, R.name)
-			else
-				R.mmi.loc = src
-				items_preserved += R.mmi
-				var/obj/item/robot_module/MB = locate() in R.contents
-				if(MB)
-					R.mmi.brainmob.languages = MB.original_languages
-				else
-					R.mmi.brainmob.languages = R.languages
-				R.mmi.brainmob.remove_language(LANGUAGE_ROBOT_TALK)
-				hasMMI = R.mmi
-				M.mind.transfer_to(hasMMI.brainmob)
-				R.mmi = null
-		else if(!R.shell) // Shells don't have brainmobs in their MMIs.
-			to_chat(R, span_danger("Oops! Something went very wrong, your MMI was unable to receive your mind. You have been ghosted. Please make a bug report so we can fix this bug."))
-		if(R.shell) // Let the standard procedure for shells handle this.
-			qdel(R)
-			return
 
-	if(istype(hasMMI))
-		hasMMI.body_backup = M
-		M.enabled = FALSE
-		M.forceMove(hasMMI)
-	else*/
-	//OV edit
 	SEND_SIGNAL(M, COMSIG_LIVING_DEATH, FALSE) //Should smooth some things out, especially with summons and other things that take you out of your body.
+	SEND_SIGNAL(M, COMSIG_MOB_DIGESTION_DEATH, src, owner)
 	M.reset_view(null)
+	M.clear_fullscreen("belly")
+	M.previewing_belly = null
+
 	var/sfx
 	if(!fancy_vore)
 		sfx = sound(get_sfx("classic_death_sounds"))
 	else
 		sfx = sound(get_sfx("fancy_death_prey"))
+
+	playsound(src, sfx, vary = 1, vol = 75, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, pref_toggle = "digestion_noises")
+
 	var/mob/dead/observer/G = M.ghostize(TRUE) // Make sure they're out, so we can copy attack logs and such.
 	if(G)
 		G.forceMove(owner)
 		G.vore_death = TRUE //OV ADD
+		M.forceMove(G)
 		if(G.client && G.client.prefs.digestion_noises)
 			SEND_SOUND(G, sfx)
-	M.clear_fullscreen("belly")
-	M.previewing_belly = null
-	M.x = 1
-	M.y = 1
-	M.z = 1
-	M.alpha = 0
+	else
+		qdel(M)
+
 	owner.handle_belly_update()
-	playsound(src, sfx, vary = 1, vol = 75, falloff = VORE_SOUND_FALLOFF, frequency = noise_freq, pref_toggle = "digestion_noises")
-	SEND_SIGNAL(M, COMSIG_MOB_DIGESTION_DEATH, src, owner)
-	//OV edit end
 
 // Handle a mob being absorbed
 /obj/belly/proc/absorb_living(mob/living/M)
@@ -1264,7 +1239,7 @@
 		if(blacklist & autotransfer_flags_list_items["Trash"])
 			if(istype(prey, /obj/item/trash)) return FALSE
 		if(blacklist & autotransfer_flags_list_items["Eggs"])
-			if(istype(prey, /obj/item/storage/vore_egg)) return FALSE
+			if(istype(prey, /obj/item/vore_egg)) return FALSE
 		/*if(blacklist & autotransfer_flags_list_items["Remains"])
 			if(istype(prey, /obj/item/digestion_remains)) return FALSE*/
 		if(blacklist & autotransfer_flags_list_items["Indigestible Items"])
@@ -1285,7 +1260,7 @@
 		if(whitelist & autotransfer_flags_list_items["Trash"])
 			if(istype(prey, /obj/item/trash)) return TRUE
 		if(whitelist & autotransfer_flags_list_items["Eggs"])
-			if(istype(prey, /obj/item/storage/vore_egg)) return TRUE
+			if(istype(prey, /obj/item/vore_egg)) return TRUE
 		/*if(whitelist & autotransfer_flags_list_items["Remains"])
 			if(istype(prey, /obj/item/digestion_remains)) return TRUE*/
 		if(whitelist & autotransfer_flags_list_items["Indigestible Items"])
@@ -1316,8 +1291,6 @@
 	dupe.vore_sound = vore_sound
 	dupe.vore_verb = vore_verb
 	dupe.release_verb = release_verb
-	dupe.human_prey_swallow_time = human_prey_swallow_time
-	dupe.nonhuman_prey_swallow_time = nonhuman_prey_swallow_time
 	dupe.emote_time = emote_time
 	dupe.nutrition_percent = nutrition_percent
 	dupe.digest_brute = digest_brute
