@@ -204,10 +204,13 @@
 /obj/item/ammo_casing/caseless/rogue/bullet
 	name = "arquebus shot"
 	desc = "A small iron sphere to be fired from a gun."
+	projectile_type = /obj/projectile/bullet/reusable/bullet
+	caliber = "musketball"
 	icon = 'modular_ochrevalley/icons/roguetown/weapons/ammo.dmi'
 	icon_state = "ironshot"
 	dropshrink = 0.6
 	possible_item_intents = list(/datum/intent/use)
+	max_integrity = 0.1
 
 /obj/item/ammo_casing/caseless/rogue/bullet/bronze
 	name = "bronze arquebus shot"
