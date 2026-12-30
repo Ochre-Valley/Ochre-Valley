@@ -48,6 +48,12 @@
 	allowed_taur_types = list(
 		/obj/item/bodypart/taur/spider,
 		/obj/item/bodypart/taur/wasp,
+		/obj/item/bodypart/taur/spidergiantcolorable, // OV Add
+		/obj/item/bodypart/taur/spidercarrier, // OV Add
+		/obj/item/bodypart/taur/spiderphorogenic, // OV Add
+		/obj/item/bodypart/taur/spidervoltaic, // OV Add
+		/obj/item/bodypart/taur/spiderfrost, // OV Add
+		/obj/item/bodypart/taur/spiderant, // OV Add
 	)
 	default_features = MANDATORY_FEATURE_LIST
 	use_skintones = TRUE

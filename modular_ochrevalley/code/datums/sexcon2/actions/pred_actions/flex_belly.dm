@@ -30,6 +30,8 @@
 			prey_effect = "compressing"
 		if(SEX_FORCE_EXTREME)
 			prey_effect = "crushing"
+		if(SEX_FORCE_DANGEROUS)
+			prey_effect = "pulverising"
 	user.visible_message(sex_session.spanify_force("[user] [sex_session.get_generic_force_adjective(do_subtle)] tightens up [user.p_their()] own [belly_name], [prey_effect] [target] within..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
 /datum/sex_action/vore/flex/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -45,6 +47,8 @@
 			pain_level = 2
 		if(SEX_FORCE_EXTREME)
 			pain_level = 10
+		if(SEX_FORCE_DANGEROUS)
+			pain_level = 15
 
 	sex_session.perform_sex_action(user, 1, 0, TRUE, sex_session.speed, sex_session.force)
 	if(target.digest_pain)
@@ -53,6 +57,10 @@
 		sex_session.perform_sex_action(target, 0, 0, FALSE, sex_session.speed, sex_session.force)
 
 	sex_session.handle_passive_ejaculation(target)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_CHEST, 0)
+	//OV EDIT END
 
 /datum/sex_action/vore/flex/handle_climax_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)

@@ -66,6 +66,10 @@
 		var/target_pleasure = is_knotting ? 14 : 9
 		sex_session.perform_sex_action(target, 2.4, target_pleasure, FALSE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_GROIN, 0)
+	//OV EDIT END
 
 /datum/sex_action/sex/anal/handle_climax_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)
@@ -127,6 +131,10 @@
 		var/target_pleasure = is_knotting ? 18 : 14
 		sex_session.perform_sex_action(target, 2.4, target_pleasure, FALSE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_GROIN, 0)
+	//OV EDIT END
 
 /datum/sex_action/sex/anal/double/get_finish_message(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	var/datum/sex_session/sex_session = get_sex_session(user, target)

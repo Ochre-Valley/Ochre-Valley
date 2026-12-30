@@ -55,6 +55,11 @@
 	sex_session.perform_sex_action(target, arousal_amt, pain_amt, TRUE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
 
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_GROIN, 0)
+	//OV EDIT END
+
 	// Soreness messaging depending on force
 	if(force >= SEX_FORCE_HIGH)
 		to_chat(target, span_warning("Your butt is starting to feel sore from the spanking!"))
