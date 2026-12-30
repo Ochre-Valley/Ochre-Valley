@@ -77,6 +77,7 @@
 	// Handle expiration and accumulate our new stress status in the same operation
 	if (!client) // no reason to fire stress at all on npcs
 		return
+	update_glorious_sunlight()
 	if (stat != CONSCIOUS) // oblivion preserves our stress, for better or worse. (read: life optimizations weewoo)
 		return
 	var/new_stress = 0
@@ -180,6 +181,12 @@
 
 	oldstress = new_stress
 	update_stress_visual(new_stress)
+
+/mob/living/carbon/proc/update_glorious_sunlight()
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_2"))
+		add_stress(/datum/stressevent/glorious_sunlight)
+	else
+		remove_stress(/datum/stressevent/glorious_sunlight)
 
 /mob/living/carbon/proc/update_stress_visual(new_stress)
 	if(!client)

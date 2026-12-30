@@ -153,7 +153,7 @@
 //OV ADD END
 
 /datum/sprite_accessory/breasts
-	icon = 'icons/mob/sprite_accessory/genitals/breasts_ccoriginal.dmi'
+	icon = 'icons/mob/sprite_accessory/genitals/breasts_ccoriginal.dmi' //OV EDIT - Custom Base Breasts, AP File moved to genitals_cc as part of Breasts (AP)
 	color_key_name = "Breasts"
 	//Caustic Edit, our chests run off different layers than default
 	relevant_layers = list(BODY_BEHIND_LAYER, BREASTS_LAYER) //OV EDIT - Genitals adjustments src. Caustic - Replace BODY_FRONTEST_LAYER

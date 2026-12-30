@@ -611,9 +611,9 @@
 	color = "#772C48"
 	quality = DRINK_GOOD
 
-//Avar boozes
+//Aavnr boozes
 
-/datum/reagent/consumable/ethanol/avarmead
+/datum/reagent/consumable/ethanol/aavnrmead
 	drink_type = DRINKTYPE_MEAD
 	name = "Zögiin bal"
 	description = "It was after a failed Gronnite raid that steppemen from the northern border figured they can make their own mead. Their version is oddly spicy, from the heath flowers."//OV Edit
@@ -622,7 +622,7 @@
 	color = "#e0a400"
 	quality = DRINK_GOOD
 
-/datum/reagent/consumable/ethanol/avarrice
+/datum/reagent/consumable/ethanol/aavnrrice
 	drink_type = DRINKTYPE_RICEWINE
 	name = "Makkolir"
 	description = "A rice wine from the coasts and lake regions of Avar. Don't ask a steppeman who made it first, you will hear the same answer all the time."//OV Edit
@@ -631,7 +631,7 @@
 	color = "#ddcbc9"
 	quality = DRINK_GOOD
 
-/datum/reagent/consumable/ethanol/saigamilk //No way, kumys from avar!!!
+/datum/reagent/consumable/ethanol/saigamilk //No way, kumys from aavnr!!!
 	name = "Bökhiin Arkhi"
 	description = "The nomadic peoples of Avar figured there must be a way to preserve their favoured mount's milk. Many foreigners claim they're still looking for one."//OV Edit
 	boozepwr = 15

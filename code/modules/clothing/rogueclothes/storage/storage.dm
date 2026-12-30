@@ -93,7 +93,7 @@
 /obj/item/storage/belt/rogue/leather/battleskirt/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -147,7 +147,7 @@
 /obj/item/storage/belt/rogue/leather/battleskirt/loincloth/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -217,6 +217,9 @@
 	desc = "A pliable sash made of wool meant to wrap tightly around the waist, especially popular with travellers who wear loose shirts."
 	icon_state = "clothsash"
 	item_state = "clothsash"
+
+/obj/item/storage/backpack/rogue
+	abstract_type = /obj/item/storage/backpack/rogue
 
 /obj/item/storage/backpack/rogue/satchel
 	name = "satchel"

@@ -1444,7 +1444,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		var/base_intdamfactor = user.used_intent?.intent_intdamage_factor
 		if(isnum(base_intdamfactor))
 			base_intdamfactor *= glove_intdamfactor_mult
-		var/armor_block = target.run_armor_check(selzone, "blunt", armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
+		var/armor_block = target.run_armor_check(selzone, user.used_intent.item_d_type, armor_penetration = PEN_NONE, blade_dulling = user.used_intent.blade_class, damage = damage, intdamfactor = base_intdamfactor)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
@@ -2129,10 +2129,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)	//Apply blood
 					if(H.wear_mask)
 						H.wear_mask.add_mob_blood(H)
-						H.update_inv_wear_mask()
 					if(H.head)
 						H.head.add_mob_blood(H)
-						H.update_inv_head()
 					if(H.glasses && prob(33))
 						H.glasses.add_mob_blood(H)
 
@@ -2145,13 +2143,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				if(bloody)
 					if(H.wear_armor)
 						H.wear_armor.add_mob_blood(H)
-						H.update_inv_armor()
 					if(H.wear_shirt)
 						H.wear_shirt.add_mob_blood(H)
-						H.update_inv_shirt()
 					if(H.wear_pants)
 						H.wear_pants.add_mob_blood(H)
-						H.update_inv_pants()
 
 		if(Iforce > 10 || Iforce >= 5 && prob(Iforce))
 			H.forcesay(GLOB.hit_appends)	//forcesay checks stat already.
