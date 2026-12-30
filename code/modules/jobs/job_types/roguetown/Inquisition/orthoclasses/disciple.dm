@@ -10,7 +10,8 @@
 		/datum/class_choice/disciple_weapon,
 	)
 	traits_applied = list(
-		TRAIT_CIVILIZEDBARBARIAN
+		TRAIT_CIVILIZEDBARBARIAN,
+		TRAIT_RITUALIST // OV EDIT
 	)
 	subclass_stats = list(
 		STATKEY_STR = 3,
@@ -54,6 +55,7 @@
 	shirt = /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/body/disciple //A heavy gambeson.
 	backpack_contents = list(
 		/obj/item/roguekey/inquisitionmanor = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/paper/inqslip/arrival/ortho = 1
 		)
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded

@@ -53,6 +53,7 @@
 		TRAIT_SILVER_BLESSED,
 		TRAIT_INQUISITION,
 		TRAIT_PERFECT_TRACKER,
+		TRAIT_RITUALIST, // OV EDIT
 		TRAIT_PURITAN
 		)
 	subclass_stats = list(
@@ -110,6 +111,7 @@
 		/obj/item/grapplinghook = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/rich = 1,
 		/obj/item/paper/inqslip/arrival/inq = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/rogueweapon/scabbard/sheath/noble = 1
 		)
 	if(H.pronouns == HE_HIM || H.pronouns == THEY_THEM)
@@ -209,6 +211,7 @@
 		TRAIT_INQUISITION,
 		TRAIT_PURITAN,
 		TRAIT_PERFECT_TRACKER,
+		TRAIT_RITUALIST, // OV EDIT
 		)
 	subclass_stats = list(
 		STATKEY_CON = 3,
@@ -257,6 +260,7 @@
 		/obj/item/natural/inqfeather = 1,
 		/obj/item/rogueweapon/scabbard/sheath/noble = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/psy/heavy = 1,
+		/obj/item/ritechalk = 1, // OV EDIT
 		/obj/item/clothing/ring/signet/psy = 1
 		)
 	if(H.pronouns == HE_HIM || H.pronouns == THEY_THEM)
