@@ -5,14 +5,14 @@
 	name = "Half-Kin"
 	id = "demihuman"
 	race_titles = list(
-		"Half-Bat", "Half-Bauson", "Half-Bear", "Half-Bee", "Half-Bird", "Half-Boar", "Half-Bull",
+		"Half-Axian", "Half-Bat", "Half-Bauson", "Half-Bear", "Half-Bee", "Half-Bird", "Half-Boar", "Half-Bull",//OV Edit - Add Half-Axian
 		"Half-Cabbit", "Half-Cat", "Half-Cow", "Half-Coyote", "Half-Deer", "Half-Dog",
-		"Half-Donkey", "Half-Drakian", "Half-Frog", "Half-Goat", "Half-Hare", "Half-Horse",
+		"Half-Donkey", "Half-Drakian", "Half-Fluvian", "Half-Frog", "Half-Goat", "Half-Hare", "Half-Harpy", "Half-Horse",//OV Edit - Add Half-Fluvian, Half-Harpy
 		"Half-Hyena", "Half-Insect", "Half-Jackal", "Half-Leopard", "Half-Lion",
-		"Half-Lizard", "Half-Lynx", "Half-Monkey", "Half-Moose",
+		"Half-Lizard", "Half-Lupian", "Half-Lynx", "Half-Monkey", "Half-Moose",//OV Edit - Add Half-Lupian
 		"Half-Otter", "Half-Panda", "Half-Panther", "Half-Pig", "Half-Possum",
 		"Half-Rakun", "Half-Rous", "Half-Saiga", "Half-Seal", "Half-Sheep",
-		"Half-Spider", "Half-Tiger", "Half-Venard", "Half-Volf", "Half-Zad",
+		"Half-Spider", "Half-Tabaxi", "Half-Tiger", "Half-Venard", "Half-Venardine", "Half-Verminfolk", "Half-Volf", "Half-Zad", "Half-Zard",//OV Edit - Add Half-Tabaxi, Half-Venardine, Half-Verminfolk, Half-Zard
 	)
 	is_subrace = TRUE
 	origin_default = /datum/virtue/origin/grenzelhoft
