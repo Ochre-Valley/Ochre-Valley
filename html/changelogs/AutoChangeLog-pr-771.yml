@@ -1,5 +1,0 @@
-author: "DunnBunV"
-delete-after: True
-changes:
-  - bugfix: "Virtues in the extra virtue slot now count for quirks that want specific virtues to work"
-  - bugfix: "Armbrustschutze mercs spawn with a powder kit if they pick a gun, the spare bullet pouch is now back to your stash."
