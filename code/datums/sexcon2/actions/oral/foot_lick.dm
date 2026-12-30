@@ -61,3 +61,8 @@
 	var/datum/sex_session/sex_session = get_sex_session(user, target)
 	var/do_subtle = sex_session.doing_subtly
 	user.make_sucking_noise(do_subtle)
+
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_L_FOOT, 0)
+	//OV EDIT END

@@ -64,3 +64,8 @@
 
 	sex_session.perform_sex_action(target, 1, 2, TRUE, sex_session.speed, sex_session.force)
 	sex_session.handle_passive_ejaculation(target)
+
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, BODY_ZONE_PRECISE_MOUTH, 3)
+	//OV EDIT END

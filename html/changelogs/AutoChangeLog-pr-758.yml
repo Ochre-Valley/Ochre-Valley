@@ -1,0 +1,6 @@
+author: "Dunn"
+delete-after: True
+changes:
+  - rscadd: "Added Dishonest Politics - the usual examines that indicate your political faction will now show the other person's faction when possible. The announcement about which faction is in ascendance if you claim power will ignore this, however."
+  - rscadd: "Added Heavy Drinker - alcoholic drinks only get half of their usual booze power - it takes more swigs of a bottle to maintain a drunken state, but it takes more drinks to actually start killing you."
+  - rscadd: "Teetotaler - alcoholic drinks get double of their usual booze power - it takes less swigs of a bottle to get drunk, but it's easier to start inflicting harm with drinks if you're not careful."
