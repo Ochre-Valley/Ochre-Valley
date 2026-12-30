@@ -47,6 +47,12 @@
 		/obj/item/bodypart/taur/sloog, //OV ADD
 		/obj/item/bodypart/taur/noodle, // OV ADD
 		/obj/item/bodypart/taur/saiga, //OV ADD
+		/obj/item/bodypart/taur/spidergiantcolorable, // OV Add
+		/obj/item/bodypart/taur/spidercarrier, // OV Add
+		/obj/item/bodypart/taur/spiderphorogenic, // OV Add
+		/obj/item/bodypart/taur/spidervoltaic, // OV Add
+		/obj/item/bodypart/taur/spiderfrost, // OV Add
+		/obj/item/bodypart/taur/spiderant, // OV Add
 	)
 	///Caustic edit end
 	default_features = MANDATORY_FEATURE_LIST
