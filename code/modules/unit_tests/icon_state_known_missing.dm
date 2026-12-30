@@ -373,4 +373,16 @@
 		/obj/structure/roguewindow/openclose/reinforced/brick,
 		/obj/structure/rune_ward,
 		/obj/structure/spawner,
+		//OV ADD START
+		/obj/item/soap/bath/invisible,
+		/obj/item/organ/ears/harpy,
+		/obj/item/organ/vocal_cords,
+		/obj/item/organ/belly,
+		/obj/item/organ/butt,
+		/obj/item/holder/micro,
+		/obj/structure/chair/sofa/left,
+		/obj/structure/chair/sofa/right,
+		/obj/structure/chair/sofa/corner,
+		/obj/structure/fluff/templedebris,
+		//OV ADD END
 	)
