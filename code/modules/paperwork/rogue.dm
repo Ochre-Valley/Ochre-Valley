@@ -341,7 +341,7 @@
 	if(sliptype != 2 && target != user)
 		to_chat(user, span_warning("This is meant to be signed by the holder."))
 		return
-	if(!target.get_bleed_rate())
+	if(!target.get_bleed_rate() && !HAS_TRAIT(user, TRAIT_IRONMAN)) /// OV edit, lets constructs sign slips
 		to_chat(user, span_warning("It must be signed in blood."))
 		return
 	if(sliptype == 1 && signee != target)
