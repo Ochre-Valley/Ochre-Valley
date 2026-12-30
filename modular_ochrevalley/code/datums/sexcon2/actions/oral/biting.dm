@@ -67,6 +67,8 @@
 			prey_effect = "chomps"
 		if(SEX_FORCE_EXTREME)
 			prey_effect = "mauls"
+		if(SEX_FORCE_DANGEROUS)
+			prey_effect = "savages"
 
 	user.visible_message(sex_session.spanify_force("[user] [sex_session.get_generic_force_adjective(do_subtle)] [prey_effect] [target]'s [body_part]..."), vision_distance = (do_subtle ? 1 : DEFAULT_MESSAGE_RANGE))
 
@@ -95,6 +97,13 @@
 		if(SEX_FORCE_EXTREME)
 			pleasure_level = 0
 			pain_level = 10
+		if(SEX_FORCE_EXTREME)
+			pleasure_level = 0
+			pain_level = 12
 
 	sex_session.perform_sex_action(target, pleasure_level, pain_level, TRUE, sex_session.speed, sex_session.force)
 	sex_session.perform_sex_action(user, 1, 0, TRUE, sex_session.speed, sex_session.force)
+	//OV EDIT - added dangerous damage handling
+	if(user.erp_damage && target.erp_damage && sex_session.force == SEX_FORCE_DANGEROUS)
+		handle_erp_damage(user, target, 1, user.zone_selected, 0)
+	//OV EDIT END
