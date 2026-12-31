@@ -12,6 +12,7 @@ import {
 import { type ReactNode, useEffect, useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackendStrict, useSharedState } from 'tgui/backend';
+import { APMarkdownRichTextInput } from 'tgui/components';
 import { gameDataAtom } from 'tgui/events/store';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
 import {
@@ -21,7 +22,6 @@ import {
   Image,
   Section,
   Stack,
-  TextArea,
 } from 'tgui-core/components';
 import type { AllPagesData, DescriptorData } from '../data';
 
@@ -844,15 +844,13 @@ const TextEditor = (props: {
       {afterWarning ? <Stack.Item>{afterWarning}</Stack.Item> : null}
 
       <Stack.Item>
-        <TextArea
-          fluid
+        <APMarkdownRichTextInput
           maxLength={maxLength}
           height={EDITOR_HEIGHT * (expanded ? 3 : 1)}
           value={input}
           className={
             unsaved ? 'PreferencesMenu__TextEditor__Unsaved' : undefined
           }
-          userMarkup={{ t: '|', b: '**', i: '*', '6': '^' }}
           onChange={onType}
         />
       </Stack.Item>

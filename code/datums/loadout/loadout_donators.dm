@@ -1572,3 +1572,8 @@
 	name = "Donator Kit - Sureiyā"
 	path = /obj/item/enchantingkit/limekatana
 	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/limerobes
+	name = "Donator Clothing - Yukata"
+	path = /obj/item/clothing/cloak/eastcloak2/limerobes
+	ckeywhitelist = list("limetease", "koruu")
