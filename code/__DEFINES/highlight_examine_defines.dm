@@ -63,7 +63,7 @@
 
 //OV EDIT
 // Xylix heretics
-#define HERESYDESC_FATES_CLOAK "A tabbard displaying xylixian fortune runes that are very much not in keeping with the beliefs of the ten, originating from the Cult of the Fates."
+#define HERESYDESC_FATES_CLOAK "A tabbard displaying xylixian fortune runes that are very much not in keeping with the beliefs of the ten, originating from the Cult of the Fates"
 //OV EDIT END
 
 /**
