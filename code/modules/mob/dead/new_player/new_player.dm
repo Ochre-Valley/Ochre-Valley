@@ -94,8 +94,11 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 					return
 				//OV ADD START
 				if(client.prefs.directory_pvp == "Unset")
-					to_chat(src, span_boldwarning("You need to set your PvP Opt-In Preference in order to play."))
-					return
+					if(client.is_localhost())
+						to_chat(src, span_greentext("Localhost is active, bypassing PVP pref requirement."))
+					else
+						to_chat(src, span_boldwarning("You need to set your PvP Opt-In Preference in order to play."))
+						return
 				//OV ADD END
 
 			if(ready != tready)
@@ -181,8 +184,11 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 
 		//OV ADD START
 		if(client.prefs.directory_pvp == "Unset")
-			to_chat(src, span_boldwarning("You need to set your PvP Opt-In Preference in order to play."))
-			return
+			if(client.is_localhost())
+				to_chat(src, span_greentext("Localhost is active, bypassing PVP pref requirement."))
+			else
+				to_chat(src, span_boldwarning("You need to set your PvP Opt-In Preference in order to play."))
+				return
 		//OV ADD END
 
 		AttemptLateSpawn(href_list["SelectedJob"])
