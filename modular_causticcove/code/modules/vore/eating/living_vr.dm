@@ -762,7 +762,7 @@
 			if(spont_belly_left)
 				spont_belly_name = spont_belly_left
 	for(var/obj/belly/lookup_belly in vore_organs)
-		if(lookup_belly.name == spont_belly_name)
+		if(lookup_belly.belly_data.name == spont_belly_name)
 			return lookup_belly
 	return vore_selected
 
@@ -1326,7 +1326,7 @@
 	if(!RTB)
 		return FALSE
 
-	var/total_report = span_notice("[RTB] has [RTB.reagents.total_volume] units of liquid.")
+	var/total_report = span_notice("[RTB.get_belly_name()] has [RTB.reagents.total_volume] units of liquid.")
 	if(RTB.reagents.total_volume > 0)
 		for(var/datum/reagent/R in RTB.reagents.reagent_list)
 			total_report += "<br>"
@@ -1384,7 +1384,7 @@
 				if(!Adjacent(TR) || !Adjacent(TG))
 					return //No long distance transfer
 				if(!TB.reagents?.get_free_space())
-					to_chat(user, span_notice("[TB] is full!"))
+					to_chat(user, span_notice("[TB.get_belly_name()] is full!"))
 					return FALSE
 
 				if(TG == user)
@@ -1443,7 +1443,7 @@
 					user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into [TR]'s stomach."))
 
 				RTB.reagents.vore_trans_to_mob(TR, transfer_amount, CHEM_INGEST, 1, 0, null)
-				log_combat(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB] to [TR]'s Stomach")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
+				log_combat(user,TR,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to [TR]'s Stomach")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
 
 		if("Container")
 			if(RTB.belly_data.reagent_chosen == REAGENT_ID_STOMACID)
@@ -1470,7 +1470,7 @@
 				user.emote(1, span_notice("[RTB.belly_data.reagent_transfer_verb] [RTB.belly_data.reagent_name] from [TG]'s [RTB.get_belly_name()] into [T]."))
 
 			RTB.reagents.vore_trans_to_con(T, transfer_amount, 1, 0)
-			log_combat(user, T,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB] to a [T]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
+			log_combat(user, T,"Transfered [RTB.belly_data.reagent_name] from [TG]'s [RTB.belly_data.name] to a [T]")	//Bonus for staff so they can see if people have abused transfer and done pref breaks
 		if("Floor")
 			if(RTB.belly_data.reagent_chosen == REAGENT_ID_WATER)
 				return

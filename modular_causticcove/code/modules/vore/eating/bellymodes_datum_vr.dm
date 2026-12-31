@@ -81,7 +81,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 	//L.attempt_multishock(SHOCKFLAG_DIGESTION) //I don't believe this is in this codebase?
 	// Send a message when a prey-thing enters hard crit.
 	if(iscarbon(L) && old_health > 0 && L.getActualFuckingHealth() <= 0)
-		to_chat(B.owner, span_notice("You feel [L] go still within your [lowertext(B.name)]."))
+		to_chat(B.owner, span_notice("You feel [L] go still within your [B.get_belly_name()]."))
 	var/actual_brute = L.getBruteLoss() - old_brute
 	var/actual_burn = L.getFireLoss() - old_burn
 	var/actual_oxy = L.getOxyLoss() - old_oxy
@@ -156,7 +156,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 	if(L.size_multiplier > B.belly_data.shrink_grow_size)
 		L.resize(L.size_multiplier - 0.01) // Shrink by 1% per tick
 		if(L.size_multiplier <= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
-			to_chat(B.owner, span_notice("You feel [L] get as small as you would like within your [lowertext(B.name)]."))
+			to_chat(B.owner, span_notice("You feel [L] get as small as you would like within your [B.get_belly_name()]."))
 		. = ..()
 
 /datum/digest_mode/grow
@@ -167,7 +167,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 	if(L.size_multiplier < B.belly_data.shrink_grow_size)
 		L.resize(L.size_multiplier + 0.01) // Shrink by 1% per tick
 		if(L.size_multiplier >= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped growing.
-			to_chat(B.owner, span_notice("You feel [L] get as big as you would like within your [lowertext(B.name)]."))
+			to_chat(B.owner, span_notice("You feel [L] get as big as you would like within your [B.get_belly_name()]."))
 
 /datum/digest_mode/drain/sizesteal
 	id = DM_SIZE_STEAL
@@ -179,7 +179,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 			to_chat(B.owner, span_notice("You feel you have grown as much as you can."))
 		L.resize(L.size_multiplier - 0.01) //Shrink by 1% per tick
 		if(L.size_multiplier <= B.belly_data.shrink_grow_size) // Adds some feedback so the pred knows their prey has stopped shrinking.
-			to_chat(B.owner, span_notice("You feel [L] get as small as you would like within your [lowertext(B.name)]."))
+			to_chat(B.owner, span_notice("You feel [L] get as small as you would like within your [B.get_belly_name()]."))
 		. = ..()
 
 /datum/digest_mode/heal
@@ -284,7 +284,7 @@ GLOBAL_LIST_INIT(digest_modes, init_digest_modes())
 			)
 
 		// Congrats, egging has been achieved
-		to_chat(B.owner, span_notice("You feel [egg_in_progress] form completely in [B]."))
+		to_chat(B.owner, span_notice("You feel [egg_in_progress] form completely in [B.get_belly_name()]."))
 
 		return list("to_update" = TRUE)
 	return

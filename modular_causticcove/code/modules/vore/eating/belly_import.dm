@@ -33,7 +33,7 @@
 		if(raw_list["name"] in valid_names)
 			continue
 		for(var/obj/belly/B in host.vore_organs)
-			if(lowertext(B.name) == lowertext(raw_list["name"]))
+			if(lowertext(B.belly_data.name) == lowertext(raw_list["name"]))
 				updated += raw_list["name"]
 				break
 		if(length(host.vore_organs)+length(valid_names)-length(updated) >= BELLIES_MAX)
@@ -57,7 +57,7 @@
 	for(var/list/belly_data in valid_lists)
 		var/obj/belly/new_belly
 		for(var/obj/belly/existing_belly in host.vore_organs)
-			if(lowertext(existing_belly.name) == lowertext(belly_data["name"]))
+			if(lowertext(existing_belly.belly_data.name) == lowertext(belly_data["name"]))
 				new_belly = existing_belly
 				break
 		if(!new_belly && length(host.vore_organs) < BELLIES_MAX)
@@ -763,12 +763,12 @@
 			var/new_transferlocation = sanitize(belly_data["transferlocation"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_transferlocation)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_transferlocation)
+					if(existing_belly.belly_data.name == new_transferlocation)
 						new_belly.belly_data.transferlocation = new_transferlocation
 						break
 				if(new_transferlocation in valid_names)
 					new_belly.belly_data.transferlocation = new_transferlocation
-				if(new_transferlocation == new_belly.name)
+				if(new_transferlocation == new_belly.belly_data.name)
 					new_belly.belly_data.transferlocation = null
 
 		if(isnum(belly_data["transferchance_secondary"]))
@@ -779,12 +779,12 @@
 			var/new_transferlocation_secondary = sanitize(belly_data["transferlocation_secondary"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_transferlocation_secondary)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_transferlocation_secondary)
+					if(existing_belly.belly_data.name == new_transferlocation_secondary)
 						new_belly.belly_data.transferlocation_secondary = new_transferlocation_secondary
 						break
 				if(new_transferlocation_secondary in valid_names)
 					new_belly.belly_data.transferlocation_secondary = new_transferlocation_secondary
-				if(new_transferlocation_secondary == new_belly.name)
+				if(new_transferlocation_secondary == new_belly.belly_data.name)
 					new_belly.belly_data.transferlocation_secondary = null
 
 		if(islist(belly_data["autotransfer_whitelist"]))
@@ -834,12 +834,12 @@
 			var/new_autotransferlocation = sanitize(belly_data["autotransferlocation"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_autotransferlocation)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_autotransferlocation)
+					if(existing_belly.belly_data.name == new_autotransferlocation)
 						new_belly.belly_data.autotransferlocation = new_autotransferlocation
 						break
 				if(new_autotransferlocation in valid_names)
 					new_belly.belly_data.autotransferlocation = new_autotransferlocation
-				if(new_autotransferlocation == new_belly.name)
+				if(new_autotransferlocation == new_belly.belly_data.name)
 					new_belly.belly_data.autotransferlocation = null
 
 		if(islist(belly_data["autotransferextralocation"]))
@@ -858,12 +858,12 @@
 			var/new_autotransferlocation_secondary = sanitize(belly_data["autotransferlocation_secondary"],MAX_MESSAGE_LEN,0,0,0)
 			if(new_autotransferlocation_secondary)
 				for(var/obj/belly/existing_belly in host.vore_organs)
-					if(existing_belly.name == new_autotransferlocation_secondary)
+					if(existing_belly.belly_data.name == new_autotransferlocation_secondary)
 						new_belly.belly_data.autotransferlocation_secondary = new_autotransferlocation_secondary
 						break
 				if(new_autotransferlocation_secondary in valid_names)
 					new_belly.belly_data.autotransferlocation_secondary = new_autotransferlocation_secondary
-				if(new_autotransferlocation_secondary == new_belly.name)
+				if(new_autotransferlocation_secondary == new_belly.belly_data.name)
 					new_belly.belly_data.autotransferlocation_secondary = null
 
 		if(islist(belly_data["autotransferextralocation_secondary"]))

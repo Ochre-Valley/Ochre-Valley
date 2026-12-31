@@ -95,7 +95,7 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 			// else if(whatever) //Next test here.
 			else
 				for(var/obj/belly/B as anything in host.vore_organs)
-					if(lowertext(new_name) == lowertext(B.name))
+					if(lowertext(new_name) == lowertext(B.belly_data.name))
 						failure_msg = "No duplicate belly names, please."
 						break
 
@@ -429,13 +429,13 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 			switch(new_mode)
 				if(B_ESCAPABLE_NONE) //Never escapable.
 					host.vore_selected.belly_data.escapable = B_ESCAPABLE_NONE
-					to_chat(user,span_warning("Prey will not be able to have special interactions with your [lowertext(host.vore_selected.name)]."))
+					to_chat(user,span_warning("Prey will not be able to have special interactions with your [host.vore_selected.get_belly_name()]."))
 				if(B_ESCAPABLE_DEFAULT) //Possibly escapable and special interactions.
 					host.vore_selected.belly_data.escapable = B_ESCAPABLE_DEFAULT
-					to_chat(user,span_warning("Prey now have special interactions with your [lowertext(host.vore_selected.name)] depending on your settings."))
+					to_chat(user,span_warning("Prey now have special interactions with your [host.vore_selected.get_belly_name()] depending on your settings."))
 				if(B_ESCAPABLE_INTENT) //Possibly escapable and special intent based interactions.
 					host.vore_selected.belly_data.escapable = B_ESCAPABLE_INTENT
-					to_chat(user,span_warning("Prey now have special interactions with your [lowertext(host.vore_selected.name)] depending on your settings and their intent."))
+					to_chat(user,span_warning("Prey now have special interactions with your [host.vore_selected.get_belly_name()] depending on your settings and their intent."))
 			. = TRUE
 		if("b_escapechance")
 			var/escape_chance_input = text2num(params["val"])
@@ -656,21 +656,18 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 			host.vore_selected.update_internal_overlay()
 			. = TRUE
 		if("b_del")
-			var/alert = tgui_alert(user, "Are you sure you want to delete your [lowertext(host.vore_selected.name)]?","Confirmation",list("Cancel","Delete"))
+			var/alert = tgui_alert(user, "Are you sure you want to delete your [host.vore_selected.get_belly_name()]?","Confirmation",list("Cancel","Delete"))
 			if(alert != "Delete")
 				return FALSE
 
 			var/failure_msg = ""
 
-			var/dest_for //Check to see if it's the destination of another vore organ.
 			for(var/obj/belly/B as anything in host.vore_organs)
-				if(B.belly_data.transferlocation == host.vore_selected)
-					dest_for = B.name
-					failure_msg += "This is the destiantion for at least '[dest_for]' belly transfers. Remove it as the destination from any bellies before deleting it. "
+				if(B.belly_data.transferlocation == host.vore_selected.belly_data.name)
+					failure_msg += "This is the destiantion for at least '[B.belly_data.name]' belly transfers. Remove it as the destination from any bellies before deleting it. "
 					break
-				if(B.belly_data.transferlocation_secondary == host.vore_selected)
-					dest_for = B.name
-					failure_msg += "This is the destiantion for at least '[dest_for]' secondary belly transfers. Remove it as the destination from any bellies before deleting it. "
+				if(B.belly_data.transferlocation_secondary == host.vore_selected.belly_data.name)
+					failure_msg += "This is the destiantion for at least '[B.belly_data.name]' secondary belly transfers. Remove it as the destination from any bellies before deleting it. "
 					break
 
 			if(host.vore_selected.contents.len)

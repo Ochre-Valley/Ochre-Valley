@@ -29,7 +29,7 @@
 		var/datum/belly_overlays/lookup_belly_path = text2path("/datum/belly_overlays/[lowertext(belly_data.belly_fullscreen)]")
 		if(!lookup_belly_path)
 			var/used_fullscreen = belly_data.belly_fullscreen
-			to_chat(owner, span_warning("The belly overlay ([used_fullscreen]) you've selected for [src] no longer exists. Please reselect your overlay."))
+			to_chat(owner, span_warning("The belly overlay ([used_fullscreen]) you've selected for [get_belly_name()] no longer exists. Please reselect your overlay."))
 			belly_data.belly_fullscreen = null
 			log_runtime("Icon datum was not defined for [used_fullscreen]")
 

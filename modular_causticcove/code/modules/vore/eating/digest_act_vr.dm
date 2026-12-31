@@ -124,7 +124,7 @@
 				if(goodmeal.trash)
 					new goodmeal.trash(src)*/
 		if(istype(B) && B.belly_data.item_digest_logs)
-			to_chat(B.owner, span_notice("[src] was digested inside your [lowertext(B.name)]."))
+			to_chat(B.owner, span_notice("[src] was digested inside your [B.get_belly_name()]."))
 		if(istype(src,/obj/item/storage/belt))	//OV EDIT START - INVENTORY RETURN PORT FROM RS#1261
 			if(isliving(src.loc))
 				SSinventory_return.beltcheck(src.loc,TRUE)

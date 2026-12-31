@@ -17,11 +17,11 @@
 	desc = "YOU SHOULD NOT SEE THIS DESC. PLEASE REPORT THIS TO THE DEVS."
 
 	/// Holder that handles decode/encode/storage for our many many fields
-	var/datum/belly_data/belly_data = new()
+	var/datum/belly_data/belly_data
 
 	// Temporary processing variables
 	/// When we're supposed to print our next emote, as a world.time
-	var/next_emote = 0
+	var/tmp/next_emote = 0
 	/// Prevents this belly from being deleted
 	var/tmp/immutable = FALSE
 	/// Has vorgan entrance made a wet slosh this cycle? Soundspam prevention for multiple items entered.
@@ -144,7 +144,7 @@
 
 /obj/belly/Initialize(mapload)
 	. = ..()
-	name = belly_data.name
+	belly_data = new()
 
 	//If not, we're probably just in a prefs list or something.
 	if(ismob(loc))
@@ -175,7 +175,7 @@
 
 	for(var/mob/living/L in src)
 		if(L.ckey)
-			log_admin("[key_name(owner)]'s belly `[src]` moved from [old_loc] ([old_loc?.x],[old_loc?.y],[old_loc?.z]) to [loc] ([loc?.x],[loc?.y],[loc?.z]) while containing [key_name(L)].")
+			log_admin("[key_name(owner)]'s belly `[get_belly_name()]` moved from [old_loc] ([old_loc?.x],[old_loc?.y],[old_loc?.z]) to [loc] ([loc?.x],[loc?.y],[loc?.z]) while containing [key_name(L)].")
 			break
 
 /obj/belly/proc/set_name(new_name)
@@ -212,7 +212,7 @@
 				last_transfer_log = world.time
 				entrance_log_count = 0
 			if(world.time >= next_transfer_log)
-				to_chat(owner,span_notice("[thing] slides into your [lowertext(name)]."))
+				to_chat(owner,span_notice("[thing] slides into your [get_belly_name()]."))
 				entrance_log_count++
 				if(entrance_log_count >= MAX_ENTRY_MESSAAGES)
 					next_transfer_log = world.time + ENTRY_MESSAGE_INTERVAL
@@ -352,7 +352,7 @@
 
 	//Print notifications/sound if necessary
 	if(!silent && count)
-		owner.visible_message(span_notice(span_green(span_bold("[owner] [belly_data.release_verb] everything from their [lowertext(name)]!"))), vision_distance = privacy_range)
+		owner.visible_message(span_notice(span_green(span_bold("[owner] [belly_data.release_verb] everything from their [get_belly_name()]!"))), vision_distance = privacy_range)
 		var/soundfile
 		if(!belly_data.fancy_vore)
 			soundfile = GLOB.classic_release_sounds[belly_data.release_sound]
@@ -433,7 +433,7 @@
 		if(isitem(M))
 			owner.visible_message(span_notice(span_green(span_bold(belly_format_string(belly_data.trash_eater_out, M, item=M)))), vision_distance = privacy_range ) //double dip. prey = item, item = prey. sanity check in case they use %prey in the message.
 		else
-			owner.visible_message(span_notice(span_green(span_bold("[owner] [belly_data.release_verb] [M] from their [lowertext(name)]!"))), vision_distance = privacy_range )
+			owner.visible_message(span_notice(span_green(span_bold("[owner] [belly_data.release_verb] [M] from their [get_belly_name()]!"))), vision_distance = privacy_range )
 		var/soundfile
 		if(!belly_data.fancy_vore)
 			soundfile = GLOB.classic_release_sounds[belly_data.release_sound]
@@ -491,7 +491,7 @@
 // Indigestable items are removed, and M is deleted.
 /obj/belly/proc/digestion_death(mob/living/M)
 	digested_prey_count++
-	log_attack("[key_name(owner)] digested [key_name(M)] in [lowertext(name)]") // OV Edit: JSON Logging
+	log_attack("[key_name(owner)] digested [key_name(M)] in [get_belly_name()]") // OV Edit: JSON Logging
 
 	// If digested prey is also a pred... anyone inside their bellies gets moved up.
 	if(is_vore_predator(M))
@@ -614,11 +614,11 @@
 	if(belly_data.transferlocation_absorb)
 		var/obj/belly/dest_belly
 		for(var/obj/belly/B as anything in owner.vore_organs)
-			if(B.name == belly_data.transferlocation_absorb)
+			if(B.belly_data.name == belly_data.transferlocation_absorb)
 				dest_belly = B
 				break
 		if(!dest_belly)
-			to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[lowertext(name)]</b> has had its transfer location cleared as a precaution."))
+			to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[get_belly_name()]</b> has had its transfer location cleared as a precaution."))
 			belly_data.transferlocation_absorb = null
 			return
 
@@ -717,9 +717,9 @@
 	var/list/secondary_locations = belly_data.autotransferextralocation_secondary.Copy()
 	secondary_locations += belly_data.autotransferlocation_secondary
 	for(var/obj/belly/B in owner.vore_organs)
-		if(B.name in primary_locations)
+		if(B.belly_data.name in primary_locations)
 			primary_bellies += B
-		if(B.name in secondary_locations)
+		if(B.belly_data.name in secondary_locations)
 			secondary_bellies += B
 
 	if(!length(primary_bellies) && !length(secondary_bellies))
@@ -750,8 +750,8 @@
 	if(ismob(prey))
 		var/autotransfer_owner_message
 		var/autotransfer_prey_message
-		var/dest_belly_name = dest_belly.name
-		if(dest_belly.name == belly_data.autotransferlocation)
+		var/dest_belly_name = dest_belly.belly_data.name
+		if(dest_belly_name == belly_data.autotransferlocation)
 			autotransfer_owner_message = span_warning(belly_format_string(belly_data.primary_autotransfer_messages_owner, prey, dest = dest_belly_name))
 			autotransfer_prey_message = span_warning(belly_format_string(belly_data.primary_autotransfer_messages_prey, prey, dest = dest_belly_name))
 		else
@@ -989,10 +989,9 @@
 		. += AM
 
 /obj/belly/proc/get_belly_name(original)
-	var/display_name = ""
 	if(original)
-		return display_name ? display_name : name
-	return display_name ? lowertext(display_name) : lowertext(name)
+		return belly_data.display_name ? belly_data.display_name : belly_data.name
+	return belly_data.display_name ? lowertext(belly_data.display_name) : lowertext(belly_data.name)
 
 /obj/belly/proc/toggle_displayed_message_flags(flags_to_set)
 	belly_data.displayed_message_flags ^= flags_to_set

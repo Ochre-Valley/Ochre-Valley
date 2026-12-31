@@ -283,7 +283,7 @@
 			// else if(whatever) //Next test here.
 			else
 				for(var/obj/belly/B as anything in host.vore_organs)
-					if(lowertext(new_name) == lowertext(B.name))
+					if(lowertext(new_name) == lowertext(B.belly_data.name))
 						failure_msg = "No duplicate belly names, please."
 						break
 
@@ -829,14 +829,14 @@
 				return TRUE
 
 			var/obj/belly/TB = host.vore_selected
-			to_chat(user,span_warning("You begin to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-			to_chat(M,span_warning("[host] begins to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
+			to_chat(user,span_warning("You begin to [lowertext(TB.belly_data.vore_verb)] [M] into your [TB.get_belly_name()]!"))
+			to_chat(M,span_warning("[host] begins to [lowertext(TB.belly_data.vore_verb)] you into their [TB.get_belly_name()]!"))
 			to_chat(OB.owner,span_warning("Someone inside you is eating someone else!"))
 
 			sleep(NONHUMAN_PREY_SWALLOW_TIME) //Can't do after, in a stomach, weird things abound.
 			if((host in OB) && (M in OB)) //Make sure they're still here.
-				to_chat(user,span_warning("You manage to [lowertext(TB.belly_data.vore_verb)] [M] into your [lowertext(TB.name)]!"))
-				to_chat(M,span_warning("[host] manages to [lowertext(TB.belly_data.vore_verb)] you into their [lowertext(TB.name)]!"))
+				to_chat(user,span_warning("You manage to [lowertext(TB.belly_data.vore_verb)] [M] into your [TB.get_belly_name()]!"))
+				to_chat(M,span_warning("[host] manages to [lowertext(TB.belly_data.vore_verb)] you into their [TB.get_belly_name()]!"))
 				to_chat(OB.owner,span_warning("Someone inside you has eaten someone else!"))
 				if(M.absorbed)
 					M.absorbed = FALSE
@@ -881,9 +881,9 @@
 					return FALSE
 
 				for(var/atom/movable/target in host.vore_selected)
-					to_chat(target,span_warning("You're squished from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+					to_chat(target,span_warning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 					// Send the transfer message to indirect targets as well. Slightly different message because why not.
-					to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+					to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 					host.vore_selected.transfer_contents(target, choice, 1)
 				host.vore_selected.handle_visual_update()
 				return TRUE
@@ -947,9 +947,9 @@
 				choice = tgui_input_list(user, "Move [target] where?","Select Belly", host.vore_organs)
 			if(!choice || !(target in host.vore_selected))
 				return TRUE
-			to_chat(target,span_warning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
+			to_chat(target,span_warning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 			// Send the transfer message to indirect targets as well. Slightly different message because why not.
-			to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [lowertext(host.vore_selected)] to their [lowertext(choice.name)]!"))
+			to_chat(host.vore_selected.get_belly_surrounding(target.contents),span_warning("You're squished along with [target] from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 			host.vore_selected.transfer_contents(target, choice)
 
 		if("Transfer")
@@ -978,17 +978,17 @@
 
 			if(belly_owner != host)
 				to_chat(user, span_notice("Transfer offer sent. Await their response."))
-				var/accepted = tgui_alert(belly_owner, "[host] is trying to transfer [target] from their [lowertext(host.vore_selected.name)] into your [lowertext(choice.name)]. Do you accept?", "Feeding Offer", list("Yes", "No"))
+				var/accepted = tgui_alert(belly_owner, "[host] is trying to transfer [target] from their [host.vore_selected.get_belly_name()] into your [choice.get_belly_name()]. Do you accept?", "Feeding Offer", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user, span_warning("[belly_owner] refused the transfer!!"))
 					return TRUE
 				if(!belly_owner || !(belly_owner in range(1, host)))
 					return TRUE
-				to_chat(target,span_warning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to [belly_owner]'s [lowertext(choice.name)]!"))
-				to_chat(belly_owner,span_warning("[target] is squished from [host]'s [lowertext(host.vore_selected.name)] to your [lowertext(choice.name)]!"))
+				to_chat(target,span_warning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to [belly_owner]'s [choice.get_belly_name()]!"))
+				to_chat(belly_owner,span_warning("[target] is squished from [host]'s [host.vore_selected.get_belly_name()] to your [choice.get_belly_name()]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			else
-				to_chat(target,span_warning("You're squished from [host]'s [lowertext(host.vore_selected.name)] to their [lowertext(choice.name)]!"))
+				to_chat(target,span_warning("You're squished from [host]'s [host.vore_selected.get_belly_name()] to their [choice.get_belly_name()]!"))
 				host.vore_selected.transfer_contents(target, choice)
 			return TRUE
 
@@ -1003,7 +1003,7 @@
 					to_chat(user,span_warning("They don't seem to be reformable!"))
 					return TRUE
 
-				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [lowertext(host.vore_selected.name)]?", "Reforming Attempt", list("Yes", "No"))
+				var/accepted = tgui_alert(T, "[host] is trying to reform your body! Would you like to get reformed inside [host]'s [host.vore_selected.get_belly_name()]?", "Reforming Attempt", list("Yes", "No"))
 				if(accepted != "Yes")
 					to_chat(user,span_warning("[T] refused to be reformed!"))
 					return TRUE

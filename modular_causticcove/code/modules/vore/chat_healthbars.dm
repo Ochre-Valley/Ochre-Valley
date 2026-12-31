@@ -125,7 +125,7 @@
 	if(istype(amprey))
 		var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
 		var/digest_mode = amprey.belly_data.digest_mode == DM_SELECT ? DM_S.get_selective_mode(amprey, src) : amprey.belly_data.digest_mode
-		to_chat(src, span_notice("[digest_mode] - You are in [amprey.owner]'s [amprey.name]:"))
+		to_chat(src, span_notice("[digest_mode] - You are in [amprey.owner]'s [amprey.get_belly_name()]:"))
 		src.chat_healthbar(src, TRUE, TRUE)
 		nuffin = FALSE
 
@@ -139,7 +139,7 @@
 			if(!belly_announce)
 				var/datum/digest_mode/selective/DM_S = GLOB.digest_modes[DM_SELECT]
 				var/digest_mode = b.belly_data.digest_mode == DM_SELECT ? DM_S.get_selective_mode(b, thing) : b.belly_data.digest_mode
-				to_chat(src, span_notice("[digest_mode] - Within your [b.name]:"))	//We only want to announce the belly if we found something
+				to_chat(src, span_notice("[digest_mode] - Within your [b.get_belly_name()]:"))	//We only want to announce the belly if we found something
 				belly_announce = TRUE
 			var/mob/living/ourmob = thing
 			ourmob.chat_healthbar(src, TRUE, TRUE)

@@ -84,7 +84,7 @@
 			return
 		if(source.stat != DEAD && source.trash_catching)
 			if(source.adminbus_trash || /*is_type_in_list(O, GLOB.edible_trash) &&*/ O.trash_eatable && !is_type_in_list(O, GLOB.item_vore_blacklist)) //Caustic - It's still in here if we need a check for a whitelist for stuff ate, but... technically people have been doing that with all items so far. Maybe it's fine to keep it that way?
-				source.visible_message(span_warning("[O] is thrown directly into [source]'s [lowertext(destination_belly.name)]!"))
+				source.visible_message(span_warning("[O] is thrown directly into [source]'s [destination_belly.get_belly_name()]!"))
 				destination_belly.nom_atom(O)
 				return COMSIG_CANCEL_HITBY
 
@@ -107,7 +107,7 @@
 			if(!destination_belly)
 				return
 			destination_belly.nom_atom(thrown_mob) //Eat them!!!
-			source.visible_message(span_warning("[thrown_mob] is thrown right into [source]'s [lowertext(destination_belly.name)]!"))
+			source.visible_message(span_warning("[thrown_mob] is thrown right into [source]'s [destination_belly.get_belly_name()]!"))
 			source.on_throw_vore_special(TRUE, thrown_mob)
 
 			if(thrower)
@@ -122,7 +122,7 @@
 			var/obj/belly/destination_belly = thrown_mob.get_current_spont_belly(source)
 			if(!destination_belly)
 				return
-			source.visible_message(span_warning("[source] suddenly slips inside of [thrown_mob]'s [lowertext(destination_belly.name)] as [thrown_mob] flies into them!"))
+			source.visible_message(span_warning("[source] suddenly slips inside of [thrown_mob]'s [destination_belly.get_belly_name()] as [thrown_mob] flies into them!"))
 			destination_belly.nom_atom(source) //Eat them!!!
 			if(source.loc != thrown_mob.vore_selected)
 				source.forceMove(thrown_mob.vore_selected) //Double check. Should never happen but...Weirder things have happened!

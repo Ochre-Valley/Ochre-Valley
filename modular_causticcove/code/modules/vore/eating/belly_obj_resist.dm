@@ -69,7 +69,7 @@
 
 	var/struggle_user_message = span_alert(belly_format_string(belly_data.struggle_messages_inside, living_prey))
 	to_chat(living_prey, struggle_user_message)
-	to_chat(owner, span_warning("Your prey appears to be unable to make any progress in escaping your [lowertext(name)]."))
+	to_chat(owner, span_warning("Your prey appears to be unable to make any progress in escaping your [get_belly_name()]."))
 
 /obj/belly/proc/resist_default_escape(mob/living/living_prey, obj/item/prey_item)
 	var/escape_attempt_owner_message = span_warning(belly_format_string(belly_data.escape_attempt_messages_owner, living_prey))
@@ -169,12 +169,12 @@
 
 	var/obj/belly/dest_belly
 	for(var/obj/belly/current_belly as anything in owner.vore_organs)
-		if(current_belly.name == belly_data.transferlocation)
+		if(current_belly.belly_data.name == belly_data.transferlocation)
 			dest_belly = current_belly
 			break
 
 	if(!dest_belly)
-		to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[lowertext(name)]</b> has had it's transfer chance and transfer location cleared as a precaution."))
+		to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[get_belly_name()]</b> has had it's transfer chance and transfer location cleared as a precaution."))
 		belly_data.transferchance = 0
 		belly_data.transferlocation = null
 		return TRUE
@@ -197,12 +197,12 @@
 
 	var/obj/belly/dest_belly
 	for(var/obj/belly/current_belly as anything in owner.vore_organs)
-		if(current_belly.name == belly_data.transferlocation_secondary)
+		if(current_belly.belly_data.name == belly_data.transferlocation_secondary)
 			dest_belly = current_belly
 			break
 
 	if(!dest_belly)
-		to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[lowertext(name)]</b> has had it's transfer chance and transfer location cleared as a precaution."))
+		to_chat(owner, span_warning("Something went wrong with your belly transfer settings. Your <b>[get_belly_name()]</b> has had it's transfer chance and transfer location cleared as a precaution."))
 		belly_data.transferchance_secondary = 0
 		belly_data.transferlocation_secondary = null
 		return TRUE

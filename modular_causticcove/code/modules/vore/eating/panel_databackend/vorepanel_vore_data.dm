@@ -12,7 +12,7 @@
 	for(var/obj/belly/B as anything in owner.vore_organs)
 		var/list/belly_data = list()
 		belly_data += list(
-			"name" = B.name,
+			"name" = B.belly_data.name,
 			"display_name" = B.belly_data.display_name,
 			"ref" = "\ref[B]"
 		)
@@ -49,7 +49,7 @@
 
 	inside = list(
 		"absorbed" = owner.absorbed,
-		"belly_name" = inside_belly.name,
+		"belly_name" = inside_belly.belly_data.name,
 		"belly_mode" = inside_belly.belly_data.digest_mode,
 		"desc" = inside_desc,
 		"pred" = pred,
@@ -127,7 +127,7 @@
 	if(owner.vore_selected)
 		var/obj/belly/selected = owner.vore_selected
 		selected_list = list(
-							"belly_name" = selected.name,
+							"belly_name" = selected.belly_data.name,
 							"display_name" = selected.belly_data.display_name
 							)
 		switch(active_vore_tab)

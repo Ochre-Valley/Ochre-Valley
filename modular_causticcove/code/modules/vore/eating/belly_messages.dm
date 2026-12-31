@@ -247,7 +247,7 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 // Give them a limit for each type...
 /obj/belly/proc/set_messages(raw_text, type, delim = "\n\n", limit)
 	if(!limit)
-		CRASH("[src] set message called without limit!")
+		CRASH("[get_belly_name()] set message called without limit!")
 	VB_MESSAGE_SANITY(type)
 
 	var/list/raw_list
@@ -267,7 +267,7 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 
 	if(LAZYLEN(raw_list) > 10)
 		raw_list.Cut(11)
-		log_admin("[owner] tried to set [lowertext(name)] with 11+ messages")
+		log_admin("[owner] tried to set [get_belly_name()] with 11+ messages")
 
 	var/realIndex = 0
 	for(var/i = 1, i <= LAZYLEN(raw_list), i++)
@@ -276,10 +276,10 @@ GLOBAL_LIST_INIT(vore_words_snake, list("snake","serpent","reptilian","noodle","
 		//Also fix % sign for var replacement
 		raw_list[i] = replacetext(raw_list[i],"&#37;","%")
 		if(length(raw_list[i]) > limit || length(raw_list[i]) < 10)
-			to_chat(owner, span_warning("One of the message for [lowertext(name)] exceeded the limit of [limit] characters or has been below the lower limit of 10 characters and has been removed. Actual length: [length(raw_list[i])]"))
+			to_chat(owner, span_warning("One of the message for [get_belly_name()] exceeded the limit of [limit] characters or has been below the lower limit of 10 characters and has been removed. Actual length: [length(raw_list[i])]"))
 			//Reflect message to the player so that they don't just lose it
 			to_chat(owner, span_warning("Message [realIndex]: [raw_list[i]]"))
-			log_admin("[owner] tried to set [lowertext(name)] [type] message with >[limit] or <10 characters")
+			log_admin("[owner] tried to set [get_belly_name()] [type] message with >[limit] or <10 characters")
 			raw_list.Cut(i, i + 1)
 			i--
 

@@ -39,7 +39,7 @@
 		if(pulledby)
 			pulledby.stop_pulling()
 		var/obj/belly/B = where
-		msg += "They were in [key_name(B.owner)]'s [B]. "
+		msg += "They were in [key_name(B.owner)]'s [B.belly_data.name]. "
 	else if(istype(where,/obj/item/holder/micro))	//For micros
 		var/obj/item/holder/micro/mh = where
 		mh.dump_mob()

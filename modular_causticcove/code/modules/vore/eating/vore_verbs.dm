@@ -117,18 +117,18 @@
 					if (HAS_TRAIT(T, TRAIT_DEATHLESS) && HAS_TRAIT(T, TRAIT_EASYDECAPITATION))
 						T_ext.drop_limb(FALSE)
 						T_ext.forceMove(B)
-						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
+						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [B.get_belly_name()]!"))
 					else
 						T_ext.dismember(BRUTE, BCLASS_CUT, T, T_ext.body_part, 200, FALSE, TRUE)
 						T_ext.forceMove(B)
-						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
+						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [B.get_belly_name()]!"))
 						//Set as vore death if head
 						var/mob/dead/observer/G = T.ghostize(TRUE)
 						G.vore_death = TRUE
 				else
 					T_ext.drop_limb(1) //Clean cut so it doesn't kill the prey completely.
 					T_ext.forceMove(B)
-					visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
+					visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [B.get_belly_name()]!"))
 			else
 				playsound(T, 'sound/gore/flesh_eat_01.ogg', 100)
 				if (T_ext.body_part == HEAD)

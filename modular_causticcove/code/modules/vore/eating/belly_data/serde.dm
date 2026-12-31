@@ -235,6 +235,7 @@
 /obj/belly/deserialize(list/data)
 	. = ..()
 	belly_data.deserialize(data)
+	name = belly_data.name
 
 	ReagentSwitch()
 	STOP_PROCESSING(SSbellies, src)

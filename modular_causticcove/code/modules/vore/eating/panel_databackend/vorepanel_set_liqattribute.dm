@@ -9,10 +9,10 @@
 		if("b_show_liq")
 			if(!host.vore_selected.belly_data.show_liquids)
 				host.vore_selected.belly_data.show_liquids = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] now has liquid options."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] now has liquid options."))
 			else
 				host.vore_selected.belly_data.show_liquids = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] no longer has liquid options."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] no longer has liquid options."))
 			. = TRUE
 		if("b_liq_reagent_gen_cost_limit")
 			var/new_limit = text2num(params["val"])
@@ -23,10 +23,10 @@
 		if("b_liq_reagent_gen")
 			if(!host.vore_selected.belly_data.reagentbellymode) //liquid container adjustments and interactions.
 				host.vore_selected.belly_data.reagentbellymode = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] now has interactions which can produce liquids."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] now has interactions which can produce liquids."))
 			else //Doesnt produce liquids
 				host.vore_selected.belly_data.reagentbellymode = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] wont produce liquids, liquids already in your [lowertext(host.vore_selected.name)] must be emptied out or removed with purge."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] wont produce liquids, liquids already in your [host.vore_selected.get_belly_name()] must be emptied out or removed with purge."))
 			. = TRUE
 		if("b_liq_reagent_type")
 			var/new_reagent = params["val"]
@@ -81,10 +81,10 @@
 		if("b_liq_sloshing")
 			if(!host.vore_selected.belly_data.vorefootsteps_sounds)
 				host.vore_selected.belly_data.vorefootsteps_sounds = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] can now make sounds when you walk around depending on how full you are."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] can now make sounds when you walk around depending on how full you are."))
 			else
 				host.vore_selected.belly_data.vorefootsteps_sounds = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] wont make any liquid sounds no matter how full it is."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] wont make any liquid sounds no matter how full it is."))
 			. = TRUE
 		if("b_liq_reagent_addons")
 			var/reagent_toggle_addon = params["val"]
@@ -95,10 +95,10 @@
 		if("b_liquid_overlay")
 			if(!host.vore_selected.belly_data.liquid_overlay)
 				host.vore_selected.belly_data.liquid_overlay = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] now has liquid overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] now has liquid overlay enabled."))
 			else
 				host.vore_selected.belly_data.liquid_overlay = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] no longer has liquid overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] no longer has liquid overlay enabled."))
 			. = TRUE
 		if("b_max_liquid_level")
 			var/new_max_liquid_level = params["val"]
@@ -128,18 +128,18 @@
 		if("b_reagent_touches")
 			if(!host.vore_selected.belly_data.reagent_touches)
 				host.vore_selected.belly_data.reagent_touches = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] will now apply reagents to creatures when digesting."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] will now apply reagents to creatures when digesting."))
 			else
 				host.vore_selected.belly_data.reagent_touches = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] will no longer apply reagents to creatures when digesting."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] will no longer apply reagents to creatures when digesting."))
 			. = TRUE
 		if("b_mush_overlay")
 			if(!host.vore_selected.belly_data.mush_overlay)
 				host.vore_selected.belly_data.mush_overlay = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] now has fullness overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] now has fullness overlay enabled."))
 			else
 				host.vore_selected.belly_data.mush_overlay = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] no longer has fullness overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] no longer has fullness overlay enabled."))
 			host.vore_selected.update_internal_overlay()
 			. = TRUE
 		if("b_mush_color")
@@ -179,10 +179,10 @@
 		if("b_metabolism_overlay")
 			if(!host.vore_selected.belly_data.metabolism_overlay)
 				host.vore_selected.belly_data.metabolism_overlay = 1
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] now has ingested metabolism overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] now has ingested metabolism overlay enabled."))
 			else
 				host.vore_selected.belly_data.metabolism_overlay = 0
-				to_chat(user,span_warning("Your [lowertext(host.vore_selected.name)] no longer has ingested metabolism overlay enabled."))
+				to_chat(user,span_warning("Your [host.vore_selected.get_belly_name()] no longer has ingested metabolism overlay enabled."))
 			host.vore_selected.update_internal_overlay()
 			. = TRUE
 		if("b_metabolism_mush_ratio")

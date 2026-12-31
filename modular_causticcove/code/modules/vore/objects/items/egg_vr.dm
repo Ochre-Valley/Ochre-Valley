@@ -50,6 +50,12 @@
 	if(in_range(user, src))
 		. += "It contains: [counting_english_list(contents)]"
 
+// Limit nutrition
+/obj/item/vore_egg/digest_act(atom/movable/item_storage, touchable_amount, splashing)
+	. = ..()
+	if(. > 1)
+		. = 1
+
 /obj/item/vore_egg/proc/hatch(mob/living/user as mob)
 	visible_message(span_danger("\The [src] begins to shake as something pushes out from within!"))
 	animate_shake()

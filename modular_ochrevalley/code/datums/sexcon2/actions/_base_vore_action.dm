@@ -22,15 +22,15 @@
 	if(pred_action)
 		if(check_if_pred(user, target))
 			var/obj/belly/our_belly = target.loc
-			return our_belly.name
+			return our_belly.get_belly_name()
 		else if(user.vore_selected)
-			return user.vore_selected.name
+			return user.vore_selected.get_belly_name()
 	if(prey_action)
 		if(check_if_prey(user, target))
 			var/obj/belly/our_belly = user.loc
-			return our_belly.name
+			return our_belly.get_belly_name()
 		else if(target.vore_selected)
-			return target.vore_selected.name
+			return target.vore_selected.get_belly_name()
 	return "belly"
 
 /datum/sex_action/vore/shows_on_menu(mob/living/carbon/human/user, mob/living/carbon/human/target)
