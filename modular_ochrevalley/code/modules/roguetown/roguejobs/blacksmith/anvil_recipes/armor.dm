@@ -34,9 +34,9 @@
 	name = "Armored Cow Bell Collar, Steel"
 	created_item = /obj/item/clothing/neck/roguetown/gorget/steel/collar/bell/cow
 
-/datum/anvil_recipe/armor/steel/volfplate
-	name = "Volfskulle Bascinet, Steel (+1 Steel)"
-	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel)
-	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/light
+/datum/anvil_recipe/armor/iron/ivolfplate
+	name = "Iron Volfskulle Bascinet (+1 Iron)"
+	req_bar = /obj/item/ingot/iron
+	additional_items = list(/obj/item/ingot/iron)
+	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/iron
 	display_category = ITEM_CAT_ARMOR_HELMETS
