@@ -114,16 +114,16 @@
 	shrapnelprob = 30
 	shrapneltype = /obj/item/natural/glass_shard/shrapnel
 
-/obj/projectile/bullet/scatter/hollowpoint
+/obj/projectile/bullet/reusable/hollowpoint
 	name = "shattering bronze bullet"
 	icon_state = "bronzebullet_proj"
-	armor_penetration = PEN_LIGHT
+	armor_penetration = PEN_MEDIUM
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet/bronze/hollowpoint
 	min_range = MIN_OVBULLET_RANGE
 	max_range = MAX_OVBULLET_RANGE
 	damage = 70
 	flag = BCLASS_PICK //essentially, "old" bullet damage style, but you're not hitting the same level of damage, nor penetration
 	woundclass = BCLASS_PICK
-	shrapnelprob = 100
 
 /obj/projectile/bullet/reusable/bullet/bronze/ricochet
 	name = "shimmering bullet"
@@ -219,7 +219,7 @@
 	name = "crossed bronze arquebus shot"
 	desc = "A sphere of bronze, deeply etched in cruciform. Originally a charm of good luck, the cruciform causes the bullet to split on hit, worsening armor penetration, but making much nastier wounds."
 	icon_state = "hollowshot"
-	projectile_type = /obj/projectile/bullet/scatter/hollowpoint
+	projectile_type = /obj/projectile/bullet/reusable/hollowpoint
 
 /obj/item/ammo_casing/caseless/rogue/bullet/silver
 	name = "silver arquebus shot"
