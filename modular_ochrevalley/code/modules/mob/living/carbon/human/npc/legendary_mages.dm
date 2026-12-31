@@ -29,11 +29,20 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_pyromancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/pyromancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/pyromancer_legendary,
 	)
+
+/datum/npc_body/northern_commoner/legendary_pyromancer
+	voice = /datum/npc_voice/legendary_pyromancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
+	)
+
 
 /mob/living/carbon/human/species/human/northern/legendary_pyromancer/after_creation()
 	..()
@@ -80,10 +89,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_fulgurmancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/fulgurmancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/fulgurmancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_fulgurmancer
+	voice = /datum/npc_voice/legendary_fulgurmancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_fulgurmancer/after_creation()
@@ -131,10 +148,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_cryomancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/cryomancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/cryomancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_cryomancer
+	voice = /datum/npc_voice/legendary_cryomancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_cryomancer/after_creation()
@@ -182,10 +207,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_umbramancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/umbramancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/umbramancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_umbramancer
+	voice = /datum/npc_voice/legendary_umbramancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_umbramancer/after_creation()
@@ -233,10 +266,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_telomancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/telomancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/telomancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_telomancer
+	voice = /datum/npc_voice/legendary_telomancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_telomancer/after_creation()
@@ -284,10 +325,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_geomancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/geomancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/geomancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_geomancer
+	voice = /datum/npc_voice/legendary_geomancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_geomancer/after_creation()
@@ -335,10 +384,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
+	body = /datum/npc_body/northern_commoner/legendary_ferramancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/ferramancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/ferramancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_ferramancer
+	voice = /datum/npc_voice/legendary_ferramancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_ferramancer/after_creation()
@@ -387,10 +444,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_aeromancer
 	loadouts = list(
 		/datum/npc_loadout/weapon/aeromancer_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/aeromancer_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_aeromancer
+	voice = /datum/npc_voice/legendary_aeromancer
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_aeromancer/after_creation()
@@ -438,10 +503,18 @@ GLOBAL_LIST_INIT(archmage_aggro, world.file2list("modular_ochrevalley/strings/rt
 	armor_training = ARMOR_CLASS_HEAVY
 	statpack = /datum/npc_statpack/legendary/mage
 	ai_controller = /datum/ai_controller/human_npc/caster
+	body = /datum/npc_body/northern_commoner/legendary_archmage
 	loadouts = list(
 		/datum/npc_loadout/weapon/archmage_legendary,
 		/datum/npc_loadout/armor/medium/steel_mixed,
 		/datum/npc_loadout/kit/archmage_legendary,
+	)
+
+/datum/npc_body/northern_commoner/legendary_archmage
+	voice = /datum/npc_voice/legendary_archmage
+	voicepack_chance = 100
+	voicepacks = list(
+		list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior),
 	)
 
 /mob/living/carbon/human/species/human/northern/legendary_archmage/after_creation()
