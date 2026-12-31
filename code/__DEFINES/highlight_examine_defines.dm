@@ -61,6 +61,11 @@
 #define VIBEDESC_CROWN "A relic anointed by Astrata."
 #define VIBEDESC_GOLGATHA "A relic of Psydon's creation."
 
+//OV EDIT
+// Xylix heretics
+#define HERESYDESC_FATES_CLOAK "A tabbard displaying xylixian fortune runes that are very much not in keeping with the beliefs of the ten, originating from the Cult of the Fates."
+//OV EDIT END
+
 /**
 * -========= HERESY ITEM SEVERITY LEVELS =========-
 *

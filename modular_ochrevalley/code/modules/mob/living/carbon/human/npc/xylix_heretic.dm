@@ -39,6 +39,7 @@ GLOBAL_LIST_INIT(xylix_heretic_aggro, world.file2list("modular_ochrevalley/strin
 
 /mob/living/carbon/human/species/human/northern/xylix_heretic/after_creation()
 	..()
+	job = "Cultist of the Fates"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
@@ -224,6 +225,7 @@ GLOBAL_LIST_INIT(xylix_heretic_aggro, world.file2list("modular_ochrevalley/strin
 ///////////OUTFIT
 
 /datum/npc_archetype/xylix_heretic
+	name = "Cultist of the Fates"
 	job = "Cultist of the Fates"
 	category = FACTION_MADMEN
 	faction_tag = "fatecult"
@@ -298,7 +300,7 @@ GLOBAL_LIST_INIT(xylix_heretic_aggro, world.file2list("modular_ochrevalley/strin
 		/obj/item/clothing/neck/roguetown/psicross/xylix/wood,
 	)
 	cloak = list(
-		/obj/item/clothing/cloak/tabard/devotee/xylix,
+		/obj/item/clothing/cloak/tabard/devotee/xylix/heretic,
 	)
 	mask = list(
 		/obj/item/clothing/mask/rogue/xylixmask = 1,
@@ -385,3 +387,17 @@ GLOBAL_LIST_INIT(xylix_heretic_aggro, world.file2list("modular_ochrevalley/strin
 		"I told you it was predestined.",
 		"Xylix warned me of that!",
 	)
+
+///Special clothes
+
+/obj/item/clothing/cloak/tabard/devotee/xylix/heretic
+	name = "Cultist of the Fates tabard"
+	desc = "An outer garment commonly worn by the Cultists of the Fates. For we are free and our path is set. What shall come, shall come, and we must play our parts in ushering the inevitable."
+	icon_state = "tabard_xylixheretic"
+	icon = 'modular_ochrevalley/icons/roguetown/clothing/cloaks.dmi'
+	mob_overlay_icon = 'modular_ochrevalley/icons/roguetown/clothing/onmob/tabards.dmi'
+	sleeved = 'modular_ochrevalley/icons/roguetown/clothing/onmob/tabards.dmi'
+	sleevetype = "shirt"
+
+/obj/item/clothing/cloak/tabard/devotee/xylix/heretic/get_examine_highlight_status()
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_FATES_CLOAK))
