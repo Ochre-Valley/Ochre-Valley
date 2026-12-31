@@ -609,6 +609,8 @@
   Ryan180602:
     - rscadd: donor items for ckey
     - rscadd: ckeys to existing donor item
+  SomeDeviant:
+    - rscadd: Added new AP Content
   WeNeedMorePhoron:
     - bugfix: Removed a line that multiplied healing that doesn't work
   mumblemancer:
@@ -617,8 +619,6 @@
         awesome
     - qol: corked/uncorked status should be easier to read
     - qol: you can see whats inside cauldrons now if youre like an alchemist or whatever
-  SomeDeviant:
-    - rscadd: Added new AP Content
 2026-12-13:
   Quinalion:
     - bugfix: Fluvian Fluff is no longer hidden behind Fluvian Wings.
@@ -629,20 +629,20 @@
   ToasterStrudes:
     - bugfix: fixed the Azurian Fellowshippe Staffs donator item intents.
 2026-12-14:
-  NickBelmont:
-    - bugfix: apply_full_job_loadout now does things in the correct order
   BobProductive:
     - rscadd: Items with the INVISIBLE_INHAND flag no longer do the pickup animation.
   Dunn:
     - bugfix:
         Gronnic amulets for Matthios and Graggar properly reflect the heretical
         text they're meant to have.
-2026-12-15:
   NickBelmont:
-    - bugfix: Twister mode switching now actually works
+    - bugfix: apply_full_job_loadout now does things in the correct order
+2026-12-15:
   FreeStylaLT:
     - bugfix: Fixed limbguard not stopping stamina regen in some circumstances.
     - balance: Limbguard startup delay increased slightly.
+  NickBelmont:
+    - bugfix: Twister mode switching now actually works
   Stutternov:
     - balance: Changes crude handsaw to cost 3 whetstone instead of 3 scrap
     - balance: Increases sawmill tray size from 6 to 20
@@ -772,15 +772,13 @@
         combat_manic track ingame correctly says what song it is for combat
         music selection. + credits file updated.
 2026-12-17:
-  Myrrin:
-    - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
   JustSomeGalSS13:
     - rscadd: The job title for Routier is singular now, rather than plural
+  Myrrin:
+    - rscadd: Added the ability to smother someone with thighs as an ERP panel action.
   WeNeedMorePhoron:
     - rscdel: Bombs thrown by non-ckey mobs no longer post admin log
 2026-12-18:
-  NickBelmont:
-    - bugfix: apply_full_job_loadout now actually offers choices for modal classes
   BobProductive:
     - bugfix: Fixes more places where climbing gear could break
   FreeStylaLT:
@@ -792,6 +790,8 @@
         Clarified the names of the newly added toga / longcoats for their bodytype
         compatibility.
     - bugfix: Fixed an overlooked riposte and swingdelay interaction.
+  NickBelmont:
+    - bugfix: apply_full_job_loadout now actually offers choices for modal classes
   OrbisAnima:
     - qol:
         Mortar capacity buffed to 120. Juicing stuff now results in 30 units instead
@@ -912,6 +912,11 @@
   NickBelmont:
     - rscadd: Player spawn portal for event/admin purposes
     - refactor: Made most of player spawn code that doesn't require input its own proc.
+  Quinalion:
+    - qol:
+        Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle
+        or cackle.
+    - qol: Empathic Bond now senses only hollowness from Deadened characters.
   SatinIsle:
     - qol:
         Expands random options for fates fool. Makes it display better on description
@@ -922,32 +927,24 @@
   Voidastra:
     - rscadd: 4 new cowbell sounds
     - code_imp: changed current code of cowbell collars to reflect the new sounds
+  dopamiin0:
+    - bugfix: scythe conjured levies should no longer be without any weapon skill whatsoever
+  mumblemancer:
+    - bugfix: blood-loss scaling works at 20 con again
+    - rscadd: crossing tripwire can now make U *gulp or *blink
   zeskorion:
     - qol: tinkerer bronze limbs option now allows for individual limb customization
     - balance:
         tinkerer bronze limbs option no longer makes wood prosthetics a free
         vice
     - bugfix: tinkerers now use modal loadout
-  Quinalion:
-    - qol:
-        Deadened characters will no longer involuntarily whimper, moan, giggle, chuckle
-        or cackle.
-    - qol: Empathic Bond now senses only hollowness from Deadened characters.
-  dopamiin0:
-    - bugfix: scythe conjured levies should no longer be without any weapon skill whatsoever
-  mumblemancer:
-    - bugfix: blood-loss scaling works at 20 con again
-    - rscadd: crossing tripwire can now make U *gulp or *blink
 2026-12-22:
-  Myrrin:
-    - rscadd: Spinneret Virtue
-  Ryumi:
-    - bugfix: Shrine Guardian now uses choice modals like other classes
-    - balance: Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER.
   JustSomeGal:
     - bugfix:
         The Duke's closet now has the items inside it rather than dumping all
         its contents onto the floor when they're spawned.
+  Myrrin:
+    - rscadd: Spinneret Virtue
   OrbisAnima:
     - balance:
         Removes the stat debuff for Excomunicado and Apostate. The stress event
@@ -968,6 +965,9 @@
     - rscadd: Added two types of lula kebab, a skewer rooted in Ranesheni cuisine.
   ReezeBL:
     - bugfix: no-armor gloves can be put into other gloves aesthetical storage now.
+  Ryumi:
+    - bugfix: Shrine Guardian now uses choice modals like other classes
+    - balance: Shrine Guardian had its stats changed to 2 SPD, 2 WIL, and 1 PER.
   WeNeedMorePhoron:
     - rscadd:
         Gave steward / clerk a button to take from royal stockpile, one item at
@@ -1520,6 +1520,8 @@
         dwarven chest hair works after 3 fucking years by teh weay. 3 wyears.
         is that fucked up or what
 2026-12-31:
+  SomeDeviant:
+    - rscadd: Added AP Sync 12.14.26
   Potatocrip:
     - bugfix: Vital Essence from the Hemophage vice now metabolizes properly
     - bugfix: Hemophage vice restricts species and overrides traits as intended
