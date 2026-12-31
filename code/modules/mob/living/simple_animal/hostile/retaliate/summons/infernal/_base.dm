@@ -5,12 +5,10 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/Initialize(mapload)
 	. = ..()
 	desc += span_bold(" It does not belong to this plane.") // To hint that they may be summoned.
-	ADD_TRAIT(src, TRAIT_NOFIRE, "[type]")
-	ADD_TRAIT(src, TRAIT_NOBREATH, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_NOBREATH, TRAIT_GENERIC) /// OV edit, had to kill both fire immunity and lava immunity for silverweak to work on them. This is a bandaid solution.
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_SILVER_WEAK, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
-	weather_immunities += "lava"
 	AddComponent(/datum/component/ai_aggro_system)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/Life()
