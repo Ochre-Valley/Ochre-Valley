@@ -19,7 +19,10 @@ export const VenturesSection = (props: { v: VenturesSnapshot }) => {
           title="Smuggling"
           items={[
             { label: 'Orders delivered', value: v.orders_delivered },
-            { label: 'Total paid', value: v.paid_to_carriers + v.paid_to_bathhouse },
+            {
+              label: 'Total paid',
+              value: v.paid_to_carriers + v.paid_to_bathhouse,
+            },
           ]}
         />
         <div style={twoColumnLayout}>
@@ -50,7 +53,10 @@ export const VenturesSection = (props: { v: VenturesSnapshot }) => {
         <SummarySegment
           title="Vaults & Artifacts"
           items={[
-            { label: 'Vault income', value: v.bathhouse_vault_income + v.keep_vault_income },
+            {
+              label: 'Vault income',
+              value: v.bathhouse_vault_income + v.keep_vault_income,
+            },
             { label: 'Artifacts shipped', value: v.artifacts_shipped },
           ]}
         />
@@ -59,11 +65,23 @@ export const VenturesSection = (props: { v: VenturesSnapshot }) => {
             <div style={columnSubheadStyle}>Vaults</div>
             <table style={twoColTable}>
               <tbody>
-                <Row label="Bathhouse Vault Income" value={v.bathhouse_vault_income} />
-                <Row label="Bathhouse Vault Tithe" value={v.bathhouse_vault_tithe} />
-                <Row label="Bathhouse Vault Artifacts" value={v.bathhouse_vault_artifacts} />
+                <Row
+                  label="Bathhouse Vault Income"
+                  value={v.bathhouse_vault_income}
+                />
+                <Row
+                  label="Bathhouse Vault Tithe"
+                  value={v.bathhouse_vault_tithe}
+                />
+                <Row
+                  label="Bathhouse Vault Artifacts"
+                  value={v.bathhouse_vault_artifacts}
+                />
                 <Row label="Keep Vault Income" value={v.keep_vault_income} />
-                <Row label="Keep Vault Artifacts" value={v.keep_vault_artifacts} />
+                <Row
+                  label="Keep Vault Artifacts"
+                  value={v.keep_vault_artifacts}
+                />
               </tbody>
             </table>
           </div>
@@ -93,7 +111,10 @@ export const VenturesSection = (props: { v: VenturesSnapshot }) => {
             <table style={twoColTable}>
               <tbody>
                 <Row label="Dungeons Cleared" value={v.dungeons_cleared} />
-                <Row label="Greater Challenges Taken" value={v.challenges_taken} />
+                <Row
+                  label="Greater Challenges Taken"
+                  value={v.challenges_taken}
+                />
                 <Row label="Greater Challenges Won" value={v.challenges_won} />
                 <Row label="Value of Valuables" value={v.valuables_value} />
                 <Row label="Threat Bands Cleared" value={v.threat_bands} />

@@ -930,11 +930,13 @@ const LoadoutDisplay = () => {
     ? []
     : Array.from(
         new Set(
-          displayItems.slice(0, limit).flatMap((item) =>
-            (item.preview_layers || [])
-              .map((layer) => tintKey(layer.color))
-              .filter((key): key is string => !!key),
-          ),
+          displayItems
+            .slice(0, limit)
+            .flatMap((item) =>
+              (item.preview_layers || [])
+                .map((layer) => tintKey(layer.color))
+                .filter((key): key is string => !!key),
+            ),
         ),
       );
 

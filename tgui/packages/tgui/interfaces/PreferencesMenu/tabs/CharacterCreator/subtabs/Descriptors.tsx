@@ -136,9 +136,8 @@ const MechanicalDescriptions = () => {
         Custom descriptor rules:
       </Box>
       <Box inline mb={1}>
-        No immersion breaking words. No overtly sexual
-        descriptors. Look at the pre-written descriptors for examples of what is
-        acceptable.
+        No immersion breaking words. No overtly sexual descriptors. Look at the
+        pre-written descriptors for examples of what is acceptable.
       </Box>
       <LabeledGridList>
         {descriptors_custom.map((desc) => (

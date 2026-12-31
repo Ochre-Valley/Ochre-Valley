@@ -359,7 +359,10 @@ const Participation = (props: { c: ContractsSnapshot }) => {
           { label: 'Connected', value: c.connected_total },
           {
             label: 'Joined',
-            value: withPct(c.joined_total, pct(c.joined_total, c.connected_total)),
+            value: withPct(
+              c.joined_total,
+              pct(c.joined_total, c.connected_total),
+            ),
           },
           {
             label: 'Observed only',

@@ -168,9 +168,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   />
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Evict and occupy with one of this dungeon's factions."
-                  >
+                  <Tooltip content="Evict and occupy with one of this dungeon's factions.">
                     <Dropdown
                       icon="arrows-rotate"
                       iconOnly
@@ -186,9 +184,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   </Tooltip>
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Set the threat level of the next occupation."
-                  >
+                  <Tooltip content="Set the threat level of the next occupation.">
                     <Dropdown
                       icon="shield-halved"
                       iconOnly
@@ -204,9 +200,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   </Tooltip>
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Give one room this type on the next occupation, if a room can take it."
-                  >
+                  <Tooltip content="Give one room this type on the next occupation, if a room can take it.">
                     <Dropdown
                       icon="door-open"
                       iconOnly

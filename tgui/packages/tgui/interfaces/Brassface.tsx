@@ -108,7 +108,9 @@ const LockedView = (props: { motto: string; canRead: boolean }) => (
 
 export const Brassface = () => {
   const { act, data } = useBackend<BrassfaceData>();
-  const [tab, setTab] = useState<'shop' | 'hoard' | 'orders' | 'market'>('shop');
+  const [tab, setTab] = useState<'shop' | 'hoard' | 'orders' | 'market'>(
+    'shop',
+  );
   const canRead = !!data.can_read;
   const isPublic = !!data.is_public;
   const locked = !!data.locked;

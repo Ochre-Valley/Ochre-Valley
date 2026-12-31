@@ -27,8 +27,7 @@ export function DetailStrip() {
   const notorious = isNotoriousKind(quest?.kind, quest_static);
   const warband = selected_view === VIEW_WARBAND;
   const questRoom = quest_static.mob_cap - (quest?.mob_total ?? 0);
-  const lieutenantRoom =
-    quest_static.mob_cap - (quest?.lieutenant_total ?? 0);
+  const lieutenantRoom = quest_static.mob_cap - (quest?.lieutenant_total ?? 0);
   const questControls = !!quest_open && (
     <>
       <Stack.Item>

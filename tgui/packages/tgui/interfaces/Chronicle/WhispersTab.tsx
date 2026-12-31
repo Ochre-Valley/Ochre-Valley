@@ -14,9 +14,7 @@ const WhisperColumn = (props: {
   return (
     <div style={{ flex: 1, minWidth: 0, padding: '0 15px' }}>
       <TabHeading color={accent}>{title}</TabHeading>
-      {entries.length === 0 && (
-        <CenteredEmpty>{empty}</CenteredEmpty>
-      )}
+      {entries.length === 0 && <CenteredEmpty>{empty}</CenteredEmpty>}
       {entries.map((entry, index) => (
         <div
           key={index}

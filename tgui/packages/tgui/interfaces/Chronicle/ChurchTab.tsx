@@ -8,11 +8,7 @@ import {
   subTabStyle,
   TabHeading,
 } from './shared';
-import type {
-  ChurchSnapshot,
-  DevotionPurchase,
-  VicarElection,
-} from './types';
+import type { ChurchSnapshot, DevotionPurchase, VicarElection } from './types';
 
 const GOLD = '#d6b85f';
 const GOLD_INK = tintedInk(GOLD);
@@ -46,9 +42,7 @@ const BranchList = (props: { purchases: DevotionPurchase[] }) => {
             .map((entry) => (
               <div key={`${entry.name}-${entry.time}`} style={entryStyle}>
                 <div>{entry.name}</div>
-                <div style={{ color: INK_SOFT }}>
-                  Purchased at {entry.time}
-                </div>
+                <div style={{ color: INK_SOFT }}>Purchased at {entry.time}</div>
               </div>
             ))}
         </div>

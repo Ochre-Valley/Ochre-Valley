@@ -5,11 +5,7 @@ import { Window } from '../layouts';
 import { DayDetail } from './Calendar/DayDetail';
 import { MonthGrid } from './Calendar/MonthGrid';
 import { Nav } from './Calendar/Nav';
-import {
-  type CalendarData,
-  eventsForDay,
-  IRL_MONTHS,
-} from './Calendar/shared';
+import { type CalendarData, eventsForDay, IRL_MONTHS } from './Calendar/shared';
 import { WeekdayHeader } from './Calendar/WeekdayHeader';
 import {
   FONT_BODY,

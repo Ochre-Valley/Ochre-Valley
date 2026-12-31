@@ -1,4 +1,4 @@
-import { panelStyle, PersonEntry } from './PersonEntry';
+import { PersonEntry, panelStyle } from './PersonEntry';
 import { CenteredEmpty, TabHeading } from './shared';
 import type { ChroniclePerson } from './types';
 

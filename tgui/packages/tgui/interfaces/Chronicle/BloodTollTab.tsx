@@ -27,9 +27,7 @@ const TollCard = (props: { group: TollGroup }) => {
           paddingBottom: '6px',
         }}
       >
-        <span style={{ letterSpacing: '0.1em' }}>
-          {group.label}
-        </span>
+        <span style={{ letterSpacing: '0.1em' }}>{group.label}</span>
         <span style={{ fontSize: '1.4em' }}>{group.total}</span>
       </div>
       {group.rows.map((row) => (
@@ -66,9 +64,7 @@ const GradeCard = (props: { toll: BloodTollSnapshot }) => {
         width: '70%',
       }}
     >
-      <div style={{ color, fontSize: '5em', lineHeight: 1 }}>
-        {grade.grade}
-      </div>
+      <div style={{ color, fontSize: '5em', lineHeight: 1 }}>{grade.grade}</div>
       <div
         style={{
           color,

@@ -133,10 +133,7 @@ const HeaderStat = (props: { label: string; value: React.ReactNode }) => (
   </div>
 );
 
-const ReserveHeader = (props: {
-  data: ZadcoteData;
-  onHelp: () => void;
-}) => {
+const ReserveHeader = (props: { data: ZadcoteData; onHelp: () => void }) => {
   const { data, onHelp } = props;
   const lowReserve =
     data.reserve <= Math.max(2, Math.floor(data.reserve_start * 0.2));

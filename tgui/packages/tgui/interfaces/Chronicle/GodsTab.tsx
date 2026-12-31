@@ -100,9 +100,7 @@ export const GodsTab = (props: { gods: GodsSnapshot }) => {
       </div>
       <TabHeading color={HEADING}>Gods&apos; Events</TabHeading>
       {!meddled && (
-        <CenteredEmpty>
-          The Gods did not meddle with mortals, yet
-        </CenteredEmpty>
+        <CenteredEmpty>The Gods did not meddle with mortals, yet</CenteredEmpty>
       )}
       {meddled && (
         <div style={gridStyle(3)}>

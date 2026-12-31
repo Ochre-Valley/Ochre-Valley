@@ -230,12 +230,7 @@ export const HealPanel = () => {
   const { name, is_human, dead } = data;
 
   return (
-    <Window
-      title={`Heal: ${name}`}
-      width={640}
-      height={560}
-      theme="parchment"
-    >
+    <Window title={`Heal: ${name}`} width={640} height={560} theme="parchment">
       <Window.Content scrollable>
         <div style={compactPageStyle}>
           <div style={headerStyle}>
@@ -452,9 +447,7 @@ const Wounds = () => {
     <>
       <div style={headingStyle}>Wounds</div>
       {wounds.length === 0 ? (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>
-          No wounds.
-        </div>
+        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>No wounds.</div>
       ) : (
         <table style={tableStyle}>
           <thead>
