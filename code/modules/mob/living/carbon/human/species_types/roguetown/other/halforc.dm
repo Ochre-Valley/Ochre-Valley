@@ -133,6 +133,7 @@
 		"Iron Splinter" = SKIN_COLOR_IRON_SPLINTER,
 		"Glass Crag" = SKIN_COLOR_GLASS_CRAG,
 		"Daemonscar" = SKIN_COLOR_DAEMONSCAR,
+		"Stoneground" = SKIN_COLOR_STONEGROUND,
 		//Caustic edit
 		"Avalanche" = SKIN_COLOR_AVALANCHE,
 		"Grove-Ward" = SKIN_COLUR_GROVE_WARD,

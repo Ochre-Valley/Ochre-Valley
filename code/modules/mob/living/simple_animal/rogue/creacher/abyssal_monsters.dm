@@ -35,6 +35,7 @@
 /mob/living/simple_animal/hostile/rogue/dreamfiend/major
 	mob_size = MOB_SIZE_LARGE
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	icon = 'icons/mob/abyssal_medium.dmi'
 	name = "major dream fiend"
 	pixel_x = -4
@@ -98,7 +99,6 @@
 
 /mob/living/simple_animal/hostile/rogue/dreamfiend/ancient/Initialize(mapload)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE, TRAIT_GENERIC)
