@@ -238,7 +238,7 @@
 			if(source_spell?.spell_guard_check(L))
 				ticks_remaining = max(0, ticks_remaining - 1)
 				continue
-			if(istype(caster) && !QDELETED(caster))
+			if(istype(caster) && !QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, tick_damage, targeted_zone, BCLASS_CUT, spell_name = "Twister", damage_type = BRUTE, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
