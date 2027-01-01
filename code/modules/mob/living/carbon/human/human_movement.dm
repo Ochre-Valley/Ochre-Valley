@@ -120,14 +120,49 @@
 
 // ===== MOUNTING PONIES =====
 
+//OV EDIT
 /mob/living/carbon/human/post_buckle_mob(mob/living/M)
-	return
+	. = ..()
+	if(HAS_TRAIT(src, TRAIT_MOUNTABLE))
+		add_verb(src, /mob/living/carbon/human/proc/toggle_mount_control)
+
+/mob/living/carbon/human/post_unbuckle_mob(mob/living/M)
+	. = ..()
+	if(!has_buckled_mobs())
+		remove_verb(src, /mob/living/carbon/human/proc/toggle_mount_control)
+//OV EDIT END
 
 /mob/living/carbon/human/relaymove(mob/user, direction)
 	if(!HAS_TRAIT(src, TRAIT_MOUNTABLE) || buckle_lying > 0)
 		return ..()
-	var/datum/component/riding/riding_datum = GetComponent(/datum/component/riding)
-	return riding_datum?.handle_ride(user, direction)
+	//OV EDIT
+	var/datum/component/riding/human/riding_datum = GetComponent(/datum/component/riding/human)
+	if(!riding_datum || !riding_datum.rider_controls_mount)
+		return FALSE
+	return riding_datum.handle_ride(user, direction)
+	//OV EDIT END
+
+//OV EDIT
+/mob/living/carbon/human/proc/toggle_mount_control()
+	set name = "Toggle Rider Control"
+	set category = "IC"
+
+	if(!HAS_TRAIT(src, TRAIT_MOUNTABLE))
+		return
+	var/datum/component/riding/human/riding_datum = GetComponent(/datum/component/riding/human)
+	if(!riding_datum || !has_buckled_mobs())
+		return
+
+	riding_datum.rider_controls_mount = !riding_datum.rider_controls_mount
+	if(riding_datum.rider_controls_mount)
+		to_chat(src, span_notice("I give my rider control of my movement."))
+		if(riding_datum.driver)
+			to_chat(riding_datum.driver, span_notice("[src] gives you control of their movement."))
+	else
+		to_chat(src, span_notice("I take back control of my movement."))
+		if(riding_datum.driver)
+			to_chat(riding_datum.driver, span_notice("[src] takes back control of their movement."))
+//OV EDIT END
 
 /mob/living/carbon/human/Knockdown(amount, updating = TRUE)
 	. = ..() // parent Knockdown
