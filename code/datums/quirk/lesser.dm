@@ -33,14 +33,6 @@
 	added_traits = list(TRAIT_UNSEEMLY)
 	ui_fa_icon = "eye-slash"
 
-/datum/quirk/tainted
-	name = "Tainted"
-	desc = "My lux bears some manner of curse; it cannot be safely transplanted."
-	mechdesc = "You will be unable to donate lux to revive others."
-	added_traits = list(TRAIT_TAINTEDLUX)
-	restricted_species = list(/datum/species/tieberian, /datum/species/construct/metal)
-	ui_fa_icon = "circle-half-stroke"
-
 /datum/quirk/outdoorsman
 	name = "Outdoorsy"
 	desc = "I feel at home in the wyld. Sleeping in tree branches is almost as comfortable as a bed to me."
@@ -70,23 +62,20 @@
 	added_traits = list(TRAIT_NIGHT_OWL_LESSER)
 	ui_fa_icon = "moon"
 
-/datum/quirk/nistean
-	name = "Nistean"
-	desc = "For religious or digestive reasons, I've sworn off meat. Abyssor's gifts, however, are fair game."
-	added_traits = list(TRAIT_NISTEAN)
-	ui_fa_icon = "fish-fins"
-
-/datum/quirk/vegan
-	name = "Végétal" // it's otavan. why? was a suggestion, and it fits best with genesism as a religious thing (loving all creation or w/e as opposed to "dendor wants us to eat each other")
-	desc = "For religious or digestive reasons, I've sworn off meat, dairy, and everything else that comes from animals."
-	added_traits = list(TRAIT_VEGAN) // this is really, _really_ restrictive - it's genuinely kind of impressive to stick to this?
-	ui_fa_icon = "seedling"
-
 /datum/quirk/nihilist
 	name = "Nihilist"
 	desc = "My past was not a gentle one—through service, desperation, or repeated exposure, I have become desensitized to death and dismemberment. The soul recoils in disgust as the body stands on business unmoved."
 	added_traits = list(TRAIT_NIHILIST)
 	ui_fa_icon = "skull"
+
+/datum/quirk/familiar_bond
+	name = "Familiar Bond"
+	desc = "Though I may be without arcyne power, I have gained the bond of a magickal familiar. I will gain the spell of \"Summon Familiar\", which allows me to summon a singular familiar without the need for a binding array or arcyne prowess. I do not have access to planar pacts or any other part of binding through my quirk alone."
+	ui_fa_icon = "paw"
+
+/datum/quirk/familiar_bond/apply_to_human(mob/living/carbon/human/recipient)
+	. = ..()
+	recipient.mind?.AddSpell(new /datum/action/cooldown/spell/summon_familiar)
 
 /datum/quirk/feytouched
 	name = "Feytouched"
@@ -206,3 +195,27 @@
 	var/choice = tgui_input_list(recipient, "What colour is your blood?", "ODD BLOOD", colours)
 	if(choice && !QDELETED(recipient))
 		recipient.dna.species.blood_color = colours[choice]
+
+//OV add
+/datum/quirk/bigdrinker
+	name = "Heavy Drinker"
+	desc = "Whether by habit or upbringing, my liver has gotten used to my usual alcohol consumption."
+	mechdesc = "The boozepower of alcohol is reduced by half - this means it takes more alcohol to get drunk, and it takes more alcohol to inflict organ damage."
+	added_traits = list(TRAIT_DRUNKARD)
+	restricted_species = list(/datum/species/construct/metal)
+	ui_fa_icon = "whiskey-glass"
+
+/datum/quirk/lightdrinker
+	name = "Teetotaler"
+	desc = "I've never touched alcohol, for a variety of reasons - and my liver hasn't gotten used to it as a consequence."
+	mechdesc = "The boozepower of alcohol is doubled - it takes less alcohol to get you drunk, and it's easier to hit lethal amounts of intoxication."
+	added_traits = list(TRAIT_TEETOTALER)
+	restricted_species = list(/datum/species/construct/metal)
+	ui_fa_icon = "beer-mug-empty"
+
+/datum/quirk/liarliar
+	name = "Dishonest Politics"
+	desc = "They say that being honest about where you stand helps you know who your friends and enemies are. I consider that a bit foolish, when I can play all the sides on the table with them being none the wiser..."
+	mechdesc = "Your political faction is concealed from common examinations, instead reflecting the faction of the person who is examining you. Note that taking regency (or otherwise being the proper ruler) will still announce your true faction."
+	added_traits = list(TRAIT_DISHONEST_FACTION)
+	ui_fa_icon = "comment-dots"

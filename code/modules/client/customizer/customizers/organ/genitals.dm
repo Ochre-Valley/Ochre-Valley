@@ -492,6 +492,7 @@
 	sprite_accessories = list(
 		/datum/sprite_accessory/breasts/pair,
 		//OV ADD START
+		/datum/sprite_accessory/breasts/ap/pair,
 		/datum/sprite_accessory/breasts/hyper/pair,
 		//OV ADD END
 		)
@@ -506,6 +507,9 @@
 		/datum/sprite_accessory/breasts/quad,
 		/datum/sprite_accessory/breasts/sextuple,
 		//OV ADD START
+		/datum/sprite_accessory/breasts/ap/pair,
+		/datum/sprite_accessory/breasts/ap/quad,
+		/datum/sprite_accessory/breasts/ap/sextuple,
 		/datum/sprite_accessory/breasts/hyper/pair,
 		/datum/sprite_accessory/breasts/hyper/quad,
 		/datum/sprite_accessory/breasts/hyper/sextuple,

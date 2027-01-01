@@ -268,6 +268,9 @@
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.merctype = 7
+	//OV add - not the most elegant solution but lets gun grenzels have spare ammo on hand like before, subclass choices need an upstream PR to let us stuff stuff into special items
+	if(H.mind)
+		H.mind.special_items["Spare Bullet Pouch"] = /obj/item/quiver/bulletpouch/iron
 
 /datum/class_choice/armbrustschutze_armor
 	name = "Armor"
@@ -308,7 +311,7 @@
 			"skills" = list(
 				/datum/skill/combat/firearms = SKILL_LEVEL_MASTER,
 			),
-			"beltr" = /obj/item/quiver/bulletpouch/iron,
+			"beltr" = /obj/item/quiver/bulletpouch/powderkit/hollowpoint,
 			"r_hand" = /obj/item/gun/ballistic/revolver/grenadelauncher/arquebus,
 		),
 		//OV ADD END
