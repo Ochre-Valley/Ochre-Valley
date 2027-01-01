@@ -82,7 +82,7 @@
 	if(spinning)
 		return
 	icon_state = "wheelwight_spin"
-	playsound(get_turf(target), 'sound/effects/net_impact.ogg', 100)
+	playsound(src, 'sound/effects/net_impact.ogg', 200)
 	spinning = TRUE
 	addtimer(CALLBACK(src, PROC_REF(roll_spell)), 5 SECONDS)
 
@@ -90,7 +90,7 @@
 	if(stat == DEAD)
 		return
 	var/our_roll = rand(1,8)
-	playsound(get_turf(target), 'sound/magic/mockery.ogg', 100)
+	playsound(src, 'sound/magic/mockery.ogg', 200)
 	switch(our_roll)
 		if(1)
 			icon_state = "wheelwight_n"
@@ -207,7 +207,7 @@
 	bolt.def_zone = ran_zone()
 	bolt.preparePixelProjectile(target, src)
 	visible_message(span_danger("[src] hurls a bolt of lightning at [target]!"))
-	playsound(src, 'sound/magic/lightning.ogg', 100, TRUE)
+	playsound(src, 'sound/magic/lightning.ogg', 200, TRUE)
 	bolt.fire()
 
 //5 spawn weirdos
@@ -268,7 +268,7 @@
 	fireball.def_zone = ran_zone()
 	fireball.preparePixelProjectile(target, src)
 	visible_message(span_danger("[src] hurls a fireball at [target]!"))
-	playsound(src, 'sound/magic/fireball.ogg', 100, TRUE)
+	playsound(src, 'sound/magic/fireball.ogg', 200, TRUE)
 	fireball.fire()
 
 
