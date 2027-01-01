@@ -1,0 +1,11 @@
+2027-01-01:
+  SatinIsle:
+  - bugfix: Gives back all the legendary mobs their voicelines (plus some additional
+      ones).
+  - qol: Gives werewolves access to their human-forms genitals for use in the ERP
+      panel.
+  - bugfix: Make sure they have the same pronouns as human form too.
+  mumblemancer:
+  - qol: devs rejoice, you no longer have to set your PVP pref to join on localhost.
+  theXDkidoflol:
+  - rscadd: Added bellyspawning
