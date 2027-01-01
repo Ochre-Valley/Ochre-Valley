@@ -149,6 +149,19 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 			flaws++
 	if(flaws >= 2)
 		.++
+//OV add - allow quirk virtues to bump up the cap themselves. To prevent things from being too silly, we assume the cap is two slots
+	var/datum/virtue/virtue_type = prefs.virtue
+	var/datum/virtue/virtuetwo_type = prefs.virtuetwo
+	var/datum/virtue/extravirtue_type = prefs.extravirtue
+
+	if(. >= 2)
+		return . //return if we're at the cap already
+
+	if(istype(virtue_type,/datum/virtue/utility/lesserquirk) || istype(virtuetwo_type,/datum/virtue/utility/lesserquirk) || istype(extravirtue_type,/datum/virtue/utility/lesserquirk))
+		.++
+
+	if(istype(virtue_type,/datum/virtue/utility/greaterquirk)|| istype(virtuetwo_type,/datum/virtue/utility/greaterquirk) || istype(extravirtue_type,/datum/virtue/utility/greaterquirk))
+		. = 2
 
 /proc/apply_prefs_quirk(mob/living/carbon/human/character, client/player)
 	if (!player)

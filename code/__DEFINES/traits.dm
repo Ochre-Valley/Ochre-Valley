@@ -536,6 +536,8 @@
 #define TRAIT_DISHONEST_FACTION "Dishonest Politics"
 /// OV Add Start - Trait given only temporarily to prevent being able to Z fall (at all)
 #define TRAIT_PREVENT_Z_FALL "Prevent Z fall" // DO NOT GIVE THIS UNDER NORMAL CIRCUMSTANCES
+#define TRAIT_HIGH_STANDARDS "High Standards"
+#define TRAIT_VERYHIGH_STANDARDS "Very High Standards"
 //OV File End
 
 // If you want description to show up you gotta have the trait name defined BEFORE this lol
@@ -879,6 +881,8 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	//OV Add Start
 	TRAIT_LYFE_DRINK = span_bloody("I hunger for fresh lyfe's blood."),
 	TRAIT_FEYCURSED = span_info("I was born, or rescued from certain death, under strange circumstances, unaided by the divine."),
+	TRAIT_HIGH_STANDARDS = span_warning("I hate blood staying on my equipment, and I can only bear to have proper goods for gear replacements, none of this scavenging nonsense."),
+	TRAIT_VERYHIGH_STANDARDS = span_warning("I hate blood staying on my equipment, and I can only bear to replace my gear with fine quality gear only smiths can provide."),
 	//our quirks, no need to fully sync this up
 	TRAIT_DRUNKARD = span_info("I've put my liver through many things throughout my lyfe, and it's much more able of handling a strong drink as a consequence."),
 	TRAIT_TEETOTALER = span_info("Alcohol's something I've tried to avoid, and it doesn't take as much for me to experience its effects as a consequence."),

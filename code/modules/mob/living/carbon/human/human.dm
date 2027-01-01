@@ -1152,3 +1152,24 @@
 			add_stress(/datum/stressevent/unlanded_noble_bloody_equipment)
 		else if(!any_bloody && has_stress_event(/datum/stressevent/unlanded_noble_bloody_equipment))
 			remove_stress(/datum/stressevent/unlanded_noble_bloody_equipment)
+	//OV add - time to do the same for our own traits
+	if(HAS_TRAIT(src, TRAIT_HIGH_STANDARDS) || HAS_TRAIT(src, TRAIT_VERYHIGH_STANDARDS))
+		var/ojoumode = HAS_TRAIT(src, TRAIT_VERYHIGH_STANDARDS) // if true, we're checking for AT LEAST fine quality goods, not standard
+		var/any_bad = FALSE
+		var/any_bloody = FALSE
+		for(var/obj/item/I in get_equipped_items())
+			if((I.item_quality != ITEM_QUALITY_WORN) && (I.item_quality != ITEM_QUALITY_GIFT) && (I.item_quality < (ojoumode ? ITEM_QUALITY_FINE : ITEM_QUALITY_STANDARD)))
+				any_bad = TRUE
+			if(!cmode && (HAS_BLOOD_DNA(I) || I.GetComponent(/datum/component/decal/blood)))
+				any_bloody = TRUE
+			if(any_bad && (cmode || any_bloody))
+				break
+		if(any_bad && !has_stress_event(/datum/stressevent/unlanded_noble_shitty_equipment))
+			add_stress(/datum/stressevent/unlanded_noble_shitty_equipment)
+		else if(!any_bad && has_stress_event(/datum/stressevent/unlanded_noble_shitty_equipment))
+			remove_stress(/datum/stressevent/unlanded_noble_shitty_equipment)
+
+		if(any_bloody && !has_stress_event(/datum/stressevent/unlanded_noble_bloody_equipment))
+			add_stress(/datum/stressevent/unlanded_noble_bloody_equipment)
+		else if(!any_bloody && has_stress_event(/datum/stressevent/unlanded_noble_bloody_equipment))
+			remove_stress(/datum/stressevent/unlanded_noble_bloody_equipment)

@@ -133,3 +133,14 @@
 /datum/virtue/utility/spinnerets/apply_to_human(mob/living/carbon/human/recipient)
 	if (!recipient.mind?.has_spell(/datum/action/cooldown/spell/touch/cocoon))
 		recipient.mind?.AddSpell(new /datum/action/cooldown/spell/touch/cocoon)
+
+/datum/virtue/utility/lesserquirk
+	name = "Naturally Quirky"
+	desc = "Fate has designated me to have one odder quirk than most, though I've learned to live with it."
+	ui_fa_icon = "chevron-up"
+
+/datum/virtue/utility/greaterquirk
+	name = "Quirk of Nature (-2 TRI)"
+	desc = "I was born as though the gods had fated me to have unusual circumstances - I carry multiple quirks many would find unusual."
+	ui_fa_icon = "chevron-up"
+	triumph_cost = 2
