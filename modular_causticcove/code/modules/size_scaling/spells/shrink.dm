@@ -7,6 +7,7 @@
 	drawmessage = "I prepare to perform a arcyne incantation."
 	dropmessage = "I release my arcyne focus."
 	overlay_state = "size-change"
+	ignore_cockblock = TRUE //for WWs, mainly
 	castdrain = 50
 	chargetime = 10
 	cost = 1
@@ -39,7 +40,7 @@
 		return
 	if(!isliving(target))
 		return
-	
+
 	var/mob/living/target_live = target
 	if(target_scale == target_live.size_multiplier)
 		return
@@ -51,7 +52,7 @@
 	var/datum/status_effect/buff/sizechanged/size_status = target_live.apply_status_effect(/datum/status_effect/buff/sizechanged)
 	if(istype(size_status))
 		size_status.original_scale = target_live.size_multiplier
-	
+
 	target_live.resize(target_scale, allow_stripping = TRUE) //OV EDIT
 	qdel(src)
 
@@ -60,7 +61,7 @@
 		return
 	if(user == target)
 		user.visible_message(span_notice("[user] rapidly changes in size!"), span_notice("I rapidly shrink down!"))
-	else	
+	else
 		user.visible_message(span_notice("[user] touch [target], and they changes in size!"), span_notice("I touch [target] and they shrink in size!"))
 
 /obj/item/melee/touch_attack/sizespell/proc/grow_target(mob/living/target, mob/living/carbon/human/user)
@@ -68,7 +69,7 @@
 		return
 	if(user == target)
 		user.visible_message(span_notice("[user] rapidly changes in size!"), span_notice("I rapidly grow bigger!"))
-	else	
+	else
 		user.visible_message(span_notice("[user] touch [target], and they changes in size!"), span_notice("I touch [target] and they grow in size!"))
 
 /datum/status_effect/buff/sizechanged
