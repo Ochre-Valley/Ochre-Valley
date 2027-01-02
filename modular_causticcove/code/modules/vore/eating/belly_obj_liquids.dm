@@ -1,9 +1,9 @@
 ///////////////////// NUTRITION REAGENT PRODUCTION /////////////////
 
 /obj/belly/proc/HandleBellyReagents()
-	if(show_liquids && reagentbellymode && reagent_mode_flags & DM_FLAG_REAGENTSNUTRI && reagents.total_volume < custom_max_volume && !isnewplayer(owner))
-		if(owner.nutrition >= gen_cost && gen_interval >= gen_time)
-			if(owner.nutrition_percent() >= reagent_gen_cost_limit)
+	if(belly_data.show_liquids && belly_data.reagentbellymode && belly_data.reagent_mode_flags & DM_FLAG_REAGENTSNUTRI && reagents.total_volume < belly_data.custom_max_volume && !isnewplayer(owner))
+		if(owner.nutrition >= gen_cost && gen_interval >= belly_data.gen_time)
+			if(owner.nutrition_percent() >= belly_data.reagent_gen_cost_limit)
 				GenerateBellyReagents()
 			gen_interval = 0
 			return
@@ -11,7 +11,7 @@
 
 /obj/belly/proc/HandleBellyReagentEffects(var/list/touchable_atoms)
 	if(LAZYLEN(contents))
-		if(show_liquids && reagent_touches && reagents.total_volume >= 5)
+		if(belly_data.show_liquids && belly_data.reagent_touches && reagents.total_volume >= 5)
 			var/affecting_amt = reagents.total_volume / max(LAZYLEN(touchable_atoms), 1)
 			if(affecting_amt > 5)
 				affecting_amt = 5
@@ -19,12 +19,12 @@
 				for(var/mob/living/L in touchable_atoms)
 					if(!L.apply_reagents || L.absorbed)
 						continue
-					if((L.digestable && digest_mode == DM_DIGEST))
+					if((L.digestable && belly_data.digest_mode == DM_DIGEST))
 						if(!L.permit_healbelly && is_beneficial) // Healing reagents turned off in preferences!
 							continue
 						if(reagents.total_volume)
 							reagents.trans_to(L, affecting_amt, 1, FALSE)
-					if(L.permit_healbelly && digest_mode == DM_HEAL)
+					if(L.permit_healbelly && belly_data.digest_mode == DM_HEAL)
 						if(is_beneficial && reagents.total_volume)
 							reagents.trans_to(L, affecting_amt, 1, FALSE)
 				for(var/obj/item/I in touchable_atoms)
@@ -42,15 +42,13 @@
 	owner.adjust_nutrition(-gen_cost)
 	for(var/reagent in generated_reagents)
 		reagents.add_reagent(reagent, generated_reagents[reagent])
-	if(count_liquid_for_sprite)
-		owner.handle_belly_update() //This is run whenever a belly's contents are changed.
 	if(LAZYLEN(belly_surrounding))
 		SEND_SIGNAL(src, COMSIG_BELLY_UPDATE_VORE_FX, reagents.total_volume) // Signals vore_fx() reagents updates.
 
 //////////////////////////// REAGENT_DIGEST ////////////////////////
 
 /obj/belly/proc/GenerateBellyReagents_digesting()	//The rate isnt based on selected reagent, due to the fact that the price of the reagent is already paid by nutrient not gained.
-	if(reagents.total_volume + (digest_nutri_gain * gen_amount) <= custom_max_volume) //By default a reagent with an amount of 1 should result in pred getting 100 units from a full health prey
+	if(reagents.total_volume + (digest_nutri_gain * gen_amount) <= belly_data.custom_max_volume) //By default a reagent with an amount of 1 should result in pred getting 100 units from a full health prey
 		for(var/reagent in generated_reagents)
 			reagents.add_reagent(reagent, generated_reagents[reagent] * digest_nutri_gain / gen_cost)
 	else
@@ -58,31 +56,31 @@
 	digest_nutri_gain = 0
 
 /obj/belly/proc/GenerateBellyReagents_digested()
-	if(reagents.total_volume <= custom_max_volume - 25 * gen_amount)
+	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * gen_amount)
 		for(var/reagent in generated_reagents)
 			reagents.add_reagent(reagent, generated_reagents[reagent] * 25)
 	else
 		for(var/reagent in generated_reagents)
-			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (custom_max_volume - reagents.total_volume))
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
 	digest_nutri_gain = 0
 
 //////////////////////////// REAGENT_ABSORB ////////////////////////
 
 /obj/belly/proc/GenerateBellyReagents_absorbing()
-	if(reagents.total_volume <= custom_max_volume - 1.5 * gen_amount) //Going for 1.5 amount of reagent per cycle, can be adjusted in future if need adjustments
+	if(reagents.total_volume <= belly_data.custom_max_volume - 1.5 * gen_amount) //Going for 1.5 amount of reagent per cycle, can be adjusted in future if need adjustments
 		for(var/reagent in generated_reagents)
 			reagents.add_reagent(reagent, generated_reagents[reagent] * 1.5)
 	else
 		for(var/reagent in generated_reagents)
-			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (custom_max_volume - reagents.total_volume))
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
 
 /obj/belly/proc/GenerateBellyReagents_absorbed()
-	if(reagents.total_volume <= custom_max_volume - 25 * gen_amount) //Going for 25 amount of reagent for absorbing the prey, can be adjusted in future if need adjustments
+	if(reagents.total_volume <= belly_data.custom_max_volume - 25 * gen_amount) //Going for 25 amount of reagent for absorbing the prey, can be adjusted in future if need adjustments
 		for(var/reagent in generated_reagents)
 			reagents.add_reagent(reagent, generated_reagents[reagent] * 10)
 	else
 		for(var/reagent in generated_reagents)
-			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (custom_max_volume - reagents.total_volume))
+			reagents.add_reagent(reagent, generated_reagents[reagent] / gen_amount * (belly_data.custom_max_volume - reagents.total_volume))
 
 //////////////////////////// REAGENT_DRAIN ///////////////////////// //Currently not needed, maybe later a specific proc for drain needs to be made - Jack
 
@@ -94,10 +92,10 @@
 // Returns a string which shoul be appended to the Examine output.
 // Yes I know it doesnt look great with 5 almost identical procs in a row, I didnt have a better idea at the time - Jack
 /obj/belly/proc/get_reagent_examine_msg1()
-	if(!fullness1_messages.len)
+	if(!LAZYLEN(belly_data.fullness1_messages))
 		return ""
 	var/formatted_message
-	var/raw_message = pick(fullness1_messages)
+	var/raw_message = pick(belly_data.fullness1_messages)
 
 	formatted_message = replacetext(raw_message,"%belly", get_belly_name())
 	formatted_message = replacetext(formatted_message, "%pred", owner)
@@ -105,10 +103,10 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg2()
-	if(!fullness1_messages.len)
+	if(!LAZYLEN(belly_data.fullness2_messages))
 		return ""
 	var/formatted_message
-	var/raw_message = pick(fullness2_messages)
+	var/raw_message = pick(belly_data.fullness2_messages)
 
 	formatted_message = replacetext(raw_message,"%belly", get_belly_name())
 	formatted_message = replacetext(formatted_message, "%pred", owner)
@@ -116,10 +114,10 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg3()
-	if(!fullness1_messages.len)
+	if(!LAZYLEN(belly_data.fullness3_messages))
 		return ""
 	var/formatted_message
-	var/raw_message = pick(fullness3_messages)
+	var/raw_message = pick(belly_data.fullness3_messages)
 
 	formatted_message = replacetext(raw_message,"%belly", get_belly_name())
 	formatted_message = replacetext(formatted_message, "%pred", owner)
@@ -127,10 +125,10 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg4()
-	if(!fullness1_messages.len)
+	if(!LAZYLEN(belly_data.fullness4_messages))
 		return ""
 	var/formatted_message
-	var/raw_message = pick(fullness4_messages)
+	var/raw_message = pick(belly_data.fullness4_messages)
 
 	formatted_message = replacetext(raw_message,"%belly", get_belly_name())
 	formatted_message = replacetext(formatted_message, "%pred", owner)
@@ -138,10 +136,10 @@
 	return(span_red("[formatted_message]<BR>"))
 
 /obj/belly/proc/get_reagent_examine_msg5()
-	if(!fullness1_messages.len)
+	if(!LAZYLEN(belly_data.fullness5_messages))
 		return ""
 	var/formatted_message
-	var/raw_message = pick(fullness5_messages)
+	var/raw_message = pick(belly_data.fullness5_messages)
 
 	formatted_message = replacetext(raw_message,"%belly", get_belly_name())
 	formatted_message = replacetext(formatted_message, "%pred", owner)
@@ -162,9 +160,9 @@
 	if(!length(touchable_atoms))
 		return
 
-	var/datum/digest_mode/DM = GLOB.digest_modes["[digest_mode]"]
+	var/datum/digest_mode/DM = GLOB.digest_modes["[belly_data.digest_mode]"]
 	if(!DM)
-		log_runtime("Digest mode [digest_mode] didn't exist in the digest_modes list!!")
+		log_runtime("Digest mode [belly_data.digest_mode] didn't exist in the digest_modes list!!")
 		return FALSE
 	if(DM.handle_atoms(src, touchable_atoms))
 		updateVRPanels()
@@ -206,14 +204,3 @@
 			owner.previewing_belly = null
 			return
 		vore_fx(owner,1)
-
-/obj/belly/deserialize(var/list/data)
-	..()
-	reagent_chosen = reagentid
-	ReagentSwitch()
-	STOP_PROCESSING(SSbellies, src)
-	STOP_PROCESSING(SSobj, src)
-	if(speedy_mob_processing)
-		START_PROCESSING(SSobj, src)
-	else
-		START_PROCESSING(SSbellies, src)

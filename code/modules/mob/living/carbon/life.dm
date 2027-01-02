@@ -68,12 +68,12 @@
 		if(!digest_pain)
 			return
 		var/obj/belly/their_belly = loc
-		if(their_belly.mode_flags & DM_FLAG_NUMBING)
+		if(their_belly.belly_data.mode_flags & DM_FLAG_NUMBING)
 			return
 		//the fun of checks:
 		// if the belly they're in has eating_privacy_local set to subtle, it's always silent
 		//if either pred or prey has eating_privacy_global set to subtle, it's silent
-		if(their_belly.eating_privacy_local != "subtle")
+		if(their_belly.belly_data.eating_privacy_local != "subtle")
 			if(src.eating_privacy_global || their_belly.owner.eating_privacy_global)
 				silentdigestionpain = TRUE
 		else
@@ -193,7 +193,7 @@
 	if(!digest_pain)
 		if(isbelly(loc))
 			var/obj/belly/b = loc
-			if(b.digest_mode == DM_DIGEST || b.digest_mode == DM_SELECT)
+			if(b.belly_data.digest_mode == DM_DIGEST || b.belly_data.digest_mode == DM_SELECT)
 				return FALSE
 	//Caustic Edit End
 
@@ -672,7 +672,7 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 		//OV edit
 		else if(istype(loc,/obj/belly))
 			var/obj/belly/our_belly = loc
-			if(our_belly.mode_flags & DM_FLAG_MANA_DRAIN)
+			if(our_belly.belly_data.mode_flags & DM_FLAG_MANA_DRAIN)
 				sleepy_mod = 0
 			else
 				sleepy_mod = 2

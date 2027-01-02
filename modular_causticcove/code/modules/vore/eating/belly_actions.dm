@@ -8,7 +8,7 @@
 		return FALSE
 	// must be checked after alert
 	if(target.loc != src)
-		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
+		to_chat(user, span_warning("\The [target] is no longer in \the [get_belly_name()]."))
 		return FALSE
 
 	if(isliving(user))
@@ -21,7 +21,7 @@
 	target.death()		// To make sure all on-death procs get properly called
 	if(target)
 		if(target.client?.prefs.digestion_noises)
-			if(!fancy_vore)
+			if(!belly_data.fancy_vore)
 				SEND_SOUND(target, sound(get_sfx("classic_death_sounds")))
 			else
 				SEND_SOUND(target, sound(get_sfx("fancy_death_prey")))
@@ -41,7 +41,7 @@
 		to_chat(target, span_warning("You declined the breaking bones attempt."))
 		return FALSE
 	if(target.loc != src)
-		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
+		to_chat(user, span_warning("\The [target] is no longer in \the [get_belly_name()]."))
 		return FALSE
 	var/mob/living/carbon/human/human_target = target
 	var/list/possible_targets = human_target.get_fracturable_organs()
@@ -86,7 +86,7 @@
 		to_chat(target, span_warning("You declined the absorb attempt."))
 		return FALSE
 	if(target.loc != src)
-		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
+		to_chat(user, span_warning("\The [target] is no longer in \the [get_belly_name()]."))
 		return FALSE
 	if(isliving(user))
 		var/mob/living/l = user
@@ -102,7 +102,7 @@
 		to_chat(target, span_warning("You declined the knockout attempt."))
 		return FALSE
 	if(target.loc != src)
-		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
+		to_chat(user, span_warning("\The [target] is no longer in \the [get_belly_name()]."))
 		return FALSE
 	target.AdjustSleeping(500000)
 	to_chat(target, span_warning("\The [user] has put you to sleep, you will remain unconscious until ejected from the belly."))
@@ -114,12 +114,12 @@
 		to_chat(target, span_warning("You declined the egging attempt."))
 		return FALSE
 	if(target.loc != src)
-		to_chat(user, span_warning("\The [target] is no longer in \the [src]."))
+		to_chat(user, span_warning("\The [target] is no longer in \the [get_belly_name()]."))
 		return FALSE
 
 	var/obj/item/vore_egg/egg_in_progress = create_egg()
 	target.forceMove(egg_in_progress)
-	to_chat(user, span_notice("You feel [egg_in_progress] form in [src]."))
+	to_chat(user, span_notice("You feel [egg_in_progress] form in [get_belly_name()]."))
 	to_chat(target, span_notice("You feel [egg_in_progress] form around you."))
 
 	return TRUE

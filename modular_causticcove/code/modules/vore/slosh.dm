@@ -28,13 +28,13 @@
 
 
 /datum/element/slosh/proc/choose_vorefootstep(mob/living/source)
-	//if(step_count++ >= 5)	
+	//if(step_count++ >= 5)
 	var/vore_footstep_volume = 0
 	var/vore_footstep_chance = 0
 	vore_organs_reagents = list()
 	var/total_volume = 0
 	for(var/obj/belly/B in source.vore_organs)
-		if(B.vorefootsteps_sounds)
+		if(B.belly_data.vorefootsteps_sounds)
 			total_volume += B.reagents.total_volume
 		/*vore_organs_reagents += total_volume
 		if(B.show_liquids && B.vorefootsteps_sounds && highest_vol < total_volume)

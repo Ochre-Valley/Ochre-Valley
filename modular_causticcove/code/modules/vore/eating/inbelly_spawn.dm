@@ -34,8 +34,8 @@
 		return
 
 	// Extra caution never hurts
-	if(belly_choice.digest_mode == DM_DIGEST)
-		var/digest_answer = tgui_alert(src, "[belly_choice] is currently set to Digest. Are you sure you want to spawn prey there?", "Inbelly Spawning", list("Yes", "No"))
+	if(belly_choice.belly_data.digest_mode == DM_DIGEST)
+		var/digest_answer = tgui_alert(src, "[belly_choice.get_belly_name()] is currently set to Digest. Are you sure you want to spawn prey there?", "Inbelly Spawning", list("Yes", "No"))
 		if(digest_answer != "Yes")
 			to_chat(potential_prey, span_warning("Something went wrong with predator selecting a belly. Try again?"))
 			to_chat(src, span_warning("Inbelly spawn cancelled."))
@@ -53,7 +53,7 @@
 		return
 
 	// Final confirmation for pred
-	var/confirmation_pred = tgui_alert(src, "Are you certain that you want [potential_prey.client.prefs.real_name] spawned in your [belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
+	var/confirmation_pred = tgui_alert(src, "Are you certain that you want [potential_prey.client.prefs.real_name] spawned in your [belly_choice.get_belly_name()][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
 
 	if(confirmation_pred != "Yes")
 		to_chat(potential_prey, span_warning("Your pred couldn't finish selection. Try again?"))
@@ -63,7 +63,7 @@
 	to_chat(src, span_notice("Waiting for prey's confirmation..."))
 
 	// And final confirmation for prey
-	var/confirmation_prey = tgui_alert(potential_prey, "Are you certain that you want to spawn in [src]'s [belly_choice][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
+	var/confirmation_prey = tgui_alert(potential_prey, "Are you certain that you to spawn in [src]'s [belly_choice.get_belly_name()][absorbed ? ", absorbed" : ""]?", "Inbelly Spawning", list("Yes", "No"))
 
 	if(confirmation_prey == "Yes" && potential_prey && src && belly_choice)
 		//Now we finally spawn them in!
