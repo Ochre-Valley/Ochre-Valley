@@ -19,39 +19,39 @@ GLOBAL_LIST_INIT(vore_idle_message_types, list(
 ))
 
 GLOBAL_LIST_INIT(vore_attr_booleans, list(
-	"b_message_mode" = "message_mode",
-	"b_wetness" = "is_wet",
-	"b_wetloop" = "wet_loop",
-	"b_recycling" = "recycling",
-	"b_storing_nutrition" = "storing_nutrition",
-	"b_contaminates" = "contaminates",
-	"b_tastes" = "can_taste",
-	"b_feedable" = "is_feedable",
-	"b_entrance_logs" = "entrance_logs",
-	"b_item_digest_logs" = "item_digest_logs",
-	"b_hidden_by_armor" = "hidden_by_armor",
-	"b_display_absorbed_examine" = "display_absorbed_examine",
-	"b_temperature_damage" = "temperature_damage",
-	"b_emoteactive" = "emote_active",
-	"b_autotransfer_enabled" = "autotransfer_enabled",
-	"b_disable_hud" = "disable_hud",
-	"b_save_digest_mode" = "save_digest_mode",
-	"b_private_struggle" = "private_struggle",
-	"b_absorbedrename_enabled" = "absorbedrename_enabled",
-	"b_vorespawn_blacklist" = "vorespawn_blacklist",
-	"b_liq_msg_toggle1" = "liquid_fullness1_messages",
-	"b_liq_msg_toggle2" = "liquid_fullness2_messages",
-	"b_liq_msg_toggle3" = "liquid_fullness3_messages",
-	"b_liq_msg_toggle4" = "liquid_fullness4_messages",
-	"b_liq_msg_toggle5" = "liquid_fullness5_messages",
+	"b_message_mode" = nameof(/datum/belly_data::message_mode),
+	"b_wetness" = nameof(/datum/belly_data::is_wet),
+	"b_wetloop" = nameof(/datum/belly_data::wet_loop),
+	"b_recycling" = nameof(/datum/belly_data::recycling),
+	"b_storing_nutrition" = nameof(/datum/belly_data::storing_nutrition),
+	"b_contaminates" = nameof(/datum/belly_data::contaminates),
+	"b_tastes" = nameof(/datum/belly_data::can_taste),
+	"b_feedable" = nameof(/datum/belly_data::is_feedable),
+	"b_entrance_logs" = nameof(/datum/belly_data::entrance_logs),
+	"b_item_digest_logs" = nameof(/datum/belly_data::item_digest_logs),
+	"b_hidden_by_armor" = nameof(/datum/belly_data::hidden_by_armor),
+	"b_display_absorbed_examine" = nameof(/datum/belly_data::display_absorbed_examine),
+	"b_temperature_damage" = nameof(/datum/belly_data::temperature_damage),
+	"b_emoteactive" = nameof(/datum/belly_data::emote_active),
+	"b_autotransfer_enabled" = nameof(/datum/belly_data::autotransfer_enabled),
+	"b_disable_hud" = nameof(/datum/belly_data::disable_hud),
+	"b_save_digest_mode" = nameof(/datum/belly_data::save_digest_mode),
+	"b_private_struggle" = nameof(/datum/belly_data::private_struggle),
+	"b_absorbedrename_enabled" = nameof(/datum/belly_data::absorbedrename_enabled),
+	"b_vorespawn_blacklist" = nameof(/datum/belly_data::vorespawn_blacklist),
+	"b_liq_msg_toggle1" = nameof(/datum/belly_data::liquid_fullness1_messages),
+	"b_liq_msg_toggle2" = nameof(/datum/belly_data::liquid_fullness2_messages),
+	"b_liq_msg_toggle3" = nameof(/datum/belly_data::liquid_fullness3_messages),
+	"b_liq_msg_toggle4" = nameof(/datum/belly_data::liquid_fullness4_messages),
+	"b_liq_msg_toggle5" = nameof(/datum/belly_data::liquid_fullness5_messages),
 ))
 
 GLOBAL_LIST_INIT(vore_attr_damage_types, list(
-	"b_burn_dmg" = "digest_burn",
-	"b_brute_dmg" = "digest_brute",
-	"b_oxy_dmg" = "digest_oxy",
-	"b_tox_dmg" = "digest_tox",
-	"b_clone_dmg" = "digest_clone",
+	"b_burn_dmg" = nameof(/datum/belly_data::digest_burn),
+	"b_brute_dmg" = nameof(/datum/belly_data::digest_brute),
+	"b_oxy_dmg" = nameof(/datum/belly_data::digest_oxy),
+	"b_tox_dmg" = nameof(/datum/belly_data::digest_tox),
+	"b_clone_dmg" = nameof(/datum/belly_data::digest_clone),
 ))
 
 /datum/vore_look/proc/set_attr(mob/user, params)
@@ -65,7 +65,7 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 	if(attr in GLOB.vore_attr_booleans)
 		var/var_name = GLOB.vore_attr_booleans[attr]
 
-		host.vore_selected.vars[var_name] = !host.vore_selected.vars[var_name]
+		host.vore_selected.belly_data.vars[var_name] = !host.vore_selected.belly_data.vars[var_name]
 
 		unsaved_changes = TRUE
 		return TRUE
@@ -78,7 +78,7 @@ GLOBAL_LIST_INIT(vore_attr_damage_types, list(
 		if(!isnum(new_damage))
 			return FALSE
 
-		host.vore_selected.vars[var_name] = CLAMP(new_damage, 0, host.vore_selected.get_unused_digestion_damage() + host.vore_selected.vars[var_name])
+		host.vore_selected.belly_data.vars[var_name] = CLAMP(new_damage, 0, host.vore_selected.get_unused_digestion_damage() + host.vore_selected.belly_data.vars[var_name])
 		host.vore_selected.items_preserved.Cut() // not entirely sure this matters
 
 		unsaved_changes = TRUE
