@@ -73,7 +73,7 @@
 	range = SPELL_RANGE_PROJECTILE
 	spell_damage_scaled = TRUE
 	hitsound = 'sound/combat/newstuck.ogg'
-	var/reduced_damage = SPELL_DMG(22)
+	reduced_damage = SPELL_DMG(22)
 	var/hits = 0
 	var/max_hits = 3
 

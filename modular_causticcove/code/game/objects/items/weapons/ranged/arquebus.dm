@@ -33,7 +33,7 @@
 /obj/item/quiver/bulletpouch
 	name = "arquebus shot pouch" //ov edit- shot
 	desc = "A pouch carrying bullets for firearms."
-	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 	icon_state = "slingpouch"
 	item_state = "slingpouch"
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_NECK

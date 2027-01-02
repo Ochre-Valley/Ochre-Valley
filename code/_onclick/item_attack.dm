@@ -248,6 +248,7 @@
 
 	SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SUCCESS, M, user)
 	SEND_SIGNAL(M, COMSIG_ITEM_ATTACKED_SUCCESS, src, user)
+	SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK_SUCCESS, M, user, src)
 	if(M.attacked_by(src, user))
 		M.on_hit_as_pacifist(user)
 
@@ -595,6 +596,9 @@
 		throw_at(target_turf, dist, 12, user, FALSE)
 
 /turf/proc/attacked_by(obj/item/I, mob/living/user, multiplier)
+	if(density && (turf_flags & TURF_UNBREAKABLE))
+		to_chat(user, span_warning("This wall seems unbreakable.."))
+		return 0
 	var/newforce = get_complex_damage(I, user, blade_dulling)
 	if(!newforce)
 

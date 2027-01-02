@@ -131,17 +131,6 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 
-/atom/movable/screen/plane_master/indoor_mask
-	plane = INDOOR_PLANE
-	mouse_opacity = 0
-	render_target = "*rainzone"
-	appearance_flags = PLANE_MASTER
-
-/atom/movable/screen/plane_master/weather
-	plane = WEATHER_PLANE
-	mouse_opacity = 0
-	appearance_flags = PLANE_MASTER
-
 /atom/movable/screen/plane_master/game_world_fov_hidden
 	name = "game world fov hidden plane master"
 	plane = GAME_PLANE_FOV_HIDDEN
@@ -201,6 +190,11 @@
 	if(mymob.cmode)
 		filters += filter(type = "alpha", render_source = CANOPY_CUTOUT_RENDER_TARGET, flags = MASK_INVERSE)
 		mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/plane_master/seethrough
+	name = "seethrough plane master"
+	plane = SEETHROUGH_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /atom/movable/screen/plane_master/canopy_cutout
 	name = "canopy cutout plane master"
@@ -297,17 +291,32 @@
 	name = "weather effect plane master"
 	plane = WEATHER_EFFECT_PLANE
 	blend_mode = BLEND_OVERLAY
-	screen_loc = "CENTER-2:-16, CENTER"
 	//render_relay_plane = RENDER_PLANE_GAME
 
 /atom/movable/screen/plane_master/weather_effect/Initialize(mapload)
 	. = ..()
 	//filters += filter(type="alpha", render_source=WEATHER_RENDER_TARGET)
 	SSoutdoor_effects.weather_planes_need_vis |= src
+	SSweather.weather_planes += src
+	update_masks()
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
+	SSweather.weather_planes -= src
+
+/atom/movable/screen/plane_master/weather_effect/proc/update_masks()
+	if(SSweather.fog_visual?.active)
+		filters = list(
+			filter(type = "alpha", render_source = WEATHER_RENDER_TARGET),
+			filter(type = "alpha", render_source = O_LIGHTING_VISUAL_RENDER_TARGET, flags = MASK_INVERSE),
+			filter(type = "alpha", render_source = FOG_RENDER_TARGET, flags = MASK_INVERSE),
+		)
+	else if(SSweather.weather_visual?.active)
+		filters = list(filter(type = "alpha", render_source = WEATHER_RENDER_TARGET))
+	else
+		filters = list()
+
 /* Our sunlight planemaster mashes all of our sunlight overlays together into one				*/
 /* The fullscreen then grabs the plane_master with a layer filter, and colours it				*/
 /* We do this so the sunlight fullscreen acts as a big lighting object, in our lighting plane */

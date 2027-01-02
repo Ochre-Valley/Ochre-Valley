@@ -84,6 +84,7 @@
 	dam_icon_f = 'icons/roguetown/mob/bodies/dam/dam_female.dmi'
 	soundpack_m = /datum/voicepack/male
 	soundpack_f = /datum/voicepack/female
+	extra_voice_line_sources = list(VOICE_PACK_MASC_ELF, VOICE_PACK_FEM_ELF)
 	allowed_body_builds = ALL_BODY_BUILDS_ANTHRO //OV EDIT
 	default_body_build_m = BODY_BUILD_BULKY_ANTHRO //OV EDIT
 	default_body_build_f = BODY_BUILD_SLIM_ANTHRO //OV EDIT

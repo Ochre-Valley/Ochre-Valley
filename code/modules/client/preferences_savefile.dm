@@ -581,6 +581,39 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
 
+/datum/preferences/proc/load_loadout_library()
+	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
+	if(!path || !fexists(path))
+		return library
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return library
+	S.cd = "/"
+	var/list/saved
+	S["loadout_library"] >> saved
+	if(!islist(saved))
+		return library
+	for(var/i in 1 to min(length(saved), LOADOUT_LIBRARY_SIZE))
+		var/list/entry = saved[i]
+		if(!islist(entry) || !istext(entry["name"]) || !islist(entry["items"]))
+			continue
+		var/list/items = entry["items"]
+		for(var/item_name in items)
+			if(!(item_name in GLOB.loadout_items_by_name))
+				items -= item_name
+		library[i] = entry
+	return library
+
+/datum/preferences/proc/save_loadout_library(list/library)
+	if(!path || savefile_write_locked)
+		return FALSE
+	var/savefile/S = new /savefile(path)
+	if(!S)
+		return FALSE
+	S.cd = "/"
+	WRITE_FILE(S["loadout_library"], library)
+	return TRUE
+
 /datum/preferences/proc/_load_combat_music(S)
 	var/combat_music_type
 	S["combat_music"] >> combat_music_type
@@ -626,6 +659,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["clothes_pref"]		>> clothes_pref
 	S["voice_type"]			>> voice_type
 	S["voice_pack"]			>> voice_pack
+	S["custom_voice_lines"]	>> custom_voice_lines
 	S["estate_region"]		>> estate_region
 	S["political_faction"]	>> political_faction
 	S["nickname"]			>> nickname
@@ -876,6 +910,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	clothes_pref	= sanitize_inlist(clothes_pref, GLOB.clothespref_list, CLOTHES_M)
 	voice_type		= sanitize_inlist(voice_type, GLOB.voice_types_list, VOICE_TYPE_MASC)
 	voice_pack		= sanitize_inlist(voice_pack, GLOB.voice_packs_list, VOICE_PACK_DEFAULT)
+	validate_custom_voice_lines()
 	if(!estate_choice_name(estate_region))
 		estate_region	= TRADE_REGION_KINGSFIELD
 	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
@@ -1108,6 +1143,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["examine_theme"] , examine_theme)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)
+	WRITE_FILE(S["custom_voice_lines"] , custom_voice_lines)
 	WRITE_FILE(S["estate_region"] , estate_region)
 	WRITE_FILE(S["political_faction"] , political_faction)
 	WRITE_FILE(S["pronouns"] , pronouns)

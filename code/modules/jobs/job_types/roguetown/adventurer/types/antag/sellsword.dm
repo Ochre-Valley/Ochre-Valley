@@ -56,6 +56,7 @@
 					/obj/item/needle/thorn = 1,
 					/obj/item/natural/cloth = 1,
 					/obj/item/flashlight/flare/torch = 1,
+					/obj/item/goldleech = 1,
 					)
 
 	id = /obj/item/mattcoin

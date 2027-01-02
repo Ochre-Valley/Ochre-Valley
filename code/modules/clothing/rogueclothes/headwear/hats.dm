@@ -131,6 +131,15 @@
 	item_state = "chap_alt"
 	color = "#dbcde0"
 
+/obj/item/clothing/head/roguetown/chaperon/greyscale/otavan
+	color = CLOTHING_OTAVAN_BLUE
+
+/obj/item/clothing/head/roguetown/chaperon/greyscale/otavan/orange
+	color = CLOTHING_OTAVAN_ORANGE
+
+/obj/item/clothing/head/roguetown/chaperon/greyscale/etruscan
+	color = CLOTHING_GREEN
+
 /obj/item/clothing/head/roguetown/chaperon/greyscale/shepherd
 	name = "mountaineer's chaperon"
 	desc = "A fashionable citygoer's chaperon worn around an insconspicuous iron skullcap. It has a cute little Mamük brooch on the tip of the hood. Szöréndnížine shepherds spend plenty of time in the city and have taken a liking to the chaperon's exaggerated swagger."
@@ -631,7 +640,7 @@
 		return
 	var/mob/living/carbon/human/wise = user
 	if(wise.get_item_by_slot(SLOT_HEAD) == src)
-		wise.change_stat(STATKEY_INT, -2, "wisehat")
+		wise.change_stat(STATKEY_INT, 0, "wisehat")
 		to_chat(wise, span_red("I lose wisdom."))
 
 /obj/item/clothing/head/roguetown/shawl
@@ -643,6 +652,9 @@
 	name = "turban"
 	desc = "A long, continuous strip of cloth that is wrapped around the top of a persons head. It is worn mostly in the southern reaches of Psydonia."
 	icon_state = "turban"
+
+/obj/item/clothing/head/roguetown/turban/naledi
+	color = CLOTHING_YELLOW_OCHRE
 
 /obj/item/clothing/head/roguetown/articap
 	name = "artificer's cap"
@@ -706,7 +718,7 @@
 	among sailors in particular."
 	body_parts_covered = HEAD|HAIR|EARS|NOSE
 	icon_state = "tricorn"
-	armor = ARMOR_CLOTHING
+	armor = ARMOR_PADDED_BAD
 	max_integrity = 100
 	anvilrepair = null
 	smeltresult = null

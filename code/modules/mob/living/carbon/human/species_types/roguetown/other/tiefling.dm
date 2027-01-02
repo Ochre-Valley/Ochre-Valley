@@ -22,7 +22,7 @@
 	use_skin_tone_wording_for_examine = FALSE
 
 	species_traits = list(EYECOLOR,HAIR,FACEHAIR,LIPS,STUBBLE,OLDGREY,MUTCOLORS) //OV Edit: Color expansion on request
-		
+
 	///OV Edit
 	allowed_taur_types = list(
 		/obj/item/bodypart/taur/goat,
@@ -162,6 +162,7 @@
 		"Velothel" = SKIN_COLOR_VELOTHEL,
 		"Xir" = SKIN_COLOR_XIR,
 		"Esse" = SKIN_COLOR_ESSE,
+		"Saphyra" = SKIN_COLOR_SAPHYRA,
 		//Caustic edit
 		"Seeker" = SKIN_COLOR_SEEKER,
 		"Splendorous" = SKIN_COLOR_SPLENDOROUS,

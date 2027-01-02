@@ -106,6 +106,9 @@
 			partly drunk bottles are refused.</li> <li>Bundles (raw stack items like
 			fibers and hides) are accepted up to the remaining demand on the line. Any
 			leftover stays in your bundle.</li>
+			<li><b>Artifacts:</b> The Merchant or Shophand can ship an artifact with any docked vessel. It earns
+			Favor and mammons for the Merchant's Fund, or fewer mammons if it has already been deposited in a vault.
+			The mammons scale with its worth. The Favor is always the same.</li>
 		</ul>
 
 		<h3>What the crate refuses</h3>

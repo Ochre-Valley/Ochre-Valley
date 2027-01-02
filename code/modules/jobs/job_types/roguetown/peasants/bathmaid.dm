@@ -10,7 +10,7 @@
 
 	allowed_sexes = list(MALE, FEMALE)
 	//forbidden_races = list(RACES_DESPISED) //OV Edit - allow all
-	allowed_ages = list(AGE_ADULT, AGE_MIDDLEAGED)
+	allowed_ages = ALL_AGES_LIST
 
 
 	tutorial = "Dancing, music, or practicioners of the body. You've worked up a reputation as an entertainer, and sometime in life, the bathmaster has chosen to onboard you for one of these talents. In the bathhouse, your place on the hierarchy is determined by how long you've been in the game - and how much mammon you're worth."
@@ -155,7 +155,8 @@
 	tutorial = "Overcoming mind games, deceit and competition, you came into your own as one of the bathhouse's most prized moneymakers and socialites. Dressed in lavish gifts left behind by your patrons, not just anyone can have you. Under the matron, you do most of the social heavylifting and provide entertainment of all forms - behind a heavy price tag. "
 	outfit = /datum/outfit/job/roguetown/bathworker/courtesan
 	category_tags = list(CTAG_BATHWORKER)
-	traits_applied = list(TRAIT_KEENEARS, TRAIT_BEAUTIFUL, TRAIT_GOOD_MASSEUR)
+	traits_applied = list(TRAIT_BEAUTIFUL, TRAIT_GOOD_MASSEUR)
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	subclass_stats = list(
 		STATKEY_SPD = 3,
 		STATKEY_WIL = 2,

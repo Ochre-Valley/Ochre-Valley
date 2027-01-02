@@ -51,14 +51,6 @@
 	H.can_do_sex = FALSE
 	change_origin(H, /datum/virtue/origin/unselectable/skeleton, "Legion")
 
-	//no swift intent
-	H.possible_rmb_intents = list(/datum/rmb_intent/feint,\
-	/datum/rmb_intent/aimed,\
-	/datum/rmb_intent/riposte,\
-	/datum/rmb_intent/strong,\
-	/datum/rmb_intent/weak)
-	H.swap_rmb_intent(num=1)
-
 	// Skeleton antag datum + patron (matching greater_skeleton setup)
 	H.set_patron(/datum/patron/inhumen/zizo)
 	if(H.mind)
@@ -184,6 +176,10 @@
 			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
 			"r_hand" = /obj/item/rogueweapon/mace/goden/steel/paalloy,
 			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+		),
+		"Ancient Flail" = list(
+			"skills" = list(/datum/skill/combat/whipsflails = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/flail/sflail/paflail,
 		),
 		"Ancient Alloy Axe" = list(
 			"skills" = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT),

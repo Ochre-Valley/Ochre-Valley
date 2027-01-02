@@ -312,6 +312,8 @@ GLOBAL_LIST_EMPTY(used_colors)
 		if(inserted_item.detail_color)
 			inserted_item.detail_color = activecolor_detail
 		inserted_item.update_icon()
+		if(inserted_item.look_icon_state)
+			inserted_item.refresh_detail_overlay()
 		playsound(src, "bubbles", 50, 1)
 		interact(usr)
 
@@ -322,6 +324,8 @@ GLOBAL_LIST_EMPTY(used_colors)
 		if(inserted_item.altdetail_color)
 			inserted_item.altdetail_color = activecolor_altdetail
 		inserted_item.update_icon()
+		if(inserted_item.look_icon_state)
+			inserted_item.refresh_detail_overlay()
 		playsound(src, "bubbles", 50, 1)
 		interact(usr)
 
@@ -341,6 +345,8 @@ GLOBAL_LIST_EMPTY(used_colors)
 		if(inserted_item.detail_color)
 			inserted_item.detail_color = "#FFFFFF"
 		inserted_item.update_icon()
+		if(inserted_item.look_icon_state)
+			inserted_item.refresh_detail_overlay()
 		playsound(src, "bubbles", 50, 1)
 		interact(usr)
 
@@ -351,6 +357,8 @@ GLOBAL_LIST_EMPTY(used_colors)
 		if(inserted_item.altdetail_color)
 			inserted_item.altdetail_color = "#FFFFFF"
 		inserted_item.update_icon()
+		if(inserted_item.look_icon_state)
+			inserted_item.refresh_detail_overlay()
 		playsound(src, "bubbles", 50, 1)
 		interact(usr)
 

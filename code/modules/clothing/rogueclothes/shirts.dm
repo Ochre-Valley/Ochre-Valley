@@ -91,6 +91,9 @@
 /obj/item/clothing/suit/roguetown/shirt/undershirt/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/suit/roguetown/shirt/undershirt/brown
 	color = "#6b5445"
 
@@ -177,12 +180,6 @@
 	body_parts_covered = COVERAGE_ALL_BUT_ARMFEET
 	max_integrity = ARMOR_INT_CHEST_LIGHT_BASE
 	armor = ARMOR_PADDED
-
-/obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock/drowraider
-	desc = "custom-fit silk shirt"
-	desc = "A sleeveless shirt woven from glossy material. Custom-fit for its (now deceased) wearer."
-	allowed_race = list(/datum/species/elf/dark/raider)
-	sellprice = 10
 
 /obj/item/clothing/suit/roguetown/shirt/shadowshirt/elflock/loadout
 	name = "aesthetic custom-fit silk shirt"

@@ -200,7 +200,7 @@ GLOBAL_LIST_EMPTY(last_words)
 		gib()
 		return TRUE
 
-	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed)
+	if(client && !HAS_TRAIT(src, TRAIT_CONTRACT_SPAWNED) && !gibbed && !in_notorious_fight())
 		//OV ADD START - Belly Death messages
 		if(istype(src.loc, /obj/belly))
 			var/mob/living/belly_owner = src.loc.loc //The loc of the belly is the one who has it in them.blockscharging

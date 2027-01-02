@@ -79,6 +79,9 @@
 			//OV Edit End
 		dat += " [content_names.Join(", ")]."
 		dat_log += " [content_names.Join(", ")]." //OV ADD
+	if(SSticker.rulermob == src)
+		close_ducal_court(SSjob.GetJob("Consort"), SSjob.GetJob("Suitor"))
+		SSticker.rulermob = null
 	if(mind)
 		release_far_travel_job()
 		mind.unknow_all_people()
@@ -92,8 +95,6 @@
 	for(var/mob/living/carbon/human/hag in GLOB.active_hags)
 		var/datum/component/hag_curio_tracker/HCT = hag.GetComponent(/datum/component/hag_curio_tracker)
 		HCT.boon_registry -= real_name
-	if(SSticker.rulermob == src)
-		SSticker.rulermob = null
 	if(SSticker.regentmob == src)
 		SSticker.regentmob = null
 	//OV add - check if this is a merc at the statue and drop them. Also doing it for adventurers while we're here anyway. Do check here in case the merc statue ever ends up being made optional for some maps

@@ -596,8 +596,8 @@ const ComposeView = () => {
           scrolls: pin one to the Ledger and it needs a fellowship of{' '}
           {data.hoard_recovery_fellowship_min} to sign. You can also give it to
           a fellowship you trust. On top of the usual blockade reward, the
-          fellowship splits the region&apos;s brigand hoard. The hoard is taxed as
-          Recovered Spoils. The scroll doesn&apos;t block any trade route.
+          fellowship splits the region&apos;s brigand hoard. The hoard is taxed
+          as Recovered Spoils. The scroll doesn&apos;t block any trade route.
         </div>
       )}
 

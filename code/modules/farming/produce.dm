@@ -202,18 +202,6 @@
 			if(equippedloc != H.loc)
 				H.dropItemToGround(H.head)
 
-/obj/item/reagent_containers/food/snacks/grown/apple/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/appledry,
-		/datum/crafting_recipe/roguetown/cooking/menthaappledry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/reagent_containers/food/snacks/grown/fruit
 	dish_type = DISH_FRUIT
 	name = "generic fruit"
@@ -252,17 +240,6 @@
 	tastes = list("lime" = 1)
 	splat_color = "#00FF00"
 	juice_results = list(/datum/reagent/consumable/juice/lime = JUICE_YIELD)
-
-/obj/item/reagent_containers/food/snacks/grown/fruit/lime/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/limedry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/reagent_containers/food/snacks/grown/fruit/tangerine
 	name = "tangerine"
@@ -305,17 +282,6 @@
 	splat_color = "#9A1B00"
 	juice_results = list(/datum/reagent/consumable/juice/strawberry = JUICE_YIELD)
 
-/obj/item/reagent_containers/food/snacks/grown/fruit/strawberry/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/strawberrydry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/reagent_containers/food/snacks/grown/fruit/blackberry
 	name = "blackberry"
 	seed = /obj/item/seeds/blackberry
@@ -324,17 +290,6 @@
 	tastes = list("blackberry" = 1)
 	splat_color = "#272C3F"
 	juice_results = list(/datum/reagent/consumable/juice/blackberry = JUICE_YIELD)
-
-/obj/item/reagent_containers/food/snacks/grown/fruit/blackberry/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/blackberrydry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/reagent_containers/food/snacks/grown/fruit/blackberry_sugared
 	cuisine = CUISINE_RANESHENI
@@ -425,14 +380,6 @@
 		filling_color = GLOB.berrycolors[color_index]
 	update_icon()
 	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/jacksberriesdry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/reagent_containers/food/snacks/grown/berries/rogue/On_Consume(mob/living/eater)
 	..()
@@ -458,7 +405,7 @@
 	icon_state = "berries"
 	tastes = list("berry" = 1)
 	list_reagents = list(/datum/reagent/berrypoison = 5, /datum/reagent/consumable/nutriment = 3, /datum/reagent/water = 5)
-	juice_results = list(/datum/reagent/berrypoison = 5, /datum/reagent/consumable/juice/jackberry = JUICE_YIELD)
+	juice_results = list(/datum/reagent/berrypoison = 5)
 	color_index = "bad"
 
 //OV edit
@@ -466,17 +413,6 @@
 	..()
 	log_admin("[eater] ate a poison jackberry.") //For the sake of solving stupid "whodunit" arguments
 //OV edit end
-
-/obj/item/reagent_containers/food/snacks/grown/berries/rogue/poison/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/jacksberriespoisondry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 // Caustic Edit
 /obj/item/reagent_containers/food/snacks/grown/berries/rogue/poison/examine(mob/user)
@@ -742,19 +678,6 @@
 	list_reagents = list(/datum/reagent/drug/westleach = 5, /datum/reagent/consumable/nutriment = 1)
 	grind_results = list(/datum/reagent/drug/westleach = 10)
 
-/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/sigdry,
-		/datum/crafting_recipe/roguetown/cooking/sigdry/cheroot,
-		/datum/crafting_recipe/roguetown/cooking/sigsweet/cheroot,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry
 	seed = null
 	name = "swampweed"
@@ -765,18 +688,6 @@
 	list_reagents = list(/datum/reagent/drug/swampweed = 2,/datum/reagent/consumable/nutriment = 1)
 	grind_results = list(/datum/reagent/drug/swampweed = 5)
 	eat_effect = /datum/status_effect/debuff/badmeal
-
-/obj/item/reagent_containers/food/snacks/grown/rogue/swampweeddry/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/sigsweet,
-		/datum/crafting_recipe/roguetown/cooking/sigsweet/cheroot,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /obj/item/reagent_containers/food/snacks/grown/onion/rogue
 	dish_type = DISH_VEGETABLE
@@ -882,17 +793,6 @@
 	tastes = list("carrot" = 1)
 	dropshrink = 0.75
 	seed = /obj/item/seeds/carrot
-
-/obj/item/reagent_containers/food/snacks/grown/carrot/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/carrotdry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /*	..................	Cucumber	................... */
 /obj/item/reagent_containers/food/snacks/grown/cucumber

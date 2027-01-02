@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/dwarfskeleton
+	MAP_LABEL("DWFSKEL")
 
 	race = /datum/species/dwarf/mountain
 	gender = MALE
@@ -45,6 +46,7 @@
 		QDEL_NULL(cf)
 	mob_biotypes = MOB_UNDEAD
 	real_name = "Dwarven Skeleton"
+	apply_culture_name()
 	grant_language(/datum/language/undead)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -64,4 +66,19 @@
 	update_body()
 
 /mob/living/carbon/human/species/dwarfskeleton/ambush/knight
+	MAP_LABEL("DWFSKEL - KNIGHT")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/knight
+
+/mob/living/carbon/human/species/dwarfskeleton/ambush/knight/summoned
+
+/mob/living/carbon/human/species/dwarfskeleton/smith
+	MAP_LABEL("DWFSKEL - SMITH")
+	npc_archetype = /datum/npc_archetype/dwarfskeleton/smith
+	threat_point = THREAT_ELITE
+	ambush_faction = "undead"
+	resize = 1.4
+
+/mob/living/carbon/human/species/dwarfskeleton/smith/after_creation()
+	..()
+	REMOVE_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
+	REMOVE_TRAIT(src, TRAIT_EASYDISMEMBER, TRAIT_GENERIC)

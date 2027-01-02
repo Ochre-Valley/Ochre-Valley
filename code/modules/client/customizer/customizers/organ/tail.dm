@@ -111,6 +111,10 @@
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
 		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
 		/datum/sprite_accessory/tail/large_snake_striped,
@@ -157,25 +161,6 @@
 		/datum/sprite_accessory/tail/kangaroo,
 		/datum/sprite_accessory/tail/kitsune,
 		/datum/sprite_accessory/tail/lab,
-		//Caustic edit
-		/datum/sprite_accessory/tail/large_snake,
-		/datum/sprite_accessory/tail/large_snake_plain,
-		/datum/sprite_accessory/tail/large_tails/large_shark,
-		/datum/sprite_accessory/tail/large_tails/alraune,
-		//Caustic edit end
-		//OV edit
-		/datum/sprite_accessory/tail/large_tails/small_shadekin,
-		/datum/sprite_accessory/tail/large_tails/large_shadekin,
-		/datum/sprite_accessory/tail/kitsune_two,
-		/datum/sprite_accessory/tail/kitsune_three,
-		/datum/sprite_accessory/tail/kitsune_seven,
-		/datum/sprite_accessory/tail/kitsune_nine,
-		/datum/sprite_accessory/tail/large_tails/ochre/chonksqrl,
-		/datum/sprite_accessory/tail/large_snake_banded,
-		/datum/sprite_accessory/tail/large_snake_streaked,
-		/datum/sprite_accessory/tail/large_snake_ringed,
-		/datum/sprite_accessory/tail/perrintentacles,
-		//OV edit end
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
 		/datum/sprite_accessory/tail/murid_dormouse,
@@ -222,26 +207,42 @@
 		/datum/sprite_accessory/tail/large_snake_plain,
 		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/large_tails/flagtail,
-		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
-		/datum/sprite_accessory/tail/fuzzy, // OV Add
-		/datum/sprite_accessory/tail/centipede, // OV Add
-		/datum/sprite_accessory/tail/earwig, // OV Add
-		/datum/sprite_accessory/tail/spider, // OV Add
-		/datum/sprite_accessory/tail/spiderscarred, // OV Add
-		/datum/sprite_accessory/tail/spiderspotted, // OV Add
-		/datum/sprite_accessory/tail/spidertipped, // OV Add
-		/datum/sprite_accessory/tail/spidercontour, // OV Add
-		/datum/sprite_accessory/tail/spiderunderbelly, // OV Add
-		/datum/sprite_accessory/tail/waspthread, // OV Add
-		/datum/sprite_accessory/tail/waspstinger, // OV Add
-		/datum/sprite_accessory/tail/waspstingerless, // OV Add
-		//Caustic edit
+		//OV ADD START
+		/datum/sprite_accessory/tail/large_tails/large_shark,
+		/datum/sprite_accessory/tail/large_tails/small_shadekin,
+		/datum/sprite_accessory/tail/large_tails/large_shadekin,
+		/datum/sprite_accessory/tail/kitsune_two,
+		/datum/sprite_accessory/tail/kitsune_three,
+		/datum/sprite_accessory/tail/kitsune_seven,
+		/datum/sprite_accessory/tail/kitsune_nine,
+		/datum/sprite_accessory/tail/large_tails/ochre/chonksqrl,
+		/datum/sprite_accessory/tail/large_snake_banded,
+		/datum/sprite_accessory/tail/large_snake_streaked,
+		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/perrintentacles,
+		/datum/sprite_accessory/tail/large_snake_banded,
+		/datum/sprite_accessory/tail/large_snake_streaked,
+		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/fuzzy,
+		/datum/sprite_accessory/tail/centipede,
+		/datum/sprite_accessory/tail/earwig,
+		/datum/sprite_accessory/tail/spider,
+		/datum/sprite_accessory/tail/spiderscarred,
+		/datum/sprite_accessory/tail/spiderspotted,
+		/datum/sprite_accessory/tail/spidertipped,
+		/datum/sprite_accessory/tail/spidercontour,
+		/datum/sprite_accessory/tail/spiderunderbelly,
+		/datum/sprite_accessory/tail/waspthread,
+		/datum/sprite_accessory/tail/waspstinger,
+		/datum/sprite_accessory/tail/waspstingerless,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		/datum/sprite_accessory/tail/tiefling,
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/large_tails/alraune,
-		//Caustic edit end
+		//OV ADD END
 		)
 
 /datum/customizer/organ/tail/anthro
@@ -276,38 +277,6 @@
 		/datum/sprite_accessory/tail/kangaroo,
 		/datum/sprite_accessory/tail/kitsune,
 		/datum/sprite_accessory/tail/lab,
-		//Caustic edit
-		/datum/sprite_accessory/tail/large_snake,
-		/datum/sprite_accessory/tail/large_snake_plain,
-		/datum/sprite_accessory/tail/large_tails/large_shark,
-		/datum/sprite_accessory/tail/lizard/kobold,
-		/datum/sprite_accessory/tail/large_tails/alraune,
-		//Caustic edit end
-		//OV edit
-		/datum/sprite_accessory/tail/large_tails/small_shadekin,
-		/datum/sprite_accessory/tail/large_tails/large_shadekin,
-		/datum/sprite_accessory/tail/kitsune_two,
-		/datum/sprite_accessory/tail/kitsune_three,
-		/datum/sprite_accessory/tail/kitsune_seven,
-		/datum/sprite_accessory/tail/kitsune_nine,
-		/datum/sprite_accessory/tail/large_tails/ochre/chonksqrl,
-		/datum/sprite_accessory/tail/large_snake_banded,
-		/datum/sprite_accessory/tail/large_snake_streaked,
-		/datum/sprite_accessory/tail/large_snake_ringed,
-		/datum/sprite_accessory/tail/perrintentacles,
-		/datum/sprite_accessory/tail/fuzzy,
-		/datum/sprite_accessory/tail/centipede,
-		/datum/sprite_accessory/tail/earwig,
-		/datum/sprite_accessory/tail/spider,
-		/datum/sprite_accessory/tail/spiderscarred,
-		/datum/sprite_accessory/tail/spiderspotted,
-		/datum/sprite_accessory/tail/spidertipped,
-		/datum/sprite_accessory/tail/spidercontour,
-		/datum/sprite_accessory/tail/spiderunderbelly,
-		/datum/sprite_accessory/tail/waspthread,
-		/datum/sprite_accessory/tail/waspstinger,
-		/datum/sprite_accessory/tail/waspstingerless,
-		//OV edit end
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
 		/datum/sprite_accessory/tail/murid_dormouse,
@@ -354,10 +323,38 @@
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
 		/datum/sprite_accessory/tail/large_snake_striped,
-		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
-		/datum/sprite_accessory/tail/large_tails/flagtail
+		/datum/sprite_accessory/tail/large_tails/flagtail,
+		//OV ADD START
+		/datum/sprite_accessory/tail/large_tails/large_shark,
+		/datum/sprite_accessory/tail/lizard/kobold,
+		/datum/sprite_accessory/tail/large_tails/alraune,
+		/datum/sprite_accessory/tail/large_snake_banded,
+		/datum/sprite_accessory/tail/large_snake_streaked,
+		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/large_tails/small_shadekin,
+		/datum/sprite_accessory/tail/large_tails/large_shadekin,
+		/datum/sprite_accessory/tail/kitsune_two,
+		/datum/sprite_accessory/tail/kitsune_three,
+		/datum/sprite_accessory/tail/kitsune_seven,
+		/datum/sprite_accessory/tail/kitsune_nine,
+		/datum/sprite_accessory/tail/large_tails/ochre/chonksqrl,
+		/datum/sprite_accessory/tail/large_snake_banded,
+		/datum/sprite_accessory/tail/large_snake_streaked,
+		/datum/sprite_accessory/tail/large_snake_ringed,
+		/datum/sprite_accessory/tail/perrintentacles,
+		/datum/sprite_accessory/tail/fuzzy,
+		/datum/sprite_accessory/tail/centipede,
+		/datum/sprite_accessory/tail/earwig,
+		/datum/sprite_accessory/tail/spider,
+		/datum/sprite_accessory/tail/spiderscarred,
+		/datum/sprite_accessory/tail/spiderspotted,
+		/datum/sprite_accessory/tail/spidertipped,
+		/datum/sprite_accessory/tail/spidercontour,
+		/datum/sprite_accessory/tail/spiderunderbelly,
+		/datum/sprite_accessory/tail/waspthread,
+		/datum/sprite_accessory/tail/waspstinger,
+		/datum/sprite_accessory/tail/waspstingerless,
+		//OV ADD END
 		)
 
 /datum/customizer/organ/tail/dullahan
@@ -374,6 +371,10 @@
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
 		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		/datum/sprite_accessory/tail/cat,
 		/datum/sprite_accessory/tail/monkey,
 		/datum/sprite_accessory/tail/axolotl,
@@ -540,11 +541,6 @@
 		/datum/sprite_accessory/tail/haven,
 		/datum/sprite_accessory/tail/swallow,
 		/datum/sprite_accessory/tail/zorzor,
-		/datum/sprite_accessory/tail/large_snake,
-		/datum/sprite_accessory/tail/large_snake_plain,
-		/datum/sprite_accessory/tail/large_snake_banded, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_streaked, //OV ADD
-		/datum/sprite_accessory/tail/large_snake_ringed, //OV ADD
 		/datum/sprite_accessory/tail/ochre/narrowtail_2color,
 	)
 // OV Add End
@@ -682,5 +678,9 @@
 		/datum/sprite_accessory/tail/tiefling,
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
-		/datum/sprite_accessory/tail/tiefling/spear
+		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked
 		)

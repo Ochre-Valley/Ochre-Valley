@@ -29,9 +29,8 @@ export const PurgeWrit = (props: {
       <p style={writParagraph}>
         By writ of the Holy Otavan Inquisition, in the name of the almighty
         Allfather, let <b>{named || 'the heretic'}</b> and all who collaborates
-        with their infernal designs be{' '}
-        <span style={caputLupinum}>PURGED</span> from the realm of {realm}. Let
-        no one harbour them.
+        with their infernal designs be <span style={caputLupinum}>PURGED</span>{' '}
+        from the realm of {realm}. Let no one harbour them.
       </p>
       <p style={writParagraph}>
         Take their lyves, slay them as outlaws, uproot their heresy. Let your

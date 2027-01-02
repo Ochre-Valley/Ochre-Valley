@@ -36,6 +36,7 @@
 		owner.person_knows_me(MF)
 
 	var/mob/living/carbon/human/H = owner.current
+	H.leave_public_rosters()
 	for(var/datum/charflaw/cf in H.charflaws) //flawless blank-slate. basically required to be doing things 24/7
 		H.charflaws.Remove(cf)
 		QDEL_NULL(cf)
@@ -74,6 +75,11 @@
 	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, null)
 	H.update_move_intent_slowdown()
 
+/datum/antagonist/vampire/lord/after_name_change()
+	. = ..()
+	var/mob/living/carbon/human/renamed_body = owner.current
+	renamed_body.leave_public_rosters()
+
 /datum/antagonist/vampire/lord/greet()
 	to_chat(owner.current, span_userdanger("I am ancient. I am the Land. And I am now awoken to trespassers upon my domain."))
 	owner.current.playsound_local(get_turf(owner.current), 'sound/villain/dreamer_warning.ogg', 80, FALSE, pressure_affected = FALSE) //Extra bit of AURA
@@ -88,19 +94,19 @@
 	..()
 	H.unequip_everything_delete() //ensure we get the "fit", always
 
-	H.adjust_skillrank_up_to(/datum/skill/magic/blood, 6, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/swords, 6, TRUE) //Returned to Legendary-tier, but its the only weapon you get at this level, since Halford's port of the Blood Magic system from vanderlin compensates a lot for this.
-	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, 5, TRUE) //Equalized all combat skills to be Master-tier, otherwise. Unless you somehow get legendary via-other means. You used to just get legendary in everything cause this added to your class, not skill upto'd.
-	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/knives, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/axes, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/maces, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/polearms, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/misc/riding, 4, TRUE) //Journeyman, lets them at least travel like a noble lord.
-	H.adjust_skillrank_up_to(/datum/skill/misc/reading, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/misc/climbing, 5, TRUE)
-	H.adjust_skillrank_up_to(/datum/skill/misc/athletics, 6, TRUE) //Who said Progress can't have gains?
+	H.adjust_skillrank_up_to(/datum/skill/magic/blood, SKILL_LEVEL_LEGENDARY, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/swords, SKILL_LEVEL_LEGENDARY, TRUE) //Returned to Legendary-tier, but its the only weapon you get at this level, since Halford's port of the Blood Magic system from vanderlin compensates a lot for this.
+	H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_MASTER, TRUE) //Equalized all combat skills to be Master-tier, otherwise. Unless you somehow get legendary via-other means. You used to just get legendary in everything cause this added to your class, not skill upto'd.
+	H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/axes, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/maces, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/riding, SKILL_LEVEL_EXPERT, TRUE) //Journeyman, lets them at least travel like a noble lord.
+	H.adjust_skillrank_up_to(/datum/skill/misc/reading, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/climbing, SKILL_LEVEL_MASTER, TRUE)
+	H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_LEGENDARY, TRUE) //Who said Progress can't have gains?
 
 	pants = /obj/item/clothing/under/roguetown/tights/puritan/vampire //armored varient
 	shirt = /obj/item/clothing/suit/roguetown/shirt/vampire
