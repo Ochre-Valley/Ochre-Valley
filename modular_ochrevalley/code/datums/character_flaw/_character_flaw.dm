@@ -202,25 +202,15 @@ GLOBAL_LIST_INIT(dendor_touched_animals, list(
 				L.apply_status_effect(/datum/status_effect/debuff/dendor_touched)
 			return
 		var/mob/living/carbon/human/cursed = user
-		var/obj/shapeshift_holder/dendor_touched/H = locate() in cursed
 		last_transform = world.time
 		time_since_transform = 0
-		if(!H)
-			cursed.drop_all_held_items()
-			var/shapeshift_type = /mob/living/simple_animal/hostile/retaliate/rogue/dendor_touched
-			var/mob/living/shape = new shapeshift_type(cursed.loc)
+		if(!istype(cursed, /mob/living/carbon/human/species/wildshape/dendor_touched))
 			cursed.remove_stress(/datum/stressevent/dendor_touched)
 			cursed.remove_status_effect(/datum/status_effect/debuff/dendor_touched)
-
-			H = new(shape,null,cursed,shape)
-			shape.name = "[animal_curse]"
-			shape.icon_state = "[animal_curse]"
-			shape.color = animal_colour
-
-			for(var/obj/effect/proc_holder/spell/targeted/shapeshift/the_spell in shape.mind.spell_list)
+			var/mob/living/carbon/human/species/wildshape/dendor_touched/animal_form = dendor_touched_transform(cursed, animal_curse, animal_colour)
+			for(var/obj/effect/proc_holder/spell/targeted/shapeshift/the_spell in animal_form.mind.spell_list)
 				the_spell.charge_counter = 0
 				the_spell.start_recharge()
-
 			return
 
 /datum/charflaw/dendor_touched/proc/check_buildup(mob/user)

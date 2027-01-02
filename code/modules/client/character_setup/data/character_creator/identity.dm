@@ -111,6 +111,8 @@
 		"charflaws" = list(),
 		"has_averse" = FALSE,
 		"averse_chosen_faction" = averse_chosen_faction,
+		"has_dendor_touched" = FALSE, //OV EDIT
+		"cursed_animal" = cursed_animal, //OV EDIT
 	)
 
 	var/has_extra_vice = FALSE
@@ -122,6 +124,7 @@
 			has_extra_vice = TRUE
 
 	var/has_averse = FALSE
+	var/has_dendor_touched = FALSE //OV EDIT
 	var/list/charflaws_data = list()
 	for(var/cf_type in charflaws)
 		var/datum/charflaw/cf = GLOB.character_flaws_singletons[cf_type]
@@ -129,6 +132,8 @@
 			continue
 		if(ispath(cf_type, /datum/charflaw/averse))
 			has_averse = TRUE
+		if(ispath(cf_type, /datum/charflaw/dendor_touched)) //OV EDIT
+			has_dendor_touched = TRUE //OV EDIT
 		var/list/picked = LAZYACCESS(charflaw_choices, cf_type)
 		var/list/picked_data = list()
 		for(var/i in 1 to length(picked))
@@ -146,6 +151,7 @@
 
 	data["charflaws"] = charflaws_data
 	data["has_averse"] = has_averse
+	data["has_dendor_touched"] = has_dendor_touched //OV EDIT
 
 	return data
 

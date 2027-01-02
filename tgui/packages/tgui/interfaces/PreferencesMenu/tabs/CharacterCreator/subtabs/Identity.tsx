@@ -811,7 +811,15 @@ export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
 
 export const SubtabIdentityCardVices = () => {
   const { act, data } = useBackendStrict<IdentityData>();
-  const { charflaws, has_averse, averse_chosen_faction } = data;
+  const {
+    charflaws,
+    has_averse,
+    averse_chosen_faction,
+    // OV EDIT START - Dendor Touched cursed animal selection
+    has_dendor_touched,
+    cursed_animal,
+    // OV EDIT END
+  } = data;
   const [, setPopupId] = usePopupId();
 
   return (
@@ -868,6 +876,21 @@ export const SubtabIdentityCardVices = () => {
           </LabeledGridList.Item>
         </LabeledGridList>
       ) : null}
+      {/* OV EDIT START - Dendor Touched cursed animal selection */}
+      {has_dendor_touched ? (
+        <LabeledGridList>
+          <LabeledGridList.Item label="Cursed Animal">
+            <Button
+              fluid
+              mt={2}
+              onClick={() => act('charflaw_dendor_touched_choice')}
+            >
+              {cursed_animal}
+            </Button>
+          </LabeledGridList.Item>
+        </LabeledGridList>
+      ) : null}
+      {/* OV EDIT END */}
     </Section>
   );
 };
