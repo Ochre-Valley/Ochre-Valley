@@ -109,8 +109,10 @@
 		if(BODY_ZONE_PRECISE_MOUTH)
 			def_zone = BODY_ZONE_PRECISE_NECK
 
-		if(BODY_ZONE_PRECISE_STOMACH)
-			def_zone = BODY_ZONE_CHEST
+		// OV Edit Start: We wanna be able to bite bellies in non-cmode for kinky reasons
+		// if(BODY_ZONE_PRECISE_STOMACH)
+		// 	def_zone = BODY_ZONE_CHEST
+		// OV Edit End
 
 	if(src.cmode) // no more hands/feet biting in combat, ser
 		switch(def_zone)
@@ -125,6 +127,11 @@
 
 			if(BODY_ZONE_PRECISE_L_FOOT)
 				def_zone = BODY_ZONE_L_LEG
+
+			// OV Edit Start: We wanna be able to bite bellies in non-cmode for kinky reasons
+			if(BODY_ZONE_PRECISE_STOMACH)
+				def_zone = BODY_ZONE_CHEST
+			// OV Edit End
 
 	var/obj/item/bodypart/affecting = get_bodypart(def_zone)
 	if(!affecting)

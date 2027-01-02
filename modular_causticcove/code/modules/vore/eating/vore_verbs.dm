@@ -6,7 +6,7 @@
 		to_chat(src,span_warning("You can't shred that type of creature."))
 		return FALSE
 	//Needs to be capable (replace with incapacitated call?)
-	if(stat || lying || restrained() || buckled)
+	if(stat || restrained() || buckled)
 		to_chat(src,span_warning("You cannot do that in your current state!"))
 		return FALSE
 	//Needs to be adjacent, at the very least.
@@ -52,7 +52,7 @@
 
 /mob/living/verb/shred_limb()
 	set name = "Damage Prey's Organ"
-	set desc = "Severely damages prey's organ. If the limb is already severely damaged, it will be torn off."
+	set desc = "Removes a tightly grabbed prey's limb or organ, with the option to swallow it into a vore belly."
 	set category = "Vore.Actions" //OV EDIT
 
 	//can_shred() will return a mob we can shred, if we can shred any.
@@ -61,18 +61,23 @@
 		return //Silent, because can_shred does messages.
 
 	//Let them pick any of the target's external organs
-	var/obj/item/bodypart/T_ext = tgui_input_list(src, "What do you wish to severely damage?", "Organ Choice", T.bodyparts) //D for destroy.
+	var/obj/item/bodypart/T_ext = tgui_input_list(src, "What do you wish to remove?", "Organ Choice", T.bodyparts) //D for destroy.
+
 	if(!T_ext) //Picking something here is critical.
 		return
 	if(T_ext.body_part == CHEST || T_ext.body_part == HEAD)
-		if(tgui_alert(src, "Are you sure you wish to severely damage their [T_ext]? It will likely kill [T]...","Shred Limb",list("Yes", "No")) != "Yes")
+		if(tgui_alert(src, "Are you sure you wish to remove something vital? It may kill [T], depending on what you take...", "Shred Limb", list("Yes", "No")) != "Yes")
 			return //If they reconsider, don't continue.
 
-	//Any internal organ, if there are any //Caustic - We don't reaaaaally have individual organ damage as a thing here, I THINK? So it might be better to just not bother with this for now.
-	/*var/obj/item/organ/internal/T_int = tgui_input_list(src,"Do you wish to severely damage an internal organ, as well? If not, click 'cancel'", "Organ Choice", T_ext.internal_organs)
-	if(T_int && (T_int.organ_flags & ORGAN_VITAL))
-		if(tgui_alert(src, "Are you sure you wish to severely damage their [T_int]? It will likely kill [T]...","Shred Limb",list("Yes", "No")) != "Yes")
-			return*/ //If they reconsider, don't continue.
+	var/list/available_organs = T_ext.get_organs()
+	var/obj/item/organ/internal/T_int = tgui_input_list(src, "Select an internal organ to target.", "Shred Limb", list("Target External Limb") + available_organs)
+	if(!T_int)
+		return
+	if(T_int == "Target External Limb")
+		T_int = null
+	if(T_int?.name == "brain")
+		if(tgui_alert(src, "If you remove the brain, [T] will not be able to use vore respawns.  Are you sure?", "Shred Limb", list("Yes", "No")) != "Yes")
+			return //If they reconsider, don't continue.
 
 	//And a belly, if they want
 	var/obj/belly/B = tgui_input_list(src,"To where do you wish to swallow the organ if you tear if out? If not at all, click 'cancel'", "Organ Choice", vore_organs)
@@ -89,21 +94,26 @@
 			to_chat(src,span_warning("Looks like you lost your chance..."))
 			return
 
-//		T.add_modifier(/datum/modifier/gory_devourment, 10 SECONDS) //CHOMPEdit - Don't need this because we don't do resleeving sickness.
-
 		//Removing an internal organ
-		/*if(T_int && T_int.damage >= 25) //Internal organ and it's been severely damaged
-			T.apply_damage(15, BRUTE, T_ext) //Damage the external organ they're going through.
+		if(T_int) //Internal organ
+			T.apply_damage(50, BRUTE, T_ext) //Damage the external organ they're going through.
 			T_int.Remove(T)
+			playsound(T, 'sound/gore/flesh_eat_01.ogg', 100)
+
 			if(B)
 				T_int.forceMove(B) //Move to pred's gut
-				visible_message(span_danger("[src] severely damages [T_int.name] of [T]!"))
+				visible_message(span_danger("[src] tears out and consumes [T]'s [T_int.name]!"), span_warning("You tear out and consume [T]'s [T_int.name]!"))
 			else
 				T_int.forceMove(T.loc)
-				visible_message(span_danger("[src] severely damages [T_ext.name] of [T], resulting in their [T_int.name] coming out!"),span_warning("You tear out [T]'s [T_int.name]!"))*/
+				visible_message(span_danger("[src] tears out [T]'s [T_int.name]"), span_warning("You tear out [T]'s [T_int.name]!"))
 
+			if(T_int.name == "heart")
+				spawn(5)
+					//Set as vore death for heart.
+					var/mob/dead/observer/G = T.ghostize(TRUE)
+					if(G) G.vore_death = TRUE
 		//Removing an external organ
-		/*else*/ if(/*!T_int && */T_ext.brute_dam >= 25)
+		else if(T_ext)
 			//Is it groin/chest? You can't remove those.
 			//Updated damage numbers to work with OV's HP scaling, so that limbs can actually be removed.  Also added sound.
 			if(!T_ext.dismemberable)
@@ -119,7 +129,7 @@
 						T_ext.forceMove(B)
 						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
 					else
-						T_ext.dismember(BRUTE, BCLASS_CUT, T, T_ext.body_part, 200, FALSE, TRUE)
+						T_ext.dismember(BRUTE, BCLASS_CUT, T, T_ext.body_part, 500, FALSE, TRUE)
 						T_ext.forceMove(B)
 						visible_message(span_warning("[src] swallows [T]'s [T_ext.name] into their [lowertext(B.name)]!"))
 						//Set as vore death if head
@@ -137,7 +147,7 @@
 						put_in_active_hand(T_ext)
 						visible_message(span_warning("[src] tears off [T]'s [T_ext.name]!"),span_warning("You tear off [T]'s [T_ext.name]!"))
 					else
-						T_ext.dismember(BRUTE, BCLASS_CUT, T, T_ext.body_part, 200, FALSE, TRUE)
+						T_ext.dismember(BRUTE, BCLASS_CUT, T, T_ext.body_part, 500, FALSE, TRUE)
 						visible_message(span_warning("[src] tears off [T]'s [T_ext.name]!"),span_warning("You tear off [T]'s [T_ext.name]!"))
 						put_in_active_hand(T_ext)
 						//Set as vore death if head
@@ -161,7 +171,7 @@
 
 /mob/living/proc/shred_limb_temp()
 	set name = "Damage Prey's Organ (beartrap)" //OV EDIT
-	set desc = "Severely damages prey's organ. If the limb is already severely damaged, it will be torn off."
+	set desc = "Removes a tightly grabbed prey's limb or internal organ, with the option to swallow it into a vore belly."
 	set category = "Vore.Actions" //OV EDIT
 	shred_limb()
 
