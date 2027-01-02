@@ -263,7 +263,8 @@
 		/mob/living/carbon/human/proc/emote_raptor,
 		/mob/living/carbon/human/proc/emote_dove,
 		/mob/living/carbon/human/proc/emote_loudcaw,
-		/mob/living/carbon/human/proc/wurble // OV Add End
+		/mob/living/carbon/human/proc/wurble,
+		/mob/living/carbon/human/proc/emote_fscream, // OV Add End
 	)
 
 /obj/item/organ/tongue/moth
@@ -310,6 +311,7 @@
 		/mob/living/carbon/human/proc/emote_dove,
 		/mob/living/carbon/human/proc/emote_loudcaw,
 		/mob/living/carbon/human/proc/emote_raptor,
-		/mob/living/carbon/human/proc/wurble
+		/mob/living/carbon/human/proc/wurble,
+		/mob/living/carbon/human/proc/emote_fscream,
 	)
 // OV Add End
