@@ -214,4 +214,6 @@
 				used = list('sound/vo/hungry1.ogg','sound/vo/hungry2.ogg','sound/vo/hungry3.ogg','sound/vo/hungry4.ogg') //OV ADD
 			if("wurble") //OV ADD
 				used = list('sound/vo/mobs/bird/wurble.ogg') //OV ADD
+			if("fscream")//OV ADD
+				used = list('modular_ochrevalley/sounds/vo/mobs/fox/fox_scream.ogg') //OV ADD
 	return used

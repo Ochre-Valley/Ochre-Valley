@@ -765,3 +765,24 @@
 	else
 		to_chat(usr, span_warning("Your tongue doesn't do that"))
 		return
+
+//OV EDIT
+/datum/emote/living/fscream
+	key = "fscream"
+	key_third_person = "screams like a Venard."
+	message = "screams like a Venard."
+	emote_type = EMOTE_AUDIBLE | EMOTE_VISIBLE
+	message_muffled = "makes a muffled sound!"
+	vary = TRUE
+	show_runechat = FALSE
+	is_animal = TRUE
+
+/mob/living/carbon/human/proc/emote_fscream()
+	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/wild_tongue) || istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/harpy)) // OV Edit
+		set name = "Scream (Venard)"
+		set category = "Emotes.Wildtongue"
+		emote("fscream", intentional = TRUE, animal = TRUE)
+	else
+		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		return
+//OV EDIT END
