@@ -4,6 +4,12 @@
 	desc = "My hunger grows exponentially and without limit! I need more food! MORE!"
 	//OV edit end
 	var/last_check = 0
+	var/grace_end = 0
+
+/datum/charflaw/bottomless/on_mob_creation(mob/user)
+	. = ..()
+	grace_end = world.time + (40 MINUTES)
+	user.remove_stress(/datum/stressevent/glutton)
 
 /datum/charflaw/bottomless/flaw_on_life(mob/user)
 	. = ..()
@@ -21,7 +27,7 @@
 
 	last_check = world.time
 	user.maxnutrition += user.maxnutrition * 0.002
-	if(user.maxnutrition * 0.8 > user.nutrition)
+	if(world.time >= grace_end && user.maxnutrition * 0.8 > user.nutrition)
 		user.add_stress(/datum/stressevent/glutton)
 	else
 		user.remove_stress(/datum/stressevent/glutton)
